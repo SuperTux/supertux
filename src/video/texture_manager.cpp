@@ -331,6 +331,27 @@ TextureManager::create_image_surface_raw(const std::string& filename, const Rect
     SDL_Rect srcrect = clipped_rect.to_sdl();
     SDL_BlitSurface(const_cast<SDL_Surface*>(&surface), &srcrect, subimage.get(), nullptr);
   }
+  else if (convert)
+  {
+    // 'convert' is destroyed when this function returns, so the subimage must
+    // own its pixels instead of pointing into the converted surface.
+    subimage = SDLSurfacePtr(SDL_CreateRGBSurface(0,
+                                                  rect.get_width(),
+                                                  rect.get_height(),
+                                                  surface.format->BitsPerPixel,
+                                                  surface.format->Rmask,
+                                                  surface.format->Gmask,
+                                                  surface.format->Bmask,
+                                                  surface.format->Amask));
+    if (!subimage)
+    {
+      throw std::runtime_error("SDL_CreateRGBSurface() call failed");
+    }
+
+    SDL_SetSurfaceBlendMode(const_cast<SDL_Surface*>(&surface), SDL_BLENDMODE_NONE);
+    SDL_Rect srcrect = rect.to_sdl();
+    SDL_BlitSurface(const_cast<SDL_Surface*>(&surface), &srcrect, subimage.get(), nullptr);
+  }
   else
   {
     subimage = SDLSurfacePtr(SDL_CreateSurfaceFrom(
