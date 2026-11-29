@@ -154,7 +154,7 @@ EditorLevelSelectMenu::open_level(const std::string& filename)
   auto editor = Editor::current();
   auto editor_project = editor->get_project();
 
-  editor_project->reset();
+  editor_project->reset(/* reset_world = */ m_world != nullptr);
 
   // If a world has been provided (not associated with the editor), set it as the editor world.
   if (m_world)

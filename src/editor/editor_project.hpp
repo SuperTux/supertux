@@ -328,8 +328,9 @@ public:
 
   /**
    * Resets the current editor project to default values
+   * @param reset_world If `true`, the world will also be reset
    */
-  void reset();
+  void reset(bool reset_world = true);
 
   /**
    * Adds a callback function that gets executed once the project was reset
