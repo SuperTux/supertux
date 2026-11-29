@@ -78,6 +78,12 @@ public:
   //void reset_action_press();
 
   inline Vector get_sector_pos() const { return m_sector_pos; }
+  
+  // sp is sector pos, tp is pos on tilemap.
+  Vector tp_to_sp(const Vector& tp, int tile_size = 32) const;
+  Vector sp_to_tp(const Vector& sp, int tile_size = 32) const;
+  Vector align_to_tilemap(const Vector& sp, int tile_size = 32) const;
+  Vector tile_screen_pos(const Vector& tp, int tile_size = 32) const;
 
   bool get_is_autotile_mode() const { return m_autotile_mode; }
   void set_is_autotile_mode(bool value) { m_autotile_mode = value; }
@@ -140,12 +146,6 @@ private:
   void process_left_click();
   void process_right_click();
   void process_middle_click();
-
-  // sp is sector pos, tp is pos on tilemap.
-  Vector tp_to_sp(const Vector& tp, int tile_size = 32) const;
-  Vector sp_to_tp(const Vector& sp, int tile_size = 32) const;
-  Vector tile_screen_pos(const Vector& tp, int tile_size = 32) const;
-  Vector align_to_tilemap(const Vector& sp, int tile_size = 32) const;
 
   // in sector position
   Rectf drag_rect() const;

@@ -87,6 +87,7 @@ Editor::Editor() :
   m_selected_object_class_name(),
   m_testing_disabled(false),
   m_enabled(false),
+  m_needs_tile_deprecation_check(),
   m_editor_mode(EditorMode::NONE),
   m_bgr_surface(Surface::from_file("images/engine/menu/bg_editor.png")),
   m_draggables_visible(true),
@@ -143,6 +144,14 @@ Editor::prepare_callbacks()
     auto sector = Sector::current();
     if (sector)
     {
+      if (m_needs_tile_deprecation_check)
+      {
+        // Warn the user if any deprecated tiles are used throughout the level
+        m_tile_converter->check_deprecated_tiles(/* initial_check = */ true);
+        m_needs_tile_deprecation_check = false;
+        return;
+      }
+
       auto spawnpoint_pos =
         sector->get_spawn_point_position(DEFAULT_SPAWNPOINT_NAME, true);
 
@@ -333,6 +342,7 @@ void
 Editor::on_level_set()
 {
   m_enabled = true;
+  m_needs_tile_deprecation_check = true;
 
   m_selected_object = nullptr;
   m_selected_object_class_name = "";
@@ -350,9 +360,6 @@ Editor::on_level_set()
 
   m_history_manager->retoggle_undo_tracking();
   m_history_manager->undo_stack_cleanup();
-
-  // Warn the user if any deprecated tiles are used throughout the level
-  m_tile_converter->check_deprecated_tiles(/* initial_check = */ true);
 }
 
 void
