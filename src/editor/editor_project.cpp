@@ -137,13 +137,17 @@ EditorProject::reactivate()
 }
 
 void
-EditorProject::reset()
+EditorProject::reset(bool reset_world)
 {
+  if (reset_world)
+  {
+    m_world.reset();
+    m_world_files_list.clear();
+  }
+
   m_is_level_loaded = false;
   m_is_sector_set = false;
   m_level.reset();
-  m_world.reset();
-  m_world_files_list.clear();
   m_level_filename.clear();
   m_sector = nullptr;
 
