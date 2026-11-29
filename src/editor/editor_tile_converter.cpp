@@ -130,9 +130,9 @@ EditorTileConverter::focus_on_tile(Sector* sector, TileMap* tilemap, int pos)
   auto overlay_widget = editor->get_overlay_widget();
   auto layers_widget = editor->get_layers_widget();
 
-  editor->set_editor_mode(Editor::EditorMode::TILE);
   editor_project->set_sector(sector);
   layers_widget->set_selected_layer(tilemap);
+  editor->set_editor_mode(Editor::EditorMode::TILE);
 
   const int width = tilemap->get_width();
   auto position = Vector(pos % width, pos / width);
