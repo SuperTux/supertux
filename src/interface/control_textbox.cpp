@@ -174,13 +174,12 @@ ControlTextbox::on_key_up(const SDL_KeyboardEvent& key)
     if (key.key == SDLK_LSHIFT || key.key == SDLK_RSHIFT)
     {
       m_shift_pressed = false;
-      return true;
     }
     else if (key.key == SDLK_LCTRL || key.key == SDLK_RCTRL)
     {
       m_ctrl_pressed = false;
-      return true;
     }
+    return true;
   }
 
   return false;
