@@ -196,12 +196,20 @@ EditorPropertiesPanel::event(const SDL_Event& ev)
   if (handle_tab_event(ev))
     return true;
 
+  bool is_key_event =
+    (ev.type == SDL_EVENT_KEY_DOWN || ev.type == SDL_EVENT_KEY_UP);
+
   for (const auto &control : m_controls)
   {
     if (!control->prevents_event_propagation())
       continue;
-    
-    if(control->event(ev))
+
+    if (!control->has_focus() && is_key_event)
+      continue;
+
+    control->event(ev);
+
+    if (control->has_focus())
       return true;
   }
 
@@ -212,12 +220,13 @@ EditorPropertiesPanel::event(const SDL_Event& ev)
     if (control->prevents_event_propagation())
       continue;
 
+    if (!control->has_focus() && is_key_event)
+      continue;
+
     control->event(ev);
 
-    if (!event_handled)
-    {
-      event_handled = control->has_focus();
-    }
+    if (control->has_focus())
+      return true;
   }
 
   if (!event_handled)
