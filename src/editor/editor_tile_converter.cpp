@@ -93,17 +93,16 @@ EditorTileConverter::check_deprecated_tiles(bool initial_check)
   {
     for (auto& tilemap : sector->get_objects_by_type<TileMap>())
     {
-      int idx = -1;
+      int idx = 0;
       for (const uint32_t& tile_id : tilemap.get_tiles())
       {
-        idx++;
         if (editor_project->get_tileset()->get(tile_id).is_deprecated())
         {
           m_has_deprecated_tiles = true;
 
           if (initial_check)
           {
-            auto callback = [&sector, &tilemap, &idx, this]
+            auto callback = [&sector, &tilemap, idx, this]
             {
               // Focus on deprecated tile
               focus_on_tile(sector.get(), &tilemap, idx);
@@ -112,6 +111,7 @@ EditorTileConverter::check_deprecated_tiles(bool initial_check)
             return;
           }
         }
+        idx++;
       }
     }
   }
@@ -127,14 +127,17 @@ EditorTileConverter::focus_on_tile(Sector* sector, TileMap* tilemap, int pos)
 
   auto editor = Editor::current();
   auto editor_project = editor->get_project();
+  auto overlay_widget = editor->get_overlay_widget();
   auto layers_widget = editor->get_layers_widget();
 
+  editor->set_editor_mode(Editor::EditorMode::TILE);
   editor_project->set_sector(sector);
   layers_widget->set_selected_layer(tilemap);
 
   const int width = tilemap->get_width();
-  auto screen_position = Vector(pos % width, pos / width) * 32.f;
-  
+  auto position = Vector(pos % width, pos / width);
+  auto screen_position = overlay_widget->tp_to_sp(position);
+
   editor->get_camera()->center_on(screen_position);
 }
 
