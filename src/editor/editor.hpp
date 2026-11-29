@@ -279,6 +279,7 @@ private:
   std::string m_selected_object_class_name;
 
   bool m_enabled;
+  bool m_needs_tile_deprecation_check;
   EditorMode m_editor_mode;
   SurfacePtr m_bgr_surface;
 
