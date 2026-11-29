@@ -3252,6 +3252,331 @@
       (mask "********")
     )
   )
+
+  (autotileset-corner
+    (name "tropical_beach")
+    (default 1037)
+    (autotile
+      (id 1037)
+      (mask "1111")
+    )
+    (autotile
+      (id 1031)
+      (mask "0001")
+    )
+    (autotile
+      (id 1032)
+      (mask "0011")
+    )
+    (autotile
+      (id 1033)
+      (mask "0010")
+    )
+    (autotile
+      (id 1036)
+      (mask "0101")
+    )
+    (autotile
+      (id 1038)
+      (mask "1010")
+    )
+    (autotile
+      (id 1041)
+      (mask "0100")
+    )
+    (autotile
+      (id 1042)
+      (mask "1100")
+    )
+    (autotile
+      (id 1043)
+      (mask "1000")
+    )
+    (autotile
+      (id 1034)
+      (mask "1110")
+    )
+    (autotile
+      (id 1035)
+      (mask "1101")
+    )
+    (autotile
+      (id 1039)
+      (mask "1011")
+    )
+    (autotile
+      (id 1040)
+      (mask "0111")
+    )
+    (autotile
+      (id 1124)
+      (mask "0110")
+    )
+    (autotile
+      (id 1125)
+      (mask "1001")
+    )
+  )
+
+  (autotileset-corner
+    (name "tropical_beach_shaded")
+    (default 1037)
+    (autotile
+      (id 1037)
+      (mask "1111")
+    )
+    (autotile
+      (id 1044)
+      (mask "0001")
+    )
+    (autotile
+      (id 1045)
+      (mask "0011")
+    )
+    (autotile
+      (id 1046)
+      (mask "0010")
+    )
+    (autotile
+      (id 1049)
+      (mask "0101")
+    )
+    (autotile
+      (id 1050)
+      (mask "1010")
+    )
+    (autotile
+      (id 1053)
+      (mask "0100")
+    )
+    (autotile
+      (id 1054)
+      (mask "1100")
+    )
+    (autotile
+      (id 1055)
+      (mask "1000")
+    )
+    (autotile
+      (id 1047)
+      (mask "1110")
+    )
+    (autotile
+      (id 1048)
+      (mask "1101")
+    )
+    (autotile
+      (id 1051)
+      (mask "1011")
+    )
+    (autotile
+      (id 1052)
+      (mask "0111")
+    )
+    (autotile
+      (id 1126)
+      (mask "0110")
+    )
+    (autotile
+      (id 1127)
+      (mask "1001")
+    )
+  )
+
+  (autotileset-corner
+    (name "tropical_mud")
+    (default 1078)
+    (autotile
+      (id 1078)
+      (mask "1111")
+    )
+    (autotile
+      (id 1072)
+      (mask "0001")
+    )
+    (autotile
+      (id 1073)
+      (mask "0011")
+    )
+    (autotile
+      (id 1074)
+      (mask "0010")
+    )
+    (autotile
+      (id 1077)
+      (mask "0101")
+    )
+    (autotile
+      (id 1079)
+      (mask "1010")
+    )
+    (autotile
+      (id 1082)
+      (mask "0100")
+    )
+    (autotile
+      (id 1083)
+      (mask "1100")
+    )
+    (autotile
+      (id 1084)
+      (mask "1000")
+    )
+    (autotile
+      (id 1075)
+      (mask "1110")
+    )
+    (autotile
+      (id 1076)
+      (mask "1101")
+    )
+    (autotile
+      (id 1080)
+      (mask "1011")
+    )
+    (autotile
+      (id 1081)
+      (mask "0111")
+    )
+    (autotile
+      (id 1085)
+      (mask "0110")
+    )
+    (autotile
+      (id 1086)
+      (mask "1001")
+    )
+  )
+
+  (autotileset-corner
+    (name "tropical_grass")
+    (default 1093)
+    (autotile
+      (id 1093)
+      (mask "1111")
+    )
+    (autotile
+      (id 1087)
+      (mask "0001")
+    )
+    (autotile
+      (id 1088)
+      (mask "0011")
+    )
+    (autotile
+      (id 1089)
+      (mask "0010")
+    )
+    (autotile
+      (id 1092)
+      (mask "0101")
+    )
+    (autotile
+      (id 1094)
+      (mask "1010")
+    )
+    (autotile
+      (id 1097)
+      (mask "0100")
+    )
+    (autotile
+      (id 1098)
+      (mask "1100")
+    )
+    (autotile
+      (id 1099)
+      (mask "1000")
+    )
+    (autotile
+      (id 1090)
+      (mask "1110")
+    )
+    (autotile
+      (id 1091)
+      (mask "1101")
+    )
+    (autotile
+      (id 1095)
+      (mask "1011")
+    )
+    (autotile
+      (id 1096)
+      (mask "0111")
+    )
+    (autotile
+      (id 1100)
+      (mask "0110")
+    )
+    (autotile
+      (id 1101)
+      (mask "1001")
+    )
+  )
+
+  (autotileset-corner
+    (name "tropical_grass_on_mud")
+    (default 1093)
+    (autotile
+      (id 1093)
+      (mask "1111")
+    )
+    (autotile
+      (id 1102)
+      (mask "0001")
+    )
+    (autotile
+      (id 1103)
+      (mask "0011")
+    )
+    (autotile
+      (id 1104)
+      (mask "0010")
+    )
+    (autotile
+      (id 1107)
+      (mask "0101")
+    )
+    (autotile
+      (id 1108)
+      (mask "1010")
+    )
+    (autotile
+      (id 1111)
+      (mask "0100")
+    )
+    (autotile
+      (id 1112)
+      (mask "1100")
+    )
+    (autotile
+      (id 1113)
+      (mask "1000")
+    )
+    (autotile
+      (id 1105)
+      (mask "1110")
+    )
+    (autotile
+      (id 1106)
+      (mask "1101")
+    )
+    (autotile
+      (id 1109)
+      (mask "1011")
+    )
+    (autotile
+      (id 1110)
+      (mask "0111")
+    )
+    (autotile
+      (id 1114)
+      (mask "0110")
+    )
+    (autotile
+      (id 1115)
+      (mask "1001")
+    )
+  )
   
 )
 
