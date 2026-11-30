@@ -3577,6 +3577,83 @@
       (mask "1001")
     )
   )
+
+  (autotileset-corner
+    (name "tropical_tree_tops")
+    (default 1137)
+    (autotile
+      (id 1137)
+      (alt-id
+        (id 1146)
+        (weight 0.15)
+      )
+      (alt-id
+        (id 1147)
+        (weight 0.15)
+      )
+      (alt-id
+        (id 1148)
+        (weight 0.1)
+      )
+      (mask "1111")
+    )
+    (autotile
+      (id 1131)
+      (mask "0001")
+    )
+    (autotile
+      (id 1132)
+      (mask "0011")
+    )
+    (autotile
+      (id 1133)
+      (mask "0010")
+    )
+    (autotile
+      (id 1136)
+      (mask "0101")
+    )
+    (autotile
+      (id 1138)
+      (mask "1010")
+    )
+    (autotile
+      (id 1141)
+      (mask "0100")
+    )
+    (autotile
+      (id 1142)
+      (mask "1100")
+    )
+    (autotile
+      (id 1143)
+      (mask "1000")
+    )
+    (autotile
+      (id 1134)
+      (mask "1110")
+    )
+    (autotile
+      (id 1135)
+      (mask "1101")
+    )
+    (autotile
+      (id 1139)
+      (mask "1011")
+    )
+    (autotile
+      (id 1140)
+      (mask "0111")
+    )
+    (autotile
+      (id 1144)
+      (mask "0110")
+    )
+    (autotile
+      (id 1145)
+      (mask "1001")
+    )
+  )
   
 )
 
