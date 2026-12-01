@@ -17,10 +17,9 @@
 #ifndef HEADER_SUPERTUX_BADGUY_WILLOWISP_HPP
 #define HEADER_SUPERTUX_BADGUY_WILLOWISP_HPP
 
+#include "audio/sound_source.hpp"
 #include "badguy/badguy.hpp"
 #include "object/path_object.hpp"
-
-class SoundSource;
 
 /**
  * @scripting

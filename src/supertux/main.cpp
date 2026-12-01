@@ -647,7 +647,7 @@ Main::launch_game(const CommandLineArguments& args)
     {
       // PhysFS doesn't like relative paths
 #ifdef WIN32
-      std::wstring wpath = std::filesystem::weakly_canonical({ start_level });
+      std::wstring wpath = std::filesystem::weakly_canonical({ start_level }).generic_wstring();
       std::wstring_convert<std::codecvt_utf8<wchar_t>, wchar_t> converter;
       start_level = converter.to_bytes(wpath);
 #else
@@ -710,7 +710,7 @@ Main::launch_game(const CommandLineArguments& args)
         if (g_config->tux_spawn_pos)
         {
           // FIXME: Specify start pos for multiple players
-          session->get_current_sector().get_players()[0]->set_pos(*g_config->tux_spawn_pos);
+          session->set_start_pos(args.sector.value_or(DEFAULT_SECTOR_NAME), *g_config->tux_spawn_pos);
         }
         session->restart_level();
         m_screen_manager->push_screen(std::move(session));
