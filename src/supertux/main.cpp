@@ -647,7 +647,7 @@ Main::launch_game(const CommandLineArguments& args)
     {
       // PhysFS doesn't like relative paths
 #ifdef WIN32
-      std::wstring wpath = std::filesystem::weakly_canonical({ start_level });
+      std::wstring wpath = std::filesystem::weakly_canonical({ start_level }).generic_wstring();
       std::wstring_convert<std::codecvt_utf8<wchar_t>, wchar_t> converter;
       start_level = converter.to_bytes(wpath);
 #else
