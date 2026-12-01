@@ -17,13 +17,14 @@
 
   (action
     (name "iced-left")
-    (hitbox 5 17 36 26)
-    (images "leafshot-0.png"))
+    (hitbox -1 6 64 45)
+    (images "leafshot-0.png")
+  )
   (action
     (name "iced-right")
-    (hitbox 23 17 36 26)
-    (mirror-action "iced-left"))
-
+    (hitbox 2 6 64 45)
+    (mirror-action "iced-left")
+  )
   (action
     (hitbox 5 17 36 26)
     (name "burning-left")
