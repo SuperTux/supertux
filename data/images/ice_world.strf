@@ -4,7 +4,7 @@
   (source "autotiles_ice_world.satc")
 )
 
-;; worldmap tiles - next id: 1167
+;; worldmap tiles - next id: 1179
 
 (tilegroup
 	(name (_ "Snow"))
@@ -864,14 +864,15 @@
 		0   896 897 902 903 0   0
 	)
 )
-(width 3)(height 4)
+(tiles
+	(width 3)(height 4)
 	(images "worldmap/shared/temple.png")
 	(ids
 		1167 1168 1169
 		1170 1171 1172
 		1173 1174 1175
 		1176 1177 1178
-		)
+	)
 )
 (tiles
 	(width 3)(height 3)

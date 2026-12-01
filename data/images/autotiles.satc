@@ -7172,6 +7172,350 @@
     )
   
   )
+
+  (autotileset
+    (name "tropical_castle")
+    (default 8811)
+    
+    (autotile
+      (id 8811)
+      
+      (alt-id
+        (id 8843)
+        (period-x 2 1)
+        (period-y 2 0)
+        (weight 0.1)
+      )
+      (alt-id
+        (id 8843)
+        (period-x 2 0)
+        (period-y 2 1)
+        (weight 0.1)
+      )
+      (alt-id
+        (id 8855)
+        (period-x 2 1)
+        (period-y 2 0)
+        (weight 0.1)
+      )
+      (alt-id
+        (id 8855)
+        (period-x 2 0)
+        (period-y 2 1)
+        (weight 0.1)
+      )
+      
+      (alt-id
+        (id 8854)
+        (period-x 2 0)
+        (period-y 2 0)
+        (weight 0.05)
+      )
+      (alt-id
+        (id 8854)
+        (period-x 2 1)
+        (period-y 2 1)
+        (weight 0.05)
+      )
+      (alt-id
+        (id 8856)
+        (period-x 2 0)
+        (period-y 2 0)
+        (weight 0.05)
+      )
+      (alt-id
+        (id 8856)
+        (period-x 2 1)
+        (period-y 2 1)
+        (weight 0.05)
+      )
+      
+      (alt-id
+        (id 8810)
+        (period-x 2 0)
+        (period-y 2 0)
+      )
+      (alt-id
+        (id 8810)
+        (period-x 2 1)
+        (period-y 2 1)
+      )
+      
+      (solid #t)
+      (mask "11111111")
+      (mask "*0*11*0*")
+      
+      (mask "0*0110*0")
+      (mask "11011110")
+      (mask "01111011")
+      
+      (mask "01011*0*")
+      (mask "*0*11010")
+      
+    )
+    
+    (autotile
+      (id 8809)
+      (alt-id
+        (id 8800)
+        (period-x 2 0)
+        (period-y 2 0)
+      )
+      (alt-id
+        (id 8800)
+        (period-x 2 1)
+        (period-y 2 1)
+      )
+      (solid #t)
+      (mask "*1101*11")
+      (mask "*0*01*0*")
+      
+      (mask "**001**0")
+      
+      (mask "*0101*10")
+      (mask "*1001*01")
+    )
+    
+    (autotile
+      (id 8812)
+      (alt-id
+        (id 8801)
+        (period-x 2 0)
+        (period-y 2 0)
+      )
+      (alt-id
+        (id 8801)
+        (period-x 2 1)
+        (period-y 2 1)
+      )
+      (solid #t)
+      (mask "11*1011*")
+      (mask "*0*10*0*")
+      
+      (mask "0**100**")
+      
+      (mask "10*1001*")
+      (mask "01*1010*")
+    )
+    
+    (autotile
+      (id 8817)
+      (solid #t)
+      (mask "*1*00*1*")
+      (mask "*0*00*0*")
+    )
+    
+    (autotile
+      (id 8796)
+      (solid #t)
+      (mask "*0*01*11")
+      (mask "01001*11")
+      
+    )
+    
+    (autotile
+      (id 8814)
+      (alt-id
+        (id 8798)
+        (period-x 2 0)
+        (period-y 2 0)
+      )
+      (alt-id
+        (id 8798)
+        (period-x 2 1)
+        (period-y 2 1)
+      )
+      (solid #t)
+      (mask "*0*11111")
+      
+      (mask "01011111")
+      
+    )
+    
+    (autotile
+      (id 8799)
+      (solid #t)
+      (mask "*0*1011*")
+      (mask "0101011*")
+    )
+    
+    (autotile
+      (id 8804)
+      (solid #t)
+      (mask "*0*00*1*")
+    )
+    
+    (autotile
+      (id 8822)
+      (solid #t)
+      (mask "*1101*0*")
+      (mask "*1101010")
+    )
+    
+    (autotile
+      (id 8827)
+      (alt-id
+        (id 8824)
+        (period-x 2 0)
+        (period-y 2 0)
+      )
+      (alt-id
+        (id 8824)
+        (period-x 2 1)
+        (period-y 2 1)
+      )
+      (alt-id
+        (id 8826)
+        (weight -1)
+      )
+      (alt-id
+        (id 8823)
+        (weight -1)
+      )
+      (solid #t)
+      (mask "11111*0*")
+      
+      (mask "11111010")
+    )
+    
+    (autotile
+      (id 8825)
+      (solid #t)
+      (mask "11*10*0*")
+      (mask "11*10010")
+    )
+    
+    (autotile
+      (id 8830)
+      (solid #t)
+      (mask "*1*00*0*")
+    )
+    
+    (autotile
+      (id 8841)
+      (alt-id
+        (id 8815)
+        (period-x 2 0)
+        (period-y 2 0)
+      )
+      (alt-id
+        (id 8815)
+        (period-x 2 1)
+        (period-y 2 1)
+      )
+      (solid #t)
+      (mask "11111110")
+      (mask "01111*00")
+      
+      (mask "01111010")
+      (mask "01111001")
+      
+      (mask "01111101")
+    )
+    
+    (autotile
+      (id 8794)
+      (solid #t)
+      (mask "*1101110")
+    )
+    
+    (autotile
+      (id 8842)
+      (alt-id
+        (id 8816)
+        (period-x 2 0)
+        (period-y 2 0)
+      )
+      (alt-id
+        (id 8816)
+        (period-x 2 1)
+        (period-y 2 1)
+      )
+      (solid #t)
+      (mask "11111011")
+      (mask "1101100*")
+      
+      (mask "11011100")
+      (mask "11011010")
+      
+      (mask "11011101")
+    )
+    
+    (autotile
+      (id 8795)
+      (solid #t)
+      (mask "11*10011")
+    )
+    
+    (autotile
+      (id 8828)
+      (alt-id
+        (id 8802)
+        (period-x 2 0)
+        (period-y 2 0)
+      )
+      (alt-id
+        (id 8802)
+        (period-x 2 1)
+        (period-y 2 1)
+      )
+      (solid #t)
+      (mask "11011111")
+      (mask "*0011011")
+      
+      (mask "00111011")
+      (mask "01011011")
+      
+      (mask "10111011")
+    )
+    
+    (autotile
+      (id 8791)
+      (solid #t)
+      (mask "11001*11")
+    )
+    
+    (autotile
+      (id 8829)
+      (alt-id
+        (id 8803)
+        (period-x 2 0)
+        (period-y 2 0)
+      )
+      (alt-id
+        (id 8803)
+        (period-x 2 1)
+        (period-y 2 1)
+      )
+      (solid #t)
+      (mask "01111111")
+      (mask "00*11110")
+      
+      (mask "10011110")
+      (mask "01011110")
+      
+      (mask "10111110")
+    )
+    
+    (autotile
+      (id 8792)
+      (solid #t)
+      (mask "0111011*")
+    )
+    
+    (autotile
+      (id 8790)
+      (solid #t)
+      (mask "11011011")
+    )
+    
+    (autotile
+      (id 8793)
+      (solid #t)
+      (mask "01111110")
+    )
+  
+  )
   
     (autotileset-corner
     (name "lightmap_white")
