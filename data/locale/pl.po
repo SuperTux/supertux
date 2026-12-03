@@ -3,6 +3,7 @@
 # This file is distributed under the same license as the SuperTux package.
 # 
 # Translators:
+# Raster96, 2026
 # Alina Gobarov, 2024-2025
 # Arkadiusz Chojnicki <bunx12@gmail.com>, 2018-2019
 # Benjamin Leduc <giby_the_kid@yahoo.fr>, 2015
@@ -307,11 +308,11 @@ msgstr "Leśne tło"
 
 #: data/images/tiles.strf:994
 msgid "Corrupted Forest"
-msgstr ""
+msgstr "Skażony las"
 
 #: data/images/tiles.strf:1238
 msgid "Corrupted Background"
-msgstr ""
+msgstr "Skażone tło"
 
 #: data/images/tiles.strf:1390
 msgid "Jagged Rocks"
@@ -1149,7 +1150,7 @@ msgstr "Zeekling"
 
 #: src/control/joystick_config.cpp:86
 msgid "Joystick Mappings"
-msgstr "Ustawienia dżojstika"
+msgstr "Ustawienia joysticka"
 
 #: src/editor/editor.cpp:345
 msgid "Note: Draggables are now hidden. Press Ctrl+H to show again."
@@ -3391,7 +3392,7 @@ msgstr "Wymagany czas przejścia poziomu"
 
 #: src/supertux/main.cpp:895
 msgid "New release: SuperTux {}!"
-msgstr ""
+msgstr "Nowa wersja: SuperTux {}!"
 
 #: src/supertux/main.cpp:896
 msgid "Click for more details."
@@ -3404,6 +3405,10 @@ msgid ""
 "\n"
 "Do you want to visit the website now?"
 msgstr ""
+"Nowa wersja SuperTux ({}) jest dostępna!\n"
+"Aby uzyskać więcej informacji, możesz odwiedzić stronę SuperTux.\n"
+"\n"
+"Czy chcesz teraz odwiedzić stronę?"
 
 #: src/supertux/main.cpp:910
 msgid "Checking for new releases..."
@@ -3830,7 +3835,7 @@ msgstr "Kolor podświetlenia w edytorze"
 
 #: src/supertux/menu/custom_menu_menu.cpp:62
 msgid "Editor Grab Color"
-msgstr ""
+msgstr "Kolor chwytania w edytorze"
 
 #: src/supertux/menu/custom_menu_menu.cpp:64
 msgid "Reset to defaults"
@@ -3878,7 +3883,7 @@ msgstr "Użyj czcionek rastrowych"
 
 #: src/supertux/menu/debug_menu.cpp:76
 msgid "Show Tile IDs in Editor Toolbox"
-msgstr ""
+msgstr "Pokazuj ID płytek w panelu narzędzi edytora"
 
 #: src/supertux/menu/debug_menu.cpp:77
 msgid "Hide Player HUD"
@@ -4388,7 +4393,7 @@ msgstr "Usuń sektor"
 
 #: src/supertux/menu/editor_settings.cpp:33
 msgid "Editor Settings"
-msgstr ""
+msgstr "Ustawienia edytora"
 
 #: src/supertux/menu/editor_settings.cpp:37
 msgid "tiny tile (4px)"
@@ -4546,7 +4551,7 @@ msgstr "Discord (wyłączony; nie skompilowany)"
 #: src/supertux/menu/joystick_menu.cpp:54
 #: src/supertux/menu/options_menu.cpp:199
 msgid "Setup Joystick"
-msgstr "Ustaw dżojstik"
+msgstr "Ustaw joystick"
 
 #: src/supertux/menu/joystick_menu.cpp:57
 msgid "Manual Configuration"
@@ -4613,11 +4618,11 @@ msgstr "Skok = W górę"
 
 #: src/supertux/menu/joystick_menu.cpp:94
 msgid "No Joysticks found"
-msgstr "Nie znaleziono dżojstika"
+msgstr "Nie znaleziono joysticka"
 
 #: src/supertux/menu/joystick_menu.cpp:95
 msgid "Scan for Joysticks"
-msgstr "Szukaj dżojstików"
+msgstr "Szukaj joysticków"
 
 #: src/supertux/menu/joystick_menu.cpp:99
 msgid "Globally Ignore Joystick Axis"
@@ -4805,13 +4810,15 @@ msgstr "Zezwalaj na przyporządkowanie wielu kontrolerów do jednego gracza"
 
 #: src/supertux/menu/multiplayer_menu.cpp:36
 msgid "Unlock player limit"
-msgstr ""
+msgstr "Odblokuj limit graczy"
 
 #: src/supertux/menu/multiplayer_menu.cpp:37
 msgid ""
 "Allow having more than 4 players. Some interface elements may overflow out "
 "of the screen."
 msgstr ""
+"Pozwala na grę ponad 4 graczy. Niektóre elementy interfejsu mogą wyjść poza "
+"ekran."
 
 #: src/supertux/menu/multiplayer_menu.cpp:39
 msgid "Manage Players"
@@ -4819,13 +4826,15 @@ msgstr "Zarządzaj Graczami"
 
 #: src/supertux/menu/multiplayer_player_menu.cpp:41
 msgid "Play with the keyboard"
-msgstr "Graz na klawiaturze"
+msgstr "Gra na klawiaturze"
 
 #: src/supertux/menu/multiplayer_player_menu.cpp:42
 msgid ""
 "Don't automatically bind controllers to this player, and spawn it even if it"
 " has no controller."
 msgstr ""
+"Nie przypisuj automatycznie kontrolerów do tego gracza i twórz go, nawet jeśli "
+"nie ma kontrolera."
 
 #: src/supertux/menu/multiplayer_player_menu.cpp:60
 msgid "Remove Player"
@@ -4869,11 +4878,11 @@ msgstr "Ta wersja SuperTux nie obsługuje joysticków z dźwiękiem; \nsprawdź 
 
 #: src/supertux/menu/multiplayer_players_menu.cpp:48
 msgid "Add Player (Keyboard)"
-msgstr ""
+msgstr "Dodaj gracza (klawiatura)"
 
 #: src/supertux/menu/multiplayer_players_menu.cpp:60
 msgid "Add Player (Controller)"
-msgstr ""
+msgstr "Dodaj gracza (kontroler)"
 
 #: src/supertux/menu/multiplayer_players_menu.cpp:74
 msgid "Remove Last Player"
@@ -4946,20 +4955,24 @@ msgid ""
 "Smooth camera motion, generating intermediate frames. This has a noticeable "
 "effect on monitors at >> 60Hz. Moving objects may be blurry."
 msgstr ""
+"Płynny ruch kamery, generujący pośrednie klatki. Ma zauważalny efekt na "
+"monitorach >> 60Hz. Ruchome obiekty mogą być rozmazane."
 
 #: src/supertux/menu/options_menu.cpp:134
 msgid "Fancy Effects"
-msgstr ""
+msgstr "Zaawansowane efekty"
 
 #: src/supertux/menu/options_menu.cpp:135
 msgid ""
 "Applies fancy effects such as blur, clear tile refraction, and various other"
 " effects deemed \"fancy\". May significantly degrade performance."
-msgstr "Stosuje efekty specjalne, takie jak rozmycie, wyraźne załamanie światła i inne efekty uważane za „specjalne”. Może znacznie obniżyć wydajność."
+msgstr ""
+"Stosuje zaawansowane efekty, takie jak rozmycie, wyraźne załamanie światła "
+"i inne efekty uważane za \"specjalne\". Może znacznie obniżyć wydajność."
 
 #: src/supertux/menu/options_menu.cpp:145
 msgid "Camera Peek Multiplier"
-msgstr ""
+msgstr "Szybkość rozglądania kamerą"
 
 #: src/supertux/menu/options_menu.cpp:146
 msgid ""
@@ -4967,6 +4980,9 @@ msgid ""
 "\n"
 "0 = No Peek, 1 = Instant Peek"
 msgstr ""
+"Jak szybko kamera przesuwa się gdy rozglądasz się w różnych kierunkach.\n"
+"\n"
+"0 = Bez rozglądania, 1 = Natychmiastowe"
 
 #: src/supertux/menu/options_menu.cpp:148
 msgid "Change Video System"
@@ -5080,11 +5096,11 @@ msgstr "Włącz płynne przejścia obrazu i menu"
 
 #: src/supertux/menu/options_menu.cpp:219
 msgid "Show game timer"
-msgstr ""
+msgstr "Pokazuj timer gry"
 
 #: src/supertux/menu/options_menu.cpp:220
 msgid "Show a game timer while playing a level"
-msgstr ""
+msgstr "Pokazuje timer gry podczas grania w poziom"
 
 #: src/supertux/menu/options_menu.cpp:222
 msgid "Custom title screen levels"
@@ -5147,47 +5163,51 @@ msgstr "Czy gra renderuje jej własny kursor, czy używa systemowego kursora"
 
 #: src/supertux/menu/options_menu.cpp:255
 msgid "Use native custom cursor"
-msgstr ""
+msgstr "Używaj natywnego niestandardowego kursora"
 
 #: src/supertux/menu/options_menu.cpp:255
 msgid "Whether the game uses a native custom cursor or renders it in the game"
-msgstr ""
+msgstr "Czy gra używa natywnego niestandardowego kursora czy renderuje go w grze"
 
 #: src/supertux/menu/options_menu.cpp:257
 msgid "Precise scrolling"
-msgstr ""
+msgstr "Precyzyjne przewijanie"
 
 #: src/supertux/menu/options_menu.cpp:258
 msgid ""
 "Most modern touchpads report precise scrolling events.\n"
 "Disable this if scrolling with a typical mouse seems unusual, or you simply dislike it"
 msgstr ""
+"Większość nowoczesnych touchpadów zgłasza precyzyjne zdarzenia przewijania.\n"
+"Wyłącz to, jeśli przewijanie typową myszą wydaje się dziwne lub po prostu ci się nie podoba"
 
 #: src/supertux/menu/options_menu.cpp:260
 msgid "Invert horizontal scrolling"
-msgstr ""
+msgstr "Odwróć przewijanie poziome"
 
 #: src/supertux/menu/options_menu.cpp:261
 msgid "Inverts scrolling in the X-axis"
-msgstr ""
+msgstr "Odwraca przewijanie w osi X"
 
 #: src/supertux/menu/options_menu.cpp:263
 msgid "Invert vertical scrolling"
-msgstr ""
+msgstr "Odwróć przewijanie pionowe"
 
 #: src/supertux/menu/options_menu.cpp:264
 msgid "Inverts scrolling in the Y-axis"
-msgstr ""
+msgstr "Odwraca przewijanie w osi Y"
 
 #: src/supertux/menu/options_menu.cpp:270
 msgid ""
 "Don't attempt to scale or apply any aspect ratio. Ignores some video "
 "settings. Useful for arcade cabinets or unusual screens."
 msgstr ""
+"Nie próbuj skalować ani stosować żadnego współczynnika proporcji. Ignoruje niektóre ustawienia "
+"wideo. Przydatne dla automatów arcade lub nietypowych ekranów."
 
 #: src/supertux/menu/options_menu.cpp:270
 msgid "Force full viewport"
-msgstr ""
+msgstr "Wymuś pełny viewport"
 
 #: src/supertux/menu/options_menu.cpp:274
 msgid "Check for new releases"
@@ -5469,7 +5489,7 @@ msgstr "Wystąpił błąd podczas tworzenia profilu."
 
 #: src/supertux/menu/sorted_contrib_menu.cpp:45
 msgid "Collect {} more Tux Dolls in Story Mode to unlock!"
-msgstr ""
+msgstr "Zbierz jeszcze {} Awatarów Tuxa w Trybie Fabularnym aby odblokować!"
 
 #: src/supertux/menu/video_system_menu.cpp:40
 msgid "Select Video System"

@@ -3,6 +3,7 @@
 # This file is distributed under the same license as the SuperTux package.
 # 
 # Translators:
+# Raster96, 2026
 # Arkadiusz Chojnicki <bunx12@gmail.com>, 2019
 # Krzysztof Szeląg, 2015-2016,2018
 # Krzysztof Szeląg, 2019
@@ -64,6 +65,82 @@ msgstr "W zaroślach"
 msgid "Bouncy Coils"
 msgstr "Sprężyste kręgi"
 
+#: data/levels/world2/cave_patrol.stl:3
+msgid "Cave Patrol"
+msgstr "Jaskiniowy patrol"
+
+#: data/levels/world2/cave_patrol.stl:147
+msgid ""
+"-Ice Rosette\n"
+"!images/powerups/iceflower/ice_flower-0.png\n"
+"#The ice rosette gives Tux the ability to shoot iceballs that can freeze most creatures.\n"
+"#Frozen creatures can be picked up, carried and thrown!"
+msgstr "-Rozeta lodowa\n!images/powerups/iceflower/ice_flower-0.png\n#Rozeta lodowa daje Tuxowi umiejętność strzelania lodowymi kulami, które mogą zamrozić większość stworzeń.\n#Zamrożone stworzenia można podnosić, nosić i rzucać!"
+
+#: data/levels/world2/collapse_imminent.stl:3
+msgid "Collapse Imminent"
+msgstr "Zawalenie się nieuniknione"
+
+#: data/levels/world2/corrupted_cutscene.stl:3
+msgid "From Afar It Spreads"
+msgstr "Z daleka się szerzy"
+
+#: data/levels/world2/scripts_corrupted_cutscene.txt:2
+msgid "Never had Tux been missing sunlight more than ever before."
+msgstr "Nigdy wcześniej Tux tak bardzo nie tęsknił za światłem słonecznym."
+
+#: data/levels/world2/scripts_corrupted_cutscene.txt:3
+msgid ""
+"Since the rain had stopped and the sky was clear, Tux hoped to have found a "
+"nice, safe place to take a short break."
+msgstr "Ponieważ deszcz ustał i niebo się wypogodziło, Tux miał nadzieję znaleźć miłe, bezpieczne miejsce, aby zrobić krótką przerwę."
+
+#: data/levels/world2/scripts_corrupted_cutscene.txt:4
+msgid ""
+"Just as he was about to rest, the sudden sound of rustling leaves from a "
+"bush nearby startled Tux."
+msgstr "Gdy właśnie miał odpocząć, nagły szelest liści z pobliskiego krzaka przestraszył Tuxa."
+
+#: data/levels/world2/scripts_corrupted_cutscene.txt:5
+msgid ""
+"He went to investigate and got startled by a Vicious Ivy, tumbling out of "
+"the bushes!"
+msgstr "Poszedł zbadać sprawę i został zaskoczony przez Jadowitego Bluszcza, wypadającego z krzaków!"
+
+#: data/levels/world2/scripts_corrupted_cutscene.txt:6
+msgid ""
+"However, this one looked different. Its usual bright green leaves seemed to "
+"have turned an ailing purple."
+msgstr "Jednak ten wyglądał inaczej. Jego zwykle jasne zielone liście wydawały się przybrać chorobliwy fioletowy kolor."
+
+#: data/levels/world2/scripts_corrupted_cutscene.txt:7
+msgid ""
+"Before Tux even had the chance to think about what had happened to the poor "
+"thing, the ground began to shake violently..."
+msgstr "Zanim Tux zdążył pomyśleć, co się stało z biednym stworzeniem, ziemia zaczęła się gwałtownie trząść..."
+
+#: data/levels/world2/scripts_corrupted_cutscene.txt:8
+msgid ""
+"Massive purple roots burst through the ground, followed by an onslaught of "
+"many more coming closer and closer!"
+msgstr "Masywne fioletowe korzenie wyłoniły się spod ziemi, a za nimi nadciągało wiele więcej, coraz bliżej i bliżej!"
+
+#: data/levels/world2/scripts_corrupted_cutscene.txt:9
+msgid ""
+"Tux panicked! Whatever these roots were, they were covering everything. "
+"Where could he go?"
+msgstr "Tux spanikował! Czymkolwiek były te korzenie, pokrywały wszystko. Dokąd mógł pójść?"
+
+#: data/levels/world2/scripts_corrupted_cutscene.txt:10
+msgid ""
+"But he cannot give up now! Tux could not leave her behind. Not in a place "
+"being overrun by these violent roots."
+msgstr "Ale nie może się teraz poddać! Tux nie mógł jej zostawić. Nie w miejscu opanowanym przez te gwałtowne korzenie."
+
+#: data/levels/world2/scripts_corrupted_cutscene.txt:11
+msgid "He must rescue Penny! He must get to that tower!"
+msgstr "Musi uratować Penny! Musi dostać się do tej wieży!"
+
 #: data/levels/world2/bye_bye_forest.stl:3
 msgid "Bye Bye Forest"
 msgstr "Żegnaj lesie"
@@ -72,9 +149,115 @@ msgstr "Żegnaj lesie"
 msgid "Crumbling Path"
 msgstr "Rozpadająca się trasa"
 
+#: data/levels/world2/drop_ball.stl:3
+msgid "Drop The Ball"
+msgstr "Upuść piłkę"
+
+#: data/levels/world2/entangled_roots.stl:3
+msgid "Entangled in Roots"
+msgstr "Uwikłany w korzeniach"
+
 #: data/levels/world2/darkness_awaits.stl:3
 msgid "Darkness Awaits"
 msgstr "Ciemność czeka"
+
+#: data/levels/world2/flooded_chambers.stl:3
+msgid "Flooded Chambers"
+msgstr "Zalane komnaty"
+
+#: data/levels/world2/floral_blossom.stl:3
+msgid "Floral Blossom"
+msgstr "Kwiatowy rozkwit"
+
+#: data/levels/world2/scripts_floral_blossom.txt:2
+msgid ""
+"Despite the Ghost Tree's defeat and a sliver of life returning to the once "
+"lush forest, the land was still in shambles."
+msgstr "Pomimo porażki Drzewa Duchów i powrotu odrobiny życia do niegdyś bujnego lasu, ziemia wciąż była w ruinie."
+
+#: data/levels/world2/scripts_floral_blossom.txt:3
+msgid ""
+"The ground was riddled with cracks and crevices. And now one of them was "
+"blocking Tux's path..."
+msgstr "Ziemia była pełna pęknięć i szczelin. A teraz jedna z nich blokowała drogę Tuxa..."
+
+#: data/levels/world2/scripts_floral_blossom.txt:4
+msgid ""
+"Fortunately for him, a Granito, alive and well, revealed themself, excited "
+"to see him on the other side of the crevice."
+msgstr "Na szczęście dla niego Granito, żywy i zdrowy, ujawnił się, podekscytowany widząc go po drugiej stronie szczeliny."
+
+#: data/levels/world2/scripts_floral_blossom.txt:5
+msgid ""
+"The Granito spoke of 3 groups of his fellow Granito who had gotten lost when"
+" trying to escape the roots to the east coast."
+msgstr "Granito opowiedział o 3 grupach swoich towarzyszy Granito, którzy się zgubili próbując uciec przed korzeniami na wschodnie wybrzeże."
+
+#: data/levels/world2/scripts_floral_blossom.txt:6
+msgid ""
+"They were swallowed by the earth as the ground collapsed in on itself. If "
+"Tux could help find them they could help him reach the other side."
+msgstr "Zostali pochłonięci przez ziemię, gdy grunt zawalił się sam w sobie. Jeśli Tux pomoże ich znaleźć, oni pomogą mu dostać się na drugą stronę."
+
+#: data/levels/world2/scripts_floral_blossom.txt:7
+msgid ""
+"Tux agreed to help! Soon after he noticed a dying roots revealing a path "
+"underneath, he began his search for the lost Granito."
+msgstr "Tux zgodził się pomóc! Wkrótce po tym, jak zauważył obumierające korzenie odsłaniające ścieżkę pod spodem, rozpoczął poszukiwania zagubionych Granito."
+
+#: data/levels/world2/scripts_floral_blossom.txt:8
+msgid ""
+"With the help of the saved Granito, Tux managed to reach the other side."
+msgstr "Z pomocą uratowanych Granito, Tux zdołał dotrzeć na drugą stronę."
+
+#: data/levels/world2/scripts_floral_blossom.txt:9
+msgid ""
+"He was glad there were more Granito that had survived the Ghost Tree's "
+"overgrowth."
+msgstr "Był zadowolony, że było więcej Granito, które przetrwały nadmierny rozrost Drzewa Duchów."
+
+#: data/levels/world2/scripts_floral_blossom.txt:10
+msgid ""
+"One of the Granito asked him what a penguin like him was doing so far from "
+"the Antarctic."
+msgstr "Jeden z Granito zapytał go, co taki pingwin jak on robi tak daleko od Antarktydy."
+
+#: data/levels/world2/scripts_floral_blossom.txt:11
+msgid ""
+"Tux replied that he was looking for his friend Penny and that she was "
+"captured by an evil creature named \"Nolok\". A name the Granito remembered "
+"unpleasantly..."
+msgstr "Tux odpowiedział, że szuka swojej przyjaciółki Penny i że została porwana przez złe stworzenie o imieniu \"Nolok\". Imię, które Granito pamiętali nieprzyjemnie..."
+
+#: data/levels/world2/scripts_floral_blossom.txt:12
+msgid ""
+"The Granito mentioned they knew his homeland. But whether he still called it"
+" his home nor if he held Penny there, they do not know for certain."
+msgstr "Granito wspomniało, że znają jego ojczyznę. Ale czy nadal nazywa ją swoim domem, ani czy trzyma tam Penny, tego nie wiedzieli na pewno."
+
+#: data/levels/world2/scripts_floral_blossom.txt:13
+msgid ""
+"They offered to show Tux the way. It was the least they could do to show "
+"their gratitute."
+msgstr "Zaproponowali, że pokażą Tuxowi drogę. To była najmniejsza rzecz, którą mogli zrobić, aby okazać swoją wdzięczność."
+
+#: data/levels/world2/scripts_floral_blossom.txt:14
+msgid ""
+"Tux gladly accepted and together with a handful of Granito they soon made "
+"their way to the tropics, in the north-east."
+msgstr "Tux chętnie przyjął i razem z garstką Granito wkrótce wyruszyli w stronę tropików, na północny wschód."
+
+#: data/levels/world2/scripts_floral_blossom.txt:15
+msgid ""
+"The remaining Granito would stay behind, slowly rebuilding their home, now "
+"that the corruption was finally vanquished..."
+msgstr "Pozostali Granito zostali z tyłu, powoli odbudowując swój dom, teraz gdy zniszczenie w końcu zostało pokonane..."
+
+#: data/levels/world2/scripts_floral_blossom.txt:16
+#: data/levels/world2/scripts_floral_blossom.txt:17
+#: data/levels/world2/scripts_floral_blossom.txt:18
+msgid "Granito freed!"
+msgstr "Granito uwolniony!"
 
 #: data/levels/world2/find_big_fish.stl:3
 msgid "Find the Bigger Fish!"
@@ -88,13 +271,152 @@ msgstr "-Duża ryba… dla ciebie."
 msgid "A New Location"
 msgstr "Nowe miejsca"
 
+#: data/levels/world2/scripts_forest_intro.txt:2
+msgid "After quite the long trip, Tux arrived at the new biome."
+msgstr "Po dość długiej podróży Tux dotarł do nowego biomu."
+
+#: data/levels/world2/scripts_forest_intro.txt:3
+msgid ""
+"Tux was astonished by the scale of this colorful land which was quite "
+"different from his home."
+msgstr "Tux był zadziwiony rozmiarem tej kolorowej krainy, która bardzo różniła się od jego domu."
+
+#: data/levels/world2/scripts_forest_intro.txt:4
+msgid "But how was he ever going to find Nolok in this vast forest?"
+msgstr "Ale jak miał znaleźć Noloka w tym rozległym lesie?"
+
+#: data/levels/world2/scripts_forest_intro.txt:5
+msgid ""
+"Tux thought for a moment and decided to find a place high up to get a better"
+" view."
+msgstr "Tux zastanowił się przez chwilę i postanowił znaleźć wysokie miejsce, aby lepiej się rozejrzeć."
+
+#: data/levels/world2/scripts_forest_intro.txt:6
+msgid ""
+"Maybe he could find some kind of landmark to help him locate Nolok, wherever"
+" he may be."
+msgstr "Może znalazłby jakiś punkt orientacyjny, który pomógłby mu zlokalizować Noloka, gdziekolwiek by był."
+
 #: data/levels/world2/ghost_cutscene.stl:3
 msgid "What is Happening?"
 msgstr "Co się dzieje?"
 
+#: data/levels/world2/ghosttree_cutscene.stl:3
+msgid "The Root Of The Problem"
+msgstr "Korzeń problemu"
+
+#: data/levels/world2/scripts_ghosttree_cutscene.txt:2
+msgid ""
+"High on the very top of the dilapidated tower, once again Tux found... "
+"nothing."
+msgstr "Wysoko na samym szczycie zniszczonej wieży, Tux znów znalazł... nic."
+
+#: data/levels/world2/scripts_ghosttree_cutscene.txt:3
+msgid ""
+"He could not believe it. He was shocked. Confused. Was this not where he "
+"needed to go?"
+msgstr "Nie mógł w to uwierzyć. Był w szoku. Zdezorientowany. Czy to nie było miejsce, do którego miał dotrzeć?"
+
+#: data/levels/world2/scripts_ghosttree_cutscene.txt:4
+msgid "Did Nolok's hints trick him afterall? Did he walk into a trap?"
+msgstr "Czy wskazówki Noloka go oszukały? Czy wszedł w pułapkę?"
+
+#: data/levels/world2/scripts_ghosttree_cutscene.txt:5
+msgid ""
+"Tux had not long to think about all this, the tower began shaking violetly. "
+"His assumption prove correct instantly."
+msgstr "Tux nie miał długo czasu na zastanawianie się nad tym wszystkim, wieża zaczęła się gwałtownie trząść. Jego przypuszczenie natychmiast się potwierdziło."
+
+#: data/levels/world2/scripts_ghosttree_cutscene.txt:6
+msgid ""
+"He made it! He escaped the collapsing tower just in time as the structure "
+"now fully gave in. But the roots were not done yet!"
+msgstr "Udało mu się! Uciekł z zawalającej się wieży w samą porę, gdy konstrukcja całkowicie się zawaliła. Ale korzenie jeszcze nie skończyły!"
+
+#: data/levels/world2/scripts_ghosttree_cutscene.txt:7
+msgid ""
+"This was only the beginning, as he had found the root of the problem... "
+"towering over the small penguin."
+msgstr "To był tylko początek, ponieważ znalazł korzeń problemu... górujący nad małym pingwinem."
+
+#: data/levels/world2/scripts_ghosttree_cutscene.txt:8
+msgid ""
+"Tux watched in shock as the roots dug through the tower's walls, faster and "
+"faster. He had to get out of there, fast!"
+msgstr "Tux patrzył w szoku, jak korzenie przebijały się przez ściany wieży, coraz szybciej i szybciej. Musiał się stamtąd wydostać, szybko!"
+
+#: data/levels/world2/scripts_ghosttree_cutscene.txt:9
+msgid ""
+"The roots were now everywhere. The tower become more unstable by the second."
+" Slowly, it collapsed in on itself."
+msgstr "Korzenie były teraz wszędzie. Wieża stawała się coraz bardziej niestabilna z każdą sekundą. Powoli zawalała się sama w sobie."
+
+#: data/levels/world2/scripts_ghosttree_cutscene.txt:10
+msgid ""
+"Tux ran as fast as he could, but the roots would not let him leave as they "
+"blocked off the only path to the main entrance."
+msgstr "Tux biegł tak szybko, jak mógł, ale korzenie nie pozwoliły mu odejść, blokując jedyną drogę do głównego wejścia."
+
+#: data/levels/world2/scripts_ghosttree_cutscene.txt:11
+msgid ""
+"Across the hallway, on the other side, there was a huge crack in the wall. "
+"Tux saw himself forced to take the leap of faith, if he wished to not be "
+"crushed."
+msgstr "Po drugiej stronie korytarza, w ścianie, była ogromna szczelina. Tux zobaczył, że jest zmuszony do skoku w nieznane, jeśli nie chce zostać zmiażdżony."
+
+#: data/levels/world2/ghosttreewin_cutscene.stl:3
+msgid "Nature Is Healing"
+msgstr "Natura się odradza"
+
+#: data/levels/world2/scripts_ghosttreewin_cutscene.txt:2
+msgid "Was it over? Was the nightmare finally over?"
+msgstr "Czy to już koniec? Czy ten koszmar w końcu się skończył?"
+
+#: data/levels/world2/scripts_ghosttreewin_cutscene.txt:3
+msgid ""
+"Tux could not believe his eyes, but it seemed so! The roots began "
+"retreating. The ground looked more vital again."
+msgstr "Tux nie mógł uwierzyć własnym oczom, ale tak się wydawało! Korzenie zaczęły się wycofywać. Ziemia znów wyglądała na pełną życia."
+
+#: data/levels/world2/scripts_ghosttreewin_cutscene.txt:4
+msgid ""
+"Though as much as he was ecstatic about seeing the land restored and "
+"beginning to heal... where to now?"
+msgstr "Choć był zachwycony widząc, jak ziemia została przywrócona i zaczyna się goić... dokąd teraz?"
+
+#: data/levels/world2/scripts_ghosttreewin_cutscene.txt:5
+msgid ""
+"The forest, the tower... those were the only leads Tux had. He had no clue "
+"where Nolok could be hiding, if he even was here to begin with. Or rather "
+"anymore."
+msgstr "Las, wieża... to były jedyne tropy, które miał Tux. Nie miał pojęcia, gdzie mógłby się ukrywać Nolok, jeśli w ogóle tu był. A raczej, czy nadal tu jest."
+
+#: data/levels/world2/scripts_ghosttreewin_cutscene.txt:6
+msgid ""
+"There was no one around Tux could ask for help. All but the remains of "
+"corrupted husks littered the ground as he moved along in thought. No living "
+"creature in sight."
+msgstr "Wokół Tuxa nie było nikogo, kogo mógłby poprosić o pomoc. Tylko pozostałości zepsutych łupin zaśmiecały ziemię, gdy szedł pogrążony w myślach. Ani jednego żywego stworzenia w zasięgu wzroku."
+
+#: data/levels/world2/scripts_ghosttreewin_cutscene.txt:7
+msgid ""
+"Hoping to discover some kind of clue - anything! - Tux's best bet was to "
+"continue exploring this side of the forest, as destroyed as it may be."
+msgstr "Mając nadzieję odkryć jakąś wskazówkę - cokolwiek! - najlepszym pomysłem Tuxa było kontynuować eksplorację tej części lasu, jakkolwiek zniszczona by była."
+
+#: data/levels/world2/scripts_ghosttreewin_cutscene.txt:8
+msgid ""
+"There must be something, somewhere, able to help him to find Nolok! "
+"Right...?"
+msgstr "Musi być coś, gdzieś, co pomoże mu znaleźć Noloka! Prawda...?"
+
 #: data/levels/world2/ghostly_misery.stl:3
 msgid "Ghostly Misery"
 msgstr "Tajemnica duchów"
+
+#: data/levels/world2/ghosttree_boss.stl:3
+msgid "Roots of All Evil"
+msgstr "Korzenie wszelkiego zła"
 
 #: data/levels/world2/ghosttrees_challenges.stl:3
 msgid "Ghosttree's Challenges"
@@ -109,6 +431,18 @@ msgid ""
 "#Lanterns are used to make magic blocks solid, so you're able to walk atop "
 "of them."
 msgstr "#Lampy są używane po to, aby zmaterializować magiczne klocki. Wówczas możesz po nich chodzić."
+
+#: data/levels/world2/granito_village.stl:3
+msgid "Granito Village"
+msgstr "Wioska Granito"
+
+#: data/levels/world2/home_dead_home.stl:3
+msgid "Home Dead Home"
+msgstr "Dom martwy dom"
+
+#: data/levels/world2/hollow_earth.stl:3
+msgid "Hollowed Earth"
+msgstr "Wydrążona ziemia"
 
 #: data/levels/world2/going_underground.stl:3
 msgid "Going Underground"
@@ -144,6 +478,10 @@ msgstr "#Nie zapomnij o przełączniku!"
 msgid "A Mouldy Grotto"
 msgstr "Zatęchłe groty"
 
+#: data/levels/world2/mount_crushmore.stl:3
+msgid "Mount Crushmore"
+msgstr "Góra Crushmore"
+
 #: data/levels/world2/owls_again.stl:3
 msgid "The Owls again..."
 msgstr "Znów te sowy…"
@@ -152,17 +490,61 @@ msgstr "Znów te sowy…"
 msgid "Owls' Skydive Commando"
 msgstr "Sowi bombowiec"
 
+#: data/levels/world2/penguin_on_tree.stl:3
+msgid "Penguins Don't Grow On Trees"
+msgstr "Pingwiny nie rosną na drzewach"
+
 #: data/levels/world2/penguin_grow_trees.stl:3
 msgid "Penguins don't grow on Trees"
 msgstr "Pingwiny nie rosną na drzewach"
+
+#: data/levels/world2/rock_roll.stl:3
+msgid "Rock 'n' Roll"
+msgstr "Rock 'n' Roll"
+
+#: data/levels/world2/rock_roll.stl:117
+msgid ""
+"-Rock Shroom\n"
+"!images/powerups/earthflower/earth_flower-0.png\n"
+"#When holding the DOWN key while running, the Rock Shroom grants Tux a rock shield.\n"
+"#In his rock form, Tux is immune to most types of damage. However, if Tux slams into a solid wall his defense will cease, becoming vulnerable again. "
+msgstr "-Kamienny Grzyb\n!images/powerups/earthflower/earth_flower-0.png\n#Gdy trzymasz klawisz W DÓŁ podczas biegu, Kamienny Grzyb daje Tuxowi kamienną tarczę.\n#W swojej kamiennej formie Tux jest odporny na większość rodzajów obrażeń. Jednakże, jeśli Tux uderzy w solidną ścianę, jego obrona ustanie i stanie się znów podatny na obrażenia."
+
+#: data/levels/world2/root_for_you.stl:3
+msgid "Rooting For You"
+msgstr "Trzymam za ciebie korzenie!"
+
+#: data/levels/world2/rooted_tower.stl:3
+msgid "The Rooted Tower"
+msgstr "Zakorzeniona wieża"
 
 #: data/levels/world2/shocking.stl:3
 msgid "Shocking"
 msgstr "Szokujące"
 
+#: data/levels/world2/square_root_agony.stl:3
+msgid "Square Root of Agony"
+msgstr "Pierwiastek agonii"
+
+#: data/levels/world2/sticks_stones.stl:3
+msgid "Stick And Stones"
+msgstr "Kije i kamienie"
+
+#: data/levels/world2/striking_wood.stl:3
+msgid "Striking Wood"
+msgstr "Uderzające drewno"
+
+#: data/levels/world2/shallow_green.stl:3
+msgid "Shallow Green"
+msgstr "Płytka zieleń"
+
 #: data/levels/world2/the_forest_is_rotting.stl:3
 msgid "The Forest Is Rotting"
 msgstr "Las murszeje"
+
+#: data/levels/world2/three_sheets_wind.stl:3
+msgid "Three Sheets to the Wind"
+msgstr "Trzy liście na wietrze"
 
 #: data/levels/world2/through_dark.stl:3
 msgid "Through the Dark"
@@ -210,16 +592,22 @@ msgstr "Chodzące liście"
 msgid "Welcome to the Forest"
 msgstr "Witamy w lesie"
 
-#: data/levels/world2/welcome_forest.stl:50
+#: data/levels/world2/welcome_forest.stl:130
 msgid ""
 "-Doors\n"
 "!images/objects/door/door-0.png\n"
-"#Tux can go through a door by pressing the UP key."
-msgstr "-Drzwi\n!images/objects/door/door-0.png\n#Tux może przechodzić przez drzwi naciskając klawisz W GÓRĘ."
+"#Tux can go through a door by pressing the UP key.\n"
+"#\n"
+"#Some doors may require a key to enter!"
+msgstr "-Drzwi\n!images/objects/door/door-0.png\n#Tux może przechodzić przez drzwi naciskając klawisz W GÓRĘ.\n#\n#Niektóre drzwi mogą wymagać klucza, aby je otworzyć!"
 
 #: data/levels/world2/wooden_roots.stl:3
 msgid "Wooden Roots"
 msgstr "Korzenie drzew"
+
+#: data/levels/world2/worse_salmonella.stl:3
+msgid "Worse Than Salmonella"
+msgstr "Gorsze niż salmonella"
 
 #: data/levels/world2/worldmap.stwm:3
 msgid "Rooted Forest"
