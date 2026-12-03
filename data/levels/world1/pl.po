@@ -94,7 +94,7 @@ msgstr "-Kryształy\n#Ten poziom zawiera cztery kolorowe kryształy. Czy jesteś
 
 #: data/levels/world1/castle_of_nolok.stl:3
 msgid "The Castle of Nolok"
-msgstr "Zamek Nolok"
+msgstr "Zamek Noloka"
 
 #: data/levels/world1/castle_cutscene.stl:3
 msgid "Nobody Home"
