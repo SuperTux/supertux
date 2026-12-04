@@ -385,6 +385,15 @@ EditorToolboxWidget::set_rubber_tool()
   update_mouse_icon();
 }
 
+bool
+EditorToolboxWidget::is_rubber_tool_selected() const
+{
+  if (m_editor.get_editor_mode() == EditorMode::TILE)
+    return m_editor.get_tile_selection()->erases_tiles();
+
+  return m_editor.get_selected_object_class_name().empty();
+}
+
 void
 EditorToolboxWidget::set_mouse_tool()
 {
@@ -524,7 +533,7 @@ EditorToolboxWidget::on_window_resize()
   m_pos_x = static_cast<float>(SCREEN_WIDTH - 128);
   m_brushes_list_widget->recalculate_item_position_and_size();
   m_brushes_list_widget->set_area(Rectf(Vector(m_pos_x, SCREEN_HEIGHT * .6f),
-                                        Vector(SCREEN_WIDTH * 1.f, SCREEN_HEIGHT)));
+                                        Vector(SCREEN_WIDTH * 1.f, SCREEN_HEIGHT * 1.f)));
 
   m_tilebox->set_rect(Rectf(Vector(m_pos_x, 32.f),
                             Vector(SCREEN_WIDTH * 1.f, SCREEN_HEIGHT * .6f)));
@@ -608,7 +617,7 @@ EditorToolboxWidget::get_tileselect_draw_mode_icon() const
 }
 
 std::string
-EditorToolboxWidget::get_tileselect_rubber_mode_icon() const
+EditorToolboxWidget::get_rubber_mode_icon() const
 {
   switch(m_input_mode->get_mode())
   {
@@ -646,26 +655,16 @@ EditorToolboxWidget::update_mouse_icon()
   if (m_editor.get_project()->is_sector_set())
   {
     auto toolbar_widget = m_editor.get_toolbar_widget();
-    if (m_editor.get_editor_mode() == EditorMode::TILE)
+
+    if (is_rubber_tool_selected())
     {
-      if (m_editor.get_tile_selection()->erases_tiles())
-      {
-        auto toolbar_rubber_button = toolbar_widget->get_rubber_button();
-        toolbar_rubber_button->set_sprite(get_tileselect_rubber_mode_icon());
-      }
-      else
-      {
-        auto toolbar_draw_button = toolbar_widget->get_draw_button();
-        toolbar_draw_button->set_sprite(get_tileselect_draw_mode_icon());
-      }
+      auto toolbar_rubber_button = toolbar_widget->get_rubber_button();
+      toolbar_rubber_button->set_sprite(get_rubber_mode_icon());
     }
-    else
+    else if (m_editor.get_editor_mode() == EditorMode::TILE)
     {
-      if (m_editor.get_selected_object_class_name().empty())
-      {
-        auto toolbar_rubber_button = toolbar_widget->get_rubber_button();
-        toolbar_rubber_button->set_sprite(get_tileselect_rubber_mode_icon());
-      }
+      auto toolbar_draw_button = toolbar_widget->get_draw_button();
+      toolbar_draw_button->set_sprite(get_tileselect_draw_mode_icon());
     }
   }
   MouseCursor::current()->set_icon(get_mouse_icon()->get_current_surface());

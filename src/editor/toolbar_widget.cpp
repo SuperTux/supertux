@@ -480,20 +480,21 @@ EditorToolbarWidget::create_rubber_button() const
                                                   _("Delete the tile or object under the mouse"));
   auto is_erase_tool_selected = [this]
   {
-    if (m_editor.get_editor_mode() == EditorMode::OBJECT)
-    {
-      return m_editor.get_selected_object_class_name().empty();
-    }
-    else
-    {
-      return m_editor.get_tile_selection()->erases_tiles();
-    }
+    return m_editor.get_toolbox_widget()->is_rubber_tool_selected();
   };
   erase_tool->set_selected_function(is_erase_tool_selected);
   auto menu_list = erase_tool->get_menu_list();
 
+  auto is_erase_selected =
+  [this]
+  {
+    return m_editor.get_input_mode() == InputMode::SINGLE &&
+      m_editor.get_toolbox_widget()->is_rubber_tool_selected();
+  };
   auto erase_item = std::make_unique<MenuListItem>(_("Erase"), erase,
                       "images/engine/editor/rubber.png", Rectf());
+  erase_item->set_is_selected_handler(is_erase_selected);
+  erase_item->set_draw_selected_indicator(false);
   menu_list->add_item(std::move(erase_item));
 
   auto box_erase = [toolbox_widget]
@@ -503,6 +504,14 @@ EditorToolbarWidget::create_rubber_button() const
   };
   auto box_erase_item = std::make_unique<MenuListItem>(_("Box Erase"), box_erase,
                           "images/engine/editor/box-rubber.png", Rectf());
+  auto is_box_erase_selected =
+  [this]
+  {
+    return m_editor.get_input_mode() == InputMode::BOX &&
+      m_editor.get_toolbox_widget()->is_rubber_tool_selected();
+  };
+  box_erase_item->set_is_selected_handler(is_box_erase_selected);
+  box_erase_item->set_draw_selected_indicator(false);
   menu_list->add_item(std::move(box_erase_item));
 
   auto is_tile_mode = [this]
@@ -515,9 +524,17 @@ EditorToolbarWidget::create_rubber_button() const
     toolbox_widget->set_input_mode(InputMode::FILL);
     toolbox_widget->set_rubber_tool();
   };
+  auto is_fill_erase_selected =
+  [this]
+  {
+    return m_editor.get_input_mode() == InputMode::FILL &&
+      m_editor.get_toolbox_widget()->is_rubber_tool_selected();
+  };
   auto fill_erase_item = std::make_unique<MenuListItem>(_("Fill Erase"), fill_erase,
                             "images/engine/editor/fill-rubber.png", Rectf());
   fill_erase_item->set_is_enabled_handler(is_tile_mode);
+  fill_erase_item->set_is_selected_handler(is_fill_erase_selected);
+  fill_erase_item->set_draw_selected_indicator(false);
   menu_list->add_item(std::move(fill_erase_item));
 
   auto same_tile_erase = [toolbox_widget]
@@ -525,9 +542,17 @@ EditorToolbarWidget::create_rubber_button() const
     toolbox_widget->set_input_mode(InputMode::REPLACE);
     toolbox_widget->set_rubber_tool();
   };
+  auto is_same_tile_erase_selected =
+  [this]
+  {
+    return m_editor.get_input_mode() == InputMode::REPLACE &&
+      m_editor.get_toolbox_widget()->is_rubber_tool_selected();
+  };
   auto same_tile_erase_item = std::make_unique<MenuListItem>(_("Same Tile Erase"), same_tile_erase,
                                 "images/engine/editor/same-tile-rubber.png", Rectf());
   same_tile_erase_item->set_is_enabled_handler(is_tile_mode);
+  same_tile_erase_item->set_is_selected_handler(is_same_tile_erase_selected);
+  same_tile_erase_item->set_draw_selected_indicator(false);
   menu_list->add_item(std::move(same_tile_erase_item));
 
   return erase_tool;
