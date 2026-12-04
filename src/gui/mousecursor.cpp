@@ -191,10 +191,9 @@ MouseCursor::draw(DrawingContext& context)
 
     if (m_icon)
     {
-      context.color().draw_surface(m_icon,
-                                   Vector(mouse_pos.x + static_cast<float>(m_icon->get_width()) / 2,
-                                          mouse_pos.y - static_cast<float>(m_icon->get_height())),
-                                   LAYER_GUI + 100);
+      auto icon_offset = Vector(static_cast<float>(m_icon->get_width()),
+                                static_cast<float>(m_icon->get_height())) / 2.f;
+      context.color().draw_surface(m_icon, mouse_pos + icon_offset, LAYER_GUI + 100);
     }
   }
 
