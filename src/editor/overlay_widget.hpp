@@ -131,9 +131,16 @@ private:
   void apply_camera_settings(DrawingContext &);
 
   /**
-   * Updates status bar help text for autotiling, including the necessary key presses
+   * Updates status bar help text for the currently selected tool
    */
-  void update_autotile_help();
+  void update_status_bar_text();
+
+  /**
+   * Sets the status bar text and color for the currently selected autotile configuration.
+   * @param color Color that should be used for the autotile hint
+   * @param help_text Help text that should be used to describe the current autotile configuration.
+   */
+  void get_autotile_help(Color &color, std::string &help_text);
 
   void draw_tilemap_outer_shading(DrawingContext&);
   void draw_tilemap_border(DrawingContext&);
