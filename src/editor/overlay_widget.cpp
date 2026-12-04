@@ -451,6 +451,7 @@ EditorOverlayWidget::fill()
 
   auto tiles = m_editor.get_tile_selection();
   auto tilemap_size = tilemap->get_size().to_vector();
+  auto tilemap_tile_count = tilemap_size.x * tilemap_size.y;
 
   // The tile that is going to be replaced:
   uint32_t replace_tile = tilemap->get_tile_id(m_hovered_tile);
@@ -469,6 +470,12 @@ EditorOverlayWidget::fill()
     if (pos_stack.size() > MAX_FILL_STACK_SIZE)
     {
       log_warning << "More than 1'000'000 tiles in stack to fill, STOP" << std::endl;
+      return;
+    }
+
+    if (pos_stack.size() > tilemap_tile_count)
+    {
+      log_warning << "Stack to fill contains more tiles than tilemap. STOP" << std::endl;
       return;
     }
 
