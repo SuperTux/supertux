@@ -1716,6 +1716,74 @@ EditorOverlayWidget::draw_path(DrawingContext& context)
 }
 
 void
+EditorOverlayWidget::draw_deprecated_tiles_hint(DrawingContext& context)
+{
+  if (m_editor.get_editor_mode() != EditorMode::TILE)
+    return;
+
+  // If showing deprecated tiles is enabled, this is redundant, since tiles are indicated without the need of hovering over.
+  if (g_config->editor_show_deprecated_tiles)
+    return;
+
+  auto selected_tilemap = m_editor.get_layers_widget()->get_selected_tilemap();
+
+  if (!selected_tilemap)
+    return;
+
+  // Deprecated tiles in active tilemaps should have indication, when hovered
+  auto tileset = m_editor.get_project()->get_tileset();
+  auto& hovered_tile = tileset->get(selected_tilemap->get_tile_id(m_hovered_tile));
+
+  if (!hovered_tile.is_deprecated())
+    return;
+
+  auto position = tp_to_sp(m_hovered_tile);
+  context.color().draw_text(Resources::normal_font, "!", position + Vector(16, 8), ALIGN_CENTER, LAYER_GUI - 10, Color::RED);
+}
+
+void
+EditorOverlayWidget::draw_selection_rectangle(DrawingContext& context)
+{
+  if (!m_dragging || m_dragging_right)
+    return;
+
+  if (m_editor.get_input_mode() != InputMode::BOX)
+    return;
+
+  // Draw selection rectangle...
+  Vector p0 = m_drag_start;
+  Vector p3 = m_sector_pos;
+  if (p0.x > p3.x) {
+    std::swap(p0.x, p3.x);
+  }
+
+  if (p0.y > p3.y) {
+    std::swap(p0.y, p3.y);
+  }
+
+  Vector p1 = Vector(p0.x, p3.y);
+  Vector p2 = Vector(p3.x, p0.y);
+
+  auto rect_color = Color(0.0f, 1.0f, 0.0f, 1.0f);
+  auto rect_layer = LAYER_GUI - 5;
+  auto rect_coords =
+  {
+    Rectf(p0, p1 + Vector(2, 2)),
+    Rectf(p2, p3 + Vector(2, 2)),
+    Rectf(p0, p2 + Vector(2, 2)),
+    Rectf(p1, p3 + Vector(2, 2)),
+  };
+
+  for (const auto& rect_coord : rect_coords)
+  {
+    context.color().draw_filled_rect(rect_coord, rect_color, 0.0f, rect_layer);
+  }
+
+  rect_color = Color(0.0f, 1.0f, 0.0f, 0.2f);
+  context.color().draw_filled_rect(Rectf(p0, p3), rect_color, 0.0, rect_layer);
+}
+
+void
 EditorOverlayWidget::draw(DrawingContext& context)
 {
   draw_tile_grid(context);
@@ -1724,51 +1792,15 @@ EditorOverlayWidget::draw(DrawingContext& context)
 
   m_object_tip->draw(context, m_mouse_pos);
 
+  context.push_transform();
+
   apply_camera_settings(context);
   draw_tile_tip(context);
   draw_rectangle_preview(context);
   draw_path(context);
 
-  if (m_editor.get_editor_mode() == EditorMode::TILE &&
-      !g_config->editor_show_deprecated_tiles) // If showing deprecated tiles is enabled, this is redundant, since tiles are indicated without the need of hovering over.
-  {
-    // Deprecated tiles in active tilemaps should have indication, when hovered
-    auto sel_tilemap = m_editor.get_layers_widget()->get_selected_tilemap();
-    auto tileset = m_editor.get_project()->get_tileset();
-    if (sel_tilemap && tileset->get(sel_tilemap->get_tile_id(m_hovered_tile)).is_deprecated())
-      context.color().draw_text(Resources::normal_font, "!",
-                                tp_to_sp(Vector(static_cast<int>(m_hovered_tile.x), static_cast<int>(m_hovered_tile.y))) + Vector(16, 8),
-                                ALIGN_CENTER, LAYER_GUI - 10, Color::RED);
-  }
-
-  if (m_dragging && m_editor.get_input_mode() == InputMode::BOX && !m_dragging_right)
-  {
-    // Draw selection rectangle...
-    Vector p0 = m_drag_start;
-    Vector p3 = m_sector_pos;
-    if (p0.x > p3.x) {
-      std::swap(p0.x, p3.x);
-    }
-
-    if (p0.y > p3.y) {
-      std::swap(p0.y, p3.y);
-    }
-
-    Vector p1 = Vector(p0.x, p3.y);
-    Vector p2 = Vector(p3.x, p0.y);
-
-    context.color().draw_filled_rect(Rectf(p0, p1 + Vector(2, 2)),
-                                       Color(0.0f, 1.0f, 0.0f, 1.0f), 0.0f, LAYER_GUI-5);
-    context.color().draw_filled_rect(Rectf(p2, p3 + Vector(2, 2)),
-                                       Color(0.0f, 1.0f, 0.0f, 1.0f), 0.0f, LAYER_GUI-5);
-    context.color().draw_filled_rect(Rectf(p0, p2 + Vector(2, 2)),
-                                       Color(0.0f, 1.0f, 0.0f, 1.0f), 0.0f, LAYER_GUI-5);
-    context.color().draw_filled_rect(Rectf(p1, p3 + Vector(2, 2)),
-                                       Color(0.0f, 1.0f, 0.0f, 1.0f), 0.0f, LAYER_GUI-5);
-
-    context.color().draw_filled_rect(Rectf(p0, p3),
-                                       Color(0.0f, 1.0f, 0.0f, 0.2f), 0.0f, LAYER_GUI-5);
-  }
+  draw_deprecated_tiles_hint(context);
+  draw_selection_rectangle(context);
 
   context.pop_transform();
 
@@ -1795,7 +1827,6 @@ EditorOverlayWidget::apply_camera_settings(DrawingContext& context)
   auto editor_project = m_editor.get_project();
   auto& camera = editor_project->get_sector()->get_camera();
 
-  context.push_transform();
   context.set_translation(camera.get_translation());
   context.transform().scale = camera.get_current_scale();
 }
