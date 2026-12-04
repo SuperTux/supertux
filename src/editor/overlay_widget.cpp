@@ -1977,7 +1977,14 @@ EditorOverlayWidget::update_status_bar_text()
         auto selected_class = m_editor.get_selected_object_class_name();
         if (selected_class == "#move")
         {
-          hint_text += _("Click an object to select or move it.");
+          if (m_editor.get_object_move_mode() == ObjectMoveMode::MOVE)
+          {
+            hint_text += _("Click an object to select or move it.");
+          }
+          else if (m_editor.get_object_move_mode() == ObjectMoveMode::DUPLICATE)
+          {
+            hint_text += _("Click an object to duplicate it.");
+          }
         }
         else
         {
