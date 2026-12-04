@@ -19,12 +19,10 @@
 
 #include "editor/editor.hpp"
 #include "editor/widget.hpp"
-
-#include <map>
-#include <memory>
-
 #include "math/rectf.hpp"
 #include "math/vector.hpp"
+
+#include <map>
 
 template<typename T>
 class ControlEnum;
@@ -74,12 +72,13 @@ public:
   void set_object_move_mode(Editor::ObjectMoveMode mode);
 
   std::string get_tileselect_draw_mode_icon() const;
-  std::string get_tileselect_rubber_mode_icon() const;
+  std::string get_rubber_mode_icon() const;
 
   void update_mouse_icon();
 
   void set_mouse_tool();
   void set_rubber_tool();
+  bool is_rubber_tool_selected() const;
 
   inline EditorTilebox& get_tilebox() const { return *m_tilebox; }
 
