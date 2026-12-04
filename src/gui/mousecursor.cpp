@@ -191,9 +191,11 @@ MouseCursor::draw(DrawingContext& context)
 
     if (m_icon)
     {
-      auto icon_offset = Vector(static_cast<float>(m_icon->get_width()),
-                                static_cast<float>(m_icon->get_height())) / 2.f;
-      context.color().draw_surface(m_icon, mouse_pos + icon_offset, LAYER_GUI + 100);
+      auto icon_size = Sizef(m_icon->get_width(), m_icon->get_height());
+      auto icon_offset = icon_size.as_vector();
+      auto origin = mouse_pos + icon_offset / 1.5f;
+      auto dst_rect = Rectf(origin, origin + icon_offset / 1.5f);
+      context.color().draw_surface_scaled(m_icon, dst_rect, LAYER_GUI + 100);
     }
   }
 
