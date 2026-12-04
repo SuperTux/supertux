@@ -143,6 +143,19 @@ private:
   void draw_path(DrawingContext&);
   void draw_rectangle_preview(DrawingContext& context);
 
+  /**
+   * Draws an exclamation mark on top of the current hovered tile
+   * if it's deprecated
+   * @param context Current DrawingContext instance
+   */
+  void draw_deprecated_tiles_hint(DrawingContext& context);
+
+  /**
+   * Draws the drag rectangle that gets shown in rectangle selection
+   * @param context Current DrawingContext instance
+   */
+  void draw_selection_rectangle(DrawingContext &context);
+
   void process_left_click();
   void process_right_click();
   void process_middle_click();
