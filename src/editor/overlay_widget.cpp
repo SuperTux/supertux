@@ -122,7 +122,7 @@ EditorOverlayWidget::update(float dt_sec)
     delete_markers();
   }
 
-  update_autotile_help();
+  update_status_bar_text();
 }
 
 void
@@ -1832,17 +1832,10 @@ EditorOverlayWidget::apply_camera_settings(DrawingContext& context)
 }
 
 void
-EditorOverlayWidget::update_autotile_help()
+EditorOverlayWidget::get_autotile_help(Color& text_color, std::string& hint_text)
 {
-  if (m_editor.get_editor_mode() != EditorMode::TILE || !g_config->editor_autotile_help)
-    return;
-
   auto events = m_editor.get_event_handling();
   auto tile_selection = m_editor.get_tile_selection();
-  auto status_bar = m_editor.get_status_bar();
-
-  Color text_color;
-  std::string hint_text = "";
   const auto& key_range = get_autotileset_key_range();
   const auto& key_range_hint = fmt::format(fmt::runtime(_("Use the number keys {} to switch between different auto tilesets.")), key_range);
 
@@ -1858,31 +1851,31 @@ EditorOverlayWidget::update_autotile_help()
     {
       if (autotileset)
       {
-        hint_text = fmt::format(fmt::runtime(_("Autotile erasing mode is on (\"{}\").")), autotileset_name);
+        hint_text += fmt::format(fmt::runtime(_("Autotile erasing mode is on (\"{}\").")), autotileset_name);
       }
       else
       {
-        hint_text = _("Autotile erasing cannot be performed here.");
+        hint_text += _("Autotile erasing cannot be performed here.");
       }
     }
     else if (autotileset)
     {
-      hint_text = fmt::format(fmt::runtime(_("Autotile mode is on (\"{}\").")), autotileset_name);
+      hint_text += fmt::format(fmt::runtime(_("Autotile mode is on (\"{}\").")), autotileset_name);
     }
     else
     {
-      hint_text = _("Selected tile isn't autotileable.");
+      hint_text += _("Selected tile isn't autotileable.");
     }
   }
   else if (tile_selection && tile_selection->erases_tiles())
   {
     if (!events->get_ctrl_pressed())
     {
-      hint_text = _("Hold Ctrl to enable autotile erasing.");
+      hint_text += _("Hold Ctrl to enable autotile erasing.");
     }
     else
     {
-      hint_text = _("Release Ctrl to use autotile erasing.");
+      hint_text += _("Release Ctrl to use autotile erasing.");
     }
     text_color = EditorOverlayWidget::text_autotile_available_color;
   }
@@ -1890,21 +1883,76 @@ EditorOverlayWidget::update_autotile_help()
   {
     if (!events->get_ctrl_pressed())
     {
-      hint_text = _("Hold Ctrl to enable autotile.");
+      hint_text += _("Hold Ctrl to enable autotile.");
     }
     else
     {
-      hint_text = _("Release Ctrl to autotile.");
+      hint_text += _("Release Ctrl to autotile.");
     }
     text_color = EditorOverlayWidget::text_autotile_available_color;
   }
 
-  auto autotile_error = text_color ==
-    EditorOverlayWidget::text_autotile_error_color;
+  auto autotile_error = text_color == EditorOverlayWidget::text_autotile_error_color;
 
   if (!autotile_error && m_available_autotilesets.size() > 1)
   {
     hint_text += " " + key_range_hint;
+  }
+}
+
+void
+EditorOverlayWidget::update_status_bar_text()
+{
+  auto status_bar = m_editor.get_status_bar();
+
+  Color text_color = Color::WHITE;
+  std::string hint_text = "";
+
+  if (m_editor.get_editor_mode() == EditorMode::TILE)
+  {
+    if (m_editor.get_toolbox_widget()->is_rubber_tool_selected())
+    {
+      switch(m_editor.get_input_mode())
+      {
+      case InputMode::SINGLE:
+        hint_text += "Click to delete the selected tile at the current mouse position.";
+        break;
+      case InputMode::BOX:
+        hint_text += "Click and drag to delete all tiles inside the dragged rectangle.";
+        break;
+      case InputMode::REPLACE:
+        hint_text += "Click to delete all tiles that are the same as the clicked tile.";
+        break;
+      case InputMode::FILL:
+        hint_text += "Click to delete the clicked tile and all tiles that are connected to it.";
+        break;
+      }
+    }
+    else
+    {
+      switch(m_editor.get_input_mode())
+      {
+      case InputMode::SINGLE:
+        hint_text += "Click to add the selected tile at the current mouse position.";
+        break;
+      case InputMode::BOX:
+        hint_text += "Click and drag to fill the dragged rectangle with the selected tile.";
+        break;
+      case InputMode::REPLACE:
+        hint_text += "Click to replace all tiles that are the same as the clicked tile with the selected tile.";
+        break;
+      case InputMode::FILL:
+        hint_text += "Click to fill the enclosed space in between the tiles with the selected tile.";
+        break;
+      }
+    }
+  }
+
+  if (m_editor.get_editor_mode() == EditorMode::TILE && g_config->editor_autotile_help)
+  {
+    std::string autotile_hint_text;
+    get_autotile_help(text_color, autotile_hint_text);
+    hint_text += " " + autotile_hint_text;
   }
 
   status_bar->set_color(text_color);
