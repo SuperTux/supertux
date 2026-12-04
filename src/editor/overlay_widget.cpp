@@ -1903,12 +1903,13 @@ EditorOverlayWidget::get_autotile_help(Color& text_color, std::string& hint_text
 void
 EditorOverlayWidget::update_status_bar_text()
 {
+  auto editor_mode = m_editor.get_editor_mode();
   auto status_bar = m_editor.get_status_bar();
 
   Color text_color = Color::WHITE;
   std::string hint_text = "";
 
-  if (m_editor.get_editor_mode() == EditorMode::TILE)
+  if (editor_mode == EditorMode::TILE)
   {
     if (m_editor.get_toolbox_widget()->is_rubber_tool_selected())
     {
@@ -1944,6 +1945,45 @@ EditorOverlayWidget::update_status_bar_text()
       case InputMode::FILL:
         hint_text += _("Click to fill groups of tiles.");
         break;
+      }
+    }
+  }
+  else if (editor_mode == EditorMode::OBJECT)
+  {
+    if (m_editor.get_toolbox_widget()->is_rubber_tool_selected())
+    {
+      switch(m_editor.get_input_mode())
+      {
+      case InputMode::SINGLE:
+        hint_text += _("Click to delete the selected object.");
+        break;
+      case InputMode::BOX:
+        hint_text += _("Click and drag to draw a rectangle around the objects to delete.");
+        break;
+      default:
+        break;
+      }
+    }
+    else
+    {
+      auto selected_object = m_editor.get_selected_object();
+      if (selected_object != nullptr)
+      {
+        hint_text += fmt::format(fmt::runtime(_("Selected object \"{}\".")),
+                        selected_object->get_display_name());
+      }
+      else
+      {
+        auto selected_class = m_editor.get_selected_object_class_name();
+        if (selected_class == "#move")
+        {
+          hint_text += _("Click an object to select or move it.");
+        }
+        else
+        {
+          auto object_name = GameObjectFactory::instance().get_display_name(selected_class);
+          hint_text += fmt::format(fmt::runtime(_("Click to add \"{}\".")), object_name);
+        }
       }
     }
   }
