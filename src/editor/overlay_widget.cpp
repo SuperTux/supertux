@@ -1915,16 +1915,16 @@ EditorOverlayWidget::update_status_bar_text()
       switch(m_editor.get_input_mode())
       {
       case InputMode::SINGLE:
-        hint_text += "Click to delete the selected tile at the current mouse position.";
+        hint_text += _("Click to delete the selected tile at the current mouse position.");
         break;
       case InputMode::BOX:
-        hint_text += "Click and drag to delete all tiles inside the dragged rectangle.";
+        hint_text += _("Click and drag to delete all tiles inside the dragged rectangle.");
         break;
       case InputMode::REPLACE:
-        hint_text += "Click to delete all tiles that are the same as the clicked tile.";
+        hint_text += _("Click to delete all tiles that are the same as the clicked tile.");
         break;
       case InputMode::FILL:
-        hint_text += "Click to delete the clicked tile and all tiles that are connected to it.";
+        hint_text += _("Click to delete the clicked tile and all tiles that are connected to it.");
         break;
       }
     }
@@ -1933,16 +1933,16 @@ EditorOverlayWidget::update_status_bar_text()
       switch(m_editor.get_input_mode())
       {
       case InputMode::SINGLE:
-        hint_text += "Click to add the selected tile at the current mouse position.";
+        hint_text += _("Click to add the selected tile at the current mouse position.");
         break;
       case InputMode::BOX:
-        hint_text += "Click and drag to fill the dragged rectangle with the selected tile.";
+        hint_text += _("Click and drag to fill the dragged rectangle with the selected tile.");
         break;
       case InputMode::REPLACE:
-        hint_text += "Click to replace all tiles that are the same as the clicked tile with the selected tile.";
+        hint_text += _("Click to replace all tiles that are the same as the clicked tile with the selected tile.");
         break;
       case InputMode::FILL:
-        hint_text += "Click to fill the enclosed space in between the tiles with the selected tile.";
+        hint_text += _("Click to fill the enclosed space in between the tiles with the selected tile.");
         break;
       }
     }
