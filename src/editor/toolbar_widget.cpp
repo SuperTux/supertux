@@ -425,6 +425,12 @@ EditorToolbarWidget::create_draw_button() const
   draw_tool->set_selected_function(is_draw_tool_selected);
   auto menu_list = draw_tool->get_menu_list();
 
+  auto is_draw_selected =
+  [this]
+  {
+    return m_editor.get_input_mode() == InputMode::SINGLE &&
+      !m_editor.get_toolbox_widget()->is_rubber_tool_selected();
+  };
   auto draw = [toolbox_widget]
   {
     toolbox_widget->set_input_mode(InputMode::SINGLE);
@@ -433,8 +439,16 @@ EditorToolbarWidget::create_draw_button() const
 
   auto draw_item = std::make_unique<MenuListItem>(_("Draw"), draw,
                       "images/engine/editor/select-mode0.png", Rectf());
+  draw_item->set_is_selected_handler(is_draw_selected);
+  draw_item->set_draw_selected_indicator(false);
   menu_list->add_item(std::move(draw_item));
 
+  auto is_box_draw_selected =
+  [this]
+  {
+    return m_editor.get_input_mode() == InputMode::BOX &&
+      !m_editor.get_toolbox_widget()->is_rubber_tool_selected();
+  };
   auto box_draw = [toolbox_widget]
   {
     toolbox_widget->set_input_mode(InputMode::BOX);
@@ -442,8 +456,16 @@ EditorToolbarWidget::create_draw_button() const
   };
   auto box_draw_item = std::make_unique<MenuListItem>(_("Box Draw"), box_draw,
                           "images/engine/editor/select-mode1.png", Rectf());
+  box_draw_item->set_is_selected_handler(is_box_draw_selected);
+  box_draw_item->set_draw_selected_indicator(false);
   menu_list->add_item(std::move(box_draw_item));
 
+  auto is_fill_draw_selected =
+  [this]
+  {
+    return m_editor.get_input_mode() == InputMode::FILL &&
+      !m_editor.get_toolbox_widget()->is_rubber_tool_selected();
+  };
   auto fill = [toolbox_widget]
   {
     toolbox_widget->set_input_mode(InputMode::FILL);
@@ -451,8 +473,16 @@ EditorToolbarWidget::create_draw_button() const
   };
   auto fill_draw_item = std::make_unique<MenuListItem>(_("Fill"), fill,
                             "images/engine/editor/select-mode2.png", Rectf());
+  fill_draw_item->set_is_selected_handler(is_fill_draw_selected);
+  fill_draw_item->set_draw_selected_indicator(false);
   menu_list->add_item(std::move(fill_draw_item));
 
+  auto is_same_tile_replace_selected =
+  [this]
+  {
+    return m_editor.get_input_mode() == InputMode::REPLACE &&
+      !m_editor.get_toolbox_widget()->is_rubber_tool_selected();
+  };
   auto same_tile_replace = [toolbox_widget]
   {
     toolbox_widget->set_input_mode(InputMode::REPLACE);
@@ -460,6 +490,8 @@ EditorToolbarWidget::create_draw_button() const
   };
   auto same_tile_draw_item = std::make_unique<MenuListItem>(_("Same Tile Replace"), same_tile_replace,
                                 "images/engine/editor/select-mode3.png", Rectf());
+  same_tile_draw_item->set_is_selected_handler(is_same_tile_replace_selected);
+  same_tile_draw_item->set_draw_selected_indicator(false);
   menu_list->add_item(std::move(same_tile_draw_item));
 
   return draw_tool;
