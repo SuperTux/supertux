@@ -464,6 +464,11 @@ EditorOverlayWidget::fill()
 
   std::vector<Vector> pos_stack = { m_hovered_tile };
 
+  auto pos_stack_contains = [&pos_stack](const Vector &pos)
+  {
+    return std::find(pos_stack.begin(), pos_stack.end(), pos) != pos_stack.end();
+  };
+
   // Passing recursively through all tiles to be replaced...
   while (pos_stack.size())
   {
@@ -496,11 +501,11 @@ EditorOverlayWidget::fill()
 
     // Going left...
     pos_ = pos + Vector(-1, 0);
-    if (pos_.x >= 0)
+    if (pos_.x >= 0 && !pos_stack_contains(pos_))
     {
-      if (check_tiles_for_fill(replace_tile,
-          tilemap->get_tile_id(pos_),
-          tiles->get_tile_id(static_cast<int>(tpos.x - 1), static_cast<int>(tpos.y))))
+      auto target_tile = tilemap->get_tile_id(pos_);
+      auto third_tile = tiles->get_tile_id(static_cast<int>(tpos.x - 1), static_cast<int>(tpos.y));
+      if (check_tiles_for_fill(replace_tile, target_tile, third_tile))
       {
         pos_stack.push_back( pos_ );
         continue;
@@ -509,11 +514,11 @@ EditorOverlayWidget::fill()
 
     // Going right...
     pos_ = pos + Vector(1, 0);
-    if (pos_.x < tilemap_size.x)
+    if (pos_.x < tilemap_size.x && !pos_stack_contains(pos_))
     {
-      if (check_tiles_for_fill(replace_tile,
-          tilemap->get_tile_id(pos_),
-          tiles->get_tile_id(static_cast<int>(tpos.x + 1), static_cast<int>(tpos.y))))
+      auto target_tile = tilemap->get_tile_id(pos_);
+      auto third_tile = tiles->get_tile_id(static_cast<int>(tpos.x + 1), static_cast<int>(tpos.y));
+      if (check_tiles_for_fill(replace_tile, target_tile, third_tile))
       {
         pos_stack.push_back( pos_ );
         continue;
@@ -522,11 +527,11 @@ EditorOverlayWidget::fill()
 
     // Going up...
     pos_ = pos + Vector(0, -1);
-    if (pos_.y >= 0)
+    if (pos_.y >= 0 && !pos_stack_contains(pos_))
     {
-      if (check_tiles_for_fill(replace_tile,
-          tilemap->get_tile_id(pos_),
-          tiles->get_tile_id(static_cast<int>(tpos.x), static_cast<int>(tpos.y - 1))))
+      auto target_tile = tilemap->get_tile_id(pos_);
+      auto third_tile = tiles->get_tile_id(static_cast<int>(tpos.x), static_cast<int>(tpos.y - 1));
+      if (check_tiles_for_fill(replace_tile, target_tile, third_tile))
       {
         pos_stack.push_back( pos_ );
         continue;
@@ -535,11 +540,11 @@ EditorOverlayWidget::fill()
 
     // Going down...
     pos_ = pos + Vector(0, 1);
-    if (pos_.y < tilemap_size.y)
+    if (pos_.y < tilemap_size.y && !pos_stack_contains(pos_))
     {
-      if (check_tiles_for_fill(replace_tile,
-          tilemap->get_tile_id(pos_),
-          tiles->get_tile_id(static_cast<int>(tpos.x), static_cast<int>(tpos.y + 1))))
+      auto target_tile = tilemap->get_tile_id(pos_);
+      auto third_tile = tiles->get_tile_id(static_cast<int>(tpos.x), static_cast<int>(tpos.y + 1));
+      if (check_tiles_for_fill(replace_tile, target_tile, third_tile))
       {
         pos_stack.push_back( pos_ );
         continue;
