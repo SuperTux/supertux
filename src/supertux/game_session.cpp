@@ -539,7 +539,7 @@ GameSession::draw(Compositor& compositor)
   if (m_game_pause)
     draw_pause(context);
 
-  if (g_config->show_game_timer && !g_debug.hide_player_hud)
+  if (g_config->show_game_timer && !g_debug.hide_player_hud && !m_level->m_suppress_pause_menu)
     draw_timer(context);
 }
 
