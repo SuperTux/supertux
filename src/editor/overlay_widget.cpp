@@ -2001,11 +2001,27 @@ EditorOverlayWidget::update_status_bar_text()
         {
           if (m_editor.get_object_move_mode() == ObjectMoveMode::MOVE)
           {
-            hint_text += _("Click an object to select or move it.");
+            if (m_hovered_object)
+            {
+              hint_text += fmt::format(fmt::runtime(_("Click to select \"{}\".")),
+                                       m_hovered_object->get_display_name());
+            }
+            else
+            {
+              hint_text += _("Click an object to select or move it.");
+            }
           }
           else if (m_editor.get_object_move_mode() == ObjectMoveMode::DUPLICATE)
           {
-            hint_text += _("Click an object to duplicate it.");
+            if (m_hovered_object)
+            {
+              hint_text += fmt::format(fmt::runtime(_("Click to duplicate \"{}\".")),
+                                       m_hovered_object->get_display_name());
+            }
+            else
+            {
+              hint_text += _("Click an object to duplicate it.");
+            }
           }
         }
         else
