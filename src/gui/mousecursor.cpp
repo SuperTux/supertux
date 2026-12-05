@@ -189,11 +189,13 @@ MouseCursor::draw(DrawingContext& context)
     if (!g_config->custom_system_cursor)
       m_sprite->draw(context.color(), mouse_pos, LAYER_GUI + 100);
 
-    if (m_icon) {
-      context.color().draw_surface(m_icon,
-                                   Vector(mouse_pos.x + static_cast<float>(m_icon->get_width()) / 2,
-                                          mouse_pos.y - static_cast<float>(m_icon->get_height())),
-                                   LAYER_GUI + 100);
+    if (m_icon)
+    {
+      auto icon_size = Sizef(m_icon->get_width(), m_icon->get_height());
+      auto icon_offset = icon_size.as_vector();
+      auto origin = mouse_pos + icon_offset / 1.5f;
+      auto dst_rect = Rectf(origin, origin + icon_offset / 1.5f);
+      context.color().draw_surface_scaled(m_icon, dst_rect, LAYER_GUI + 100);
     }
   }
 
