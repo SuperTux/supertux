@@ -122,7 +122,7 @@ public:
   /** Returns the first mask corresponding to the current tile
    *  (useful for corners-based autotilesets)
    */
-  uint8_t get_mask_from_tile(uint32_t tile) const;
+  uint8_t get_mask_from_tile(uint32_t tile);
 
   // TODO : Validate autotile config files by checking if each mask has
   //        one and only one corresponding tile.
@@ -134,6 +134,8 @@ public:
 private:
   std::vector<Autotile*> m_autotiles;
   std::map<uint32_t, bool> m_is_member_cache;
+  std::map<uint32_t, bool> m_is_solid_cache;
+  std::map<uint32_t, uint8_t> m_mask_cache;
   uint32_t m_default;
   std::string m_name;
   bool m_corner;
