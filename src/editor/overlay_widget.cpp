@@ -1212,8 +1212,14 @@ EditorOverlayWidget::on_mouse_button_up(const SDL_MouseButtonEvent& button)
     }
     else
     {
-      if (m_dragging && m_dragged_object) {
+      if (m_dragging && m_dragged_object)
+      {
         m_dragged_object->check_state();
+      }
+
+      if (m_editor.get_input_mode() == InputMode::BOX)
+      {
+        rubber_rect();
       }
     }
   }
@@ -1286,17 +1292,10 @@ EditorOverlayWidget::on_mouse_motion(const SDL_MouseMotionEvent& motion)
 
       case EditorMode::NONE:
       case EditorMode::OBJECT:
-        if (m_editor.get_selected_object_class_name().empty())
-        {
-          if (m_editor.get_input_mode() == InputMode::BOX)
-          {
-            rubber_rect();
-          }
-        }
-        else
-        {
-          move_object();
-        }
+      if (!m_editor.get_selected_object_class_name().empty())
+      {
+        move_object();
+      }
         break;
 
       default:
