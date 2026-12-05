@@ -1967,8 +1967,18 @@ EditorOverlayWidget::update_status_bar_text()
       switch(m_editor.get_input_mode())
       {
       case InputMode::SINGLE:
-        hint_text += _("Click to delete the selected object.");
-        break;
+      {
+        if (m_hovered_object != nullptr)
+        {
+          hint_text += _("Click to delete the hovered object.");
+        }
+        else
+        {
+          hint_text += fmt::format(fmt::runtime(_("Click to delete \"{}\".")),
+                         m_hovered_object->get_display_name());
+        }
+      }
+      break;
       case InputMode::BOX:
         hint_text += _("Click and drag to draw a rectangle around the objects to delete.");
         break;
