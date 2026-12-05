@@ -149,6 +149,7 @@ AutotileSet::AutotileSet(const std::vector<Autotile*>& tiles, uint32_t default_t
   m_is_member_cache(),
   m_is_solid_cache(),
   m_mask_cache(),
+  m_autotile_cache(),
   m_default(default_tile),
   m_name(name),
   m_corner(corner)
@@ -193,8 +194,7 @@ AutotileSet::get_autotile(uint32_t tile_id,
     bool top_left, bool top, bool top_right,
     bool left, bool center, bool right,
     bool bottom_left, bool bottom, bool bottom_right,
-    int x, int y
-  ) const
+    int x, int y)
 {
   uint8_t num_mask = 0;
 
@@ -226,14 +226,25 @@ AutotileSet::get_autotile(uint32_t tile_id,
     if (top_left)     num_mask = static_cast<uint8_t>(num_mask + 0x80);
   }
 
-  for (auto* autotile : m_autotiles)
+  auto cache_pair = std::make_pair(num_mask, center);
+  if (m_autotile_cache.find(cache_pair) != m_autotile_cache.end())
+  {
+    if (m_autotile_cache[cache_pair] == nullptr)
+    {
+      return center ? get_default_tile() : 0;
+    }
+    return m_autotile_cache[cache_pair]->pick_tile(x, y);
+  }
+
+  for (auto *autotile : m_autotiles)
   {
     if (autotile->matches(num_mask, center))
     {
+      m_autotile_cache[cache_pair] = autotile;
       return autotile->pick_tile(x, y);
     }
   }
-
+  m_autotile_cache[cache_pair] = nullptr;
   return center ? get_default_tile() : 0;
 }
 

@@ -104,8 +104,7 @@ public:
     bool top_left, bool top, bool top_right,
     bool left, bool center, bool right,
     bool bottom_left, bool bottom, bool bottom_right,
-    int x, int y
-  ) const;
+    int x, int y);
 
   /** Returns the id of the first block in the autotileset. Used for erronous configs. */
   inline uint32_t get_default_tile() const { return m_default; }
@@ -138,6 +137,7 @@ private:
   std::map<uint32_t, bool> m_is_member_cache;
   std::map<uint32_t, bool> m_is_solid_cache;
   std::map<uint32_t, uint8_t> m_mask_cache;
+  std::map<std::pair<uint8_t, bool>, Autotile*> m_autotile_cache;
   uint32_t m_default;
   std::string m_name;
   bool m_corner;
