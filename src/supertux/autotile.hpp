@@ -53,7 +53,7 @@ public:
     const std::vector<AutotileMask>& masks,
     bool solid);
 
-  bool matches(uint8_t mask, bool center) const;
+  bool matches(uint8_t mask, bool center);
 
   /** @deprecated Returns the base tile ID. */
   inline uint32_t get_tile_id() const { return m_tile_id; }
@@ -62,7 +62,7 @@ public:
   uint32_t pick_tile(int x, int y) const;
 
   /** @returns true if the given tile has this tile id */
-  bool is_amongst(uint32_t tile) const;
+  bool is_amongst(uint32_t tile);
 
   /** @returns the first accessible mask for that autotile */
   uint8_t get_first_mask() const;
@@ -77,6 +77,8 @@ private:
   uint32_t m_tile_id;
   std::vector<std::pair<uint32_t, AltConditions>> m_alt_tiles;
   std::vector<AutotileMask> m_masks;
+  std::map<std::pair<uint32_t, bool>, bool> m_matches_cache;
+  std::map<uint32_t, bool> m_is_amongst_cache;
   bool m_solid;
 
 private:
