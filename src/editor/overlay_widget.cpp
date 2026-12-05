@@ -1989,7 +1989,20 @@ EditorOverlayWidget::update_status_bar_text()
     else
     {
       auto selected_object = m_editor.get_selected_object();
-      if (selected_object != nullptr)
+      if (m_hovered_object)
+      {
+        if(m_editor.get_object_move_mode() == ObjectMoveMode::MOVE)
+        {
+          hint_text += fmt::format(fmt::runtime(_("Click to select \"{}\".")),
+                        m_hovered_object->get_display_name());
+        }
+        else
+        {
+          hint_text += fmt::format(fmt::runtime(_("Click to duplicate \"{}\".")),
+                        m_hovered_object->get_display_name());
+        }
+      }
+      else if (selected_object != nullptr)
       {
         hint_text += fmt::format(fmt::runtime(_("Selected object \"{}\".")),
                         selected_object->get_display_name());
@@ -2001,27 +2014,11 @@ EditorOverlayWidget::update_status_bar_text()
         {
           if (m_editor.get_object_move_mode() == ObjectMoveMode::MOVE)
           {
-            if (m_hovered_object)
-            {
-              hint_text += fmt::format(fmt::runtime(_("Click to select \"{}\".")),
-                                       m_hovered_object->get_display_name());
-            }
-            else
-            {
-              hint_text += _("Click an object to select or move it.");
-            }
+            hint_text += _("Click an object to select or move it.");
           }
           else if (m_editor.get_object_move_mode() == ObjectMoveMode::DUPLICATE)
           {
-            if (m_hovered_object)
-            {
-              hint_text += fmt::format(fmt::runtime(_("Click to duplicate \"{}\".")),
-                                       m_hovered_object->get_display_name());
-            }
-            else
-            {
-              hint_text += _("Click an object to duplicate it.");
-            }
+            hint_text += _("Click an object to duplicate it.");
           }
         }
         else
