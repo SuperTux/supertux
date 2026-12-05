@@ -126,6 +126,8 @@ std::vector<std::unique_ptr<AutotileSet>> AutotileSet::m_autotilesets;
 AutotileSet::AutotileSet(const std::vector<Autotile*>& tiles, uint32_t default_tile, const std::string& name, bool corner) :
   m_autotiles(tiles),
   m_is_member_cache(),
+  m_is_solid_cache(),
+  m_mask_cache(),
   m_default(default_tile),
   m_name(name),
   m_corner(corner)
@@ -254,10 +256,16 @@ AutotileSet::is_solid(uint32_t tile_id)
   if (!is_member(tile_id))
     return false;
 
+  if (m_is_solid_cache.find(tile_id) != m_is_solid_cache.end())
+  {
+    return m_is_solid_cache[tile_id];
+  }
+
   for (auto* tile : m_autotiles)
   {
     if (tile->get_tile_id() == tile_id)
     {
+      m_is_solid_cache[tile_id] = tile->is_solid();
       return tile->is_solid();
     }
     else
@@ -266,6 +274,7 @@ AutotileSet::is_solid(uint32_t tile_id)
       {
         if (pair.first == tile_id)
         {
+          m_is_solid_cache[tile_id] = tile->is_solid();
           return tile->is_solid();
         }
       }
@@ -276,19 +285,28 @@ AutotileSet::is_solid(uint32_t tile_id)
 
   // m_default should *never* be 0 (always a valid solid tile,
   // even if said tile isn't part of the tileset).
-  return tile_id == m_default && m_default != 0;
+  m_is_solid_cache[tile_id] = (tile_id == m_default && m_default != 0);
+  return m_is_solid_cache[tile_id];
 }
 
 uint8_t
-AutotileSet::get_mask_from_tile(uint32_t tile) const
+AutotileSet::get_mask_from_tile(uint32_t tile)
 {
+  if (m_mask_cache.find(tile) != m_mask_cache.end())
+  {
+    return m_mask_cache[tile];
+  }
+
   for (auto* autotile : m_autotiles)
   {
-    if (autotile->is_amongst(tile)) {
-      return autotile->get_first_mask();
+    if (autotile->is_amongst(tile))
+    {
+      m_mask_cache[tile] = autotile->get_first_mask();
+      return m_mask_cache[tile];
     }
   }
-  return static_cast<uint8_t>(0);
+  m_mask_cache[tile] = static_cast<uint8_t>(0);
+  return m_mask_cache[tile];
 }
 
 void
