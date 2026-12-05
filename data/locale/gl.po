@@ -5194,11 +5194,11 @@ msgstr "O soporte de rede está desactivado."
 
 #: src/supertux/menu/options_menu.cpp:285
 msgid "Open user directory"
-msgstr ""
+msgstr "Abrir o directorio do usuario"
 
 #: src/supertux/menu/options_menu.cpp:286
 msgid "Open the user directory containing the SuperTux configuration"
-msgstr ""
+msgstr "Abrir o directorio do usuario que contén a configuración de SuperTux"
 
 #: src/supertux/menu/options_menu.cpp:352
 msgid "Magnification"
@@ -5398,7 +5398,7 @@ msgstr "Eliminar todo"
 
 #: src/supertux/menu/profile_menu.cpp:118
 msgid "Open Profile Directory"
-msgstr ""
+msgstr "Abrir o directorio do perfil"
 
 #: src/supertux/menu/profile_menu.cpp:154
 msgid ""
