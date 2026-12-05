@@ -1989,7 +1989,7 @@ EditorOverlayWidget::update_status_bar_text()
     else
     {
       auto selected_object = m_editor.get_selected_object();
-      if (m_hovered_object)
+      if (m_hovered_object && m_hovered_object.get() != selected_object)
       {
         if(m_editor.get_object_move_mode() == ObjectMoveMode::MOVE)
         {
