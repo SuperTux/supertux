@@ -88,6 +88,7 @@
 #include "object/bigsnowball.hpp"
 #include "object/bonus_block.hpp"
 #include "object/brick.hpp"
+#include "object/bubble_object.hpp"
 #include "object/bumper.hpp"
 #include "object/camera.hpp"
 #include "object/candle.hpp"
@@ -258,6 +259,7 @@ GameObjectFactory::init_factories()
   add_factory<BicyclePlatform>("bicycle-platform");
   add_factory<BonusBlock>("bonusblock", OBJ_PARAM_DISPENSABLE);
   add_factory<Brick>("brick", OBJ_PARAM_DISPENSABLE);
+  add_factory<BubbleObject>("bubble", OBJ_PARAM_DISPENSABLE);
   add_factory<Bumper>("bumper");
   add_factory<Camera>("camera");
   add_factory<Candle>("candle");

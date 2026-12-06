@@ -1,0 +1,25 @@
+(supertux-sprite
+ (action
+  (name "default")
+  (hitbox 10 10 44 44)
+  (fps 22)
+  (loops 1)
+  (images "bubble-0.png"
+          "bubble-1.png"
+          "bubble-2.png"
+          "bubble-3.png"
+          "bubble-4.png"
+  )
+ )
+ (action
+  (name "pop")
+  (hitbox 10 10 44 44)
+  (fps 20)
+  (loops 1)
+  (images "bubble_pop-0.png"
+          "bubble_pop-1.png"
+          "bubble_pop-2.png"
+          "bubble-0.png"
+  )
+ )
+)

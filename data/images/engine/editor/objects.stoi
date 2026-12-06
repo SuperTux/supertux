@@ -274,6 +274,9 @@
     (class "rustytrampoline")
     (icon "images/objects/rusty-trampoline/rustytrampoline-editor.png"))
   (object
+    (class "bubble")
+    (icon "images/objects/bubble/bubble-4.png"))
+  (object
     (class "bumper")
     (icon "images/objects/trampoline/right-0.png"))
   (object
