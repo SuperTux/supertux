@@ -1681,15 +1681,18 @@ EditorOverlayWidget::draw_path(DrawingContext& context)
 
   for (auto i = path_nodes.begin(); i != path_nodes.end(); ++i)
   {
-    auto j = i+1;
-    Path::Node* node1 = &(*i);
-    Path::Node* node2;
+    using PathNodeIterator =
+      std::vector<Path::Node>::const_iterator;
+
+    auto j = i + 1;
+    PathNodeIterator node1 = i;
+    PathNodeIterator node2;
     if (j == path_nodes.end())
     {
       if (m_edited_path->get_path().m_mode == WalkMode::CIRCULAR)
       {
         //loop to the first node
-        node2 = &(*path_nodes.begin());
+        node2 = path_nodes.begin();
       }
       else
       {
@@ -1705,7 +1708,7 @@ EditorOverlayWidget::draw_path(DrawingContext& context)
     }
     else
     {
-      node2 = &(*j);
+      node2 = j;
     }
     Bezier::draw_curve(context,
                        node1->position,
@@ -2053,7 +2056,7 @@ EditorOverlayWidget::update_status_bar_text()
             hint_text += _("Click an object to duplicate it.");
           }
         }
-        else
+        else if (selected_class[0] != '#')
         {
           auto object_name = GameObjectFactory::instance().get_display_name(selected_class);
           hint_text += fmt::format(fmt::runtime(_("Click to add \"{}\".")), object_name);
