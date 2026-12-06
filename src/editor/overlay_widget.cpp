@@ -1934,15 +1934,22 @@ EditorOverlayWidget::get_autotile_help(Color& text_color, std::string& hint_text
 void
 EditorOverlayWidget::update_status_bar_text()
 {
+  auto layers_widget = m_editor.get_layers_widget();
   auto editor_mode = m_editor.get_editor_mode();
   auto status_bar = m_editor.get_status_bar();
+  auto toolbox_widget = m_editor.get_toolbox_widget();
+
+  auto tilemap = layers_widget->get_selected_tilemap();
+  
+  if (!tilemap->contains_position(m_hovered_tile))
+    return;
 
   Color text_color = Color::WHITE;
   std::string hint_text = "";
 
   if (editor_mode == EditorMode::TILE)
   {
-    if (m_editor.get_toolbox_widget()->is_rubber_tool_selected())
+    if (toolbox_widget->is_rubber_tool_selected())
     {
       switch(m_editor.get_input_mode())
       {
@@ -1981,7 +1988,7 @@ EditorOverlayWidget::update_status_bar_text()
   }
   else if (editor_mode == EditorMode::OBJECT)
   {
-    if (m_editor.get_toolbox_widget()->is_rubber_tool_selected())
+    if (toolbox_widget->is_rubber_tool_selected())
     {
       switch(m_editor.get_input_mode())
       {
