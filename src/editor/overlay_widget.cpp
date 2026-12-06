@@ -1823,12 +1823,23 @@ EditorOverlayWidget::draw(DrawingContext& context)
                                      0.0f, LAYER_GUI-13);
   }
 
+  auto status_bar = m_editor.get_status_bar();
   if (m_warning_timer.get_timeleft() > 0.f) // Draw warning, if set
   {
     if (m_warning_text.empty())
+    {
       m_warning_timer.stop();
+    }
     else
-      context.color().draw_text(Resources::normal_font, m_warning_text, Vector(144, 16), ALIGN_LEFT, LAYER_OBJECTS+1, EditorOverlayWidget::warning_color);
+    {
+      status_bar->set_color(EditorOverlayWidget::warning_color);
+      status_bar->set_label(m_warning_text);
+    }
+  }
+  else if (m_warning_timer.done())
+  {
+    status_bar->set_color(Color::WHITE);
+    status_bar->set_label("");
   }
 }
 
