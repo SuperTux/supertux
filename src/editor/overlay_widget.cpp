@@ -123,6 +123,7 @@ EditorOverlayWidget::update(float dt_sec)
   }
 
   update_status_bar_text();
+  update_deprecated_tiles_selection_warning();
 }
 
 void
@@ -1753,6 +1754,32 @@ EditorOverlayWidget::draw_deprecated_tiles_hint(DrawingContext& context)
 }
 
 void
+EditorOverlayWidget::update_deprecated_tiles_selection_warning()
+{
+  auto status_bar = m_editor.get_status_bar();
+  if (m_warning_timer.get_timeleft() > 0.f) // Draw warning, if set
+  {
+    if (m_warning_text.empty())
+    {
+      m_warning_timer.stop();
+    }
+    else
+    {
+      status_bar->set_color(EditorOverlayWidget::warning_color);
+      status_bar->set_label(m_warning_text);
+    }
+  }
+  else if (m_warning_timer.done())
+  {
+    if (status_bar->get_label() == m_warning_text)
+    {
+      status_bar->set_color(Color::WHITE);
+      status_bar->set_label("");
+    }
+  }
+}
+
+void
 EditorOverlayWidget::draw_selection_rectangle(DrawingContext& context)
 {
   if (!m_dragging || m_dragging_right)
@@ -1823,24 +1850,6 @@ EditorOverlayWidget::draw(DrawingContext& context)
                                      0.0f, LAYER_GUI-13);
   }
 
-  auto status_bar = m_editor.get_status_bar();
-  if (m_warning_timer.get_timeleft() > 0.f) // Draw warning, if set
-  {
-    if (m_warning_text.empty())
-    {
-      m_warning_timer.stop();
-    }
-    else
-    {
-      status_bar->set_color(EditorOverlayWidget::warning_color);
-      status_bar->set_label(m_warning_text);
-    }
-  }
-  else if (m_warning_timer.done())
-  {
-    status_bar->set_color(Color::WHITE);
-    status_bar->set_label("");
-  }
 }
 
 void
