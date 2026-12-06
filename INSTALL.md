@@ -71,6 +71,11 @@ For ease of use, here are some installation lines for some Linux distributions:
   sudo dnf install -y cmake gcc gcc-c++ make git ninja-build libogg-devel libvorbis-devel openal-soft-devel SDL3-devel SDL3_image-devel SDL3_ttf-devel freetype-devel libraqm-devel libcurl-devel glew-devel harfbuzz-devel fribidi-devel glm-devel zlib-devel fmt-devel physfs-devel
   ```
 
+- openSUSE:
+  ```
+  sudo zypper install -y cmake gcc gcc-c++ make git ninja libogg-devel libvorbis-devel openal-soft-devel SDL3-devel SDL3_image-devel SDL3_ttf-devel freetype2-devel libraqm-devel libcurl-devel glew-devel harfbuzz-devel fribidi-devel glm-devel zlib-devel fmt-devel libphysfs-devel
+  ```
+
 - ArchLinux (using sudo, as of August 28th 2024)
   ```
   sudo pacman -S cmake base-devel libogg libvorbis openal sdl3 sdl3_image sdl3_ttf freetype2 libraqm curl openssl glew harfbuzz fribidi glm zlib fmt physfs
