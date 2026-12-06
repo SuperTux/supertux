@@ -2008,17 +2008,23 @@ EditorOverlayWidget::update_status_bar_text()
     else
     {
       auto selected_object = m_editor.get_selected_object();
-      if (m_hovered_object && m_hovered_object.get() != selected_object)
+      if (m_hovered_object)
       {
-        if(m_editor.get_object_move_mode() == ObjectMoveMode::MOVE)
+        auto object_name = m_hovered_object->get_display_name();
+        if (m_editor.get_object_move_mode() == ObjectMoveMode::MOVE)
         {
-          hint_text += fmt::format(fmt::runtime(_("Click to select \"{}\".")),
-                        m_hovered_object->get_display_name());
+          if (m_hovered_object.get() != selected_object)
+          {
+            hint_text += fmt::format(fmt::runtime(_("Click to select \"{}\".")), object_name);
+          }
+          else
+          {
+            hint_text += fmt::format(fmt::runtime(_("Click and drag to move \"{}\".")), object_name);
+          }
         }
         else
         {
-          hint_text += fmt::format(fmt::runtime(_("Click to duplicate \"{}\".")),
-                        m_hovered_object->get_display_name());
+          hint_text += fmt::format(fmt::runtime(_("Click to duplicate \"{}\".")), object_name);
         }
       }
       else if (selected_object != nullptr)
