@@ -1,7 +1,7 @@
 (supertux-level
   (version 3)
   (name (_ "Roots of All Evil"))
-  (author "Carsten Wirtz")
+  (author "Carsten Wirtz & Digolas8")
   (license "CC-BY-SA 4.0 International")
   (target-time 95)
   (allow-item-pocket "inherit")
@@ -63,6 +63,7 @@
       (mode "normal")
     )
     (dispenser
+      (name "granito2")
       (z-pos 55)
       (cycle 8)
       (type "granito")
@@ -72,6 +73,7 @@
       (y 400)
     )
     (dispenser
+      (name "granito1")
       (z-pos 55)
       (cycle 8)
       (type "granito")
@@ -82,7 +84,9 @@
     )
     (ghosttree
       (z-pos -20)
-      (dead-script "sector.Tux.trigger_sequence(\"fireworks\");")
+      (dead-script "granito1.deactivate();
+granito2.deactivate();
+sector.Tux.trigger_sequence(\"fireworks\");")
       (x 776)
       (y 584)
       (hud-icon "images/creatures/ghosttree/hudlife.png")
