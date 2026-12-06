@@ -31,7 +31,7 @@ class Dispenser final : public BadGuy
 public:
   static void register_class(ssq::VM& vm);
 
-private:
+public:
   enum DispenserType {
     DROPPER, CANNON, POINT, GRANITO
   };
