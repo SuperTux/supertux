@@ -147,7 +147,7 @@ msgstr "och till dig, spelaren"
 
 #: data/credits.stxt:1465
 msgid "for giving this game a chance and playing it"
-msgstr "för att ha gett detta spelet en chans och spelat det"
+msgstr "för att du gav spelet en chans och spelade det"
 
 #: data/credits.stxt:1472 src/supertux/menu/editor_level_menu.cpp:35
 msgid "Contact"
@@ -159,7 +159,7 @@ msgstr "Besök vår webbplats på"
 
 #: data/credits.stxt:1490
 msgid "For comments, ideas and suggestions,"
-msgstr "För kommentarer, idéer och förslag,"
+msgstr "Om du har kommentarer, idéer eller förslag,"
 
 #: data/credits.stxt:1494
 msgid "talk to us on Discord or IRC"
@@ -195,7 +195,7 @@ msgstr "Pre-0.6.3 Kristallplattor"
 
 #: data/images/converters/data.stcd:5
 msgid "For levels, created in pre-0.6.3 versions, which use crystal tiles."
-msgstr "För banor som skapats i versioner pre-0.6.3 och som använder kristallplattor."
+msgstr "För banor som skapats i versioner före 0.6.3 och använder kristallplattor."
 
 #. l10n: The word "Nightly" refers to an early development version of
 #. SuperTux, don't translate the word literally.
@@ -1146,7 +1146,7 @@ msgstr "Styrspaksmappningar"
 
 #: src/editor/editor.cpp:345
 msgid "Note: Draggables are now hidden. Press Ctrl+H to show again."
-msgstr "Obs: Dragbara objekt är nu dolda. Tryck Ctrl+H för att visa dem igen."
+msgstr "Obs: Dragbara objekt är nu dolda. Tryck på Ctrl+H för att visa dem igen."
 
 #: src/editor/editor.cpp:579
 msgid "Level saved!"
@@ -1157,14 +1157,14 @@ msgid ""
 "You cannot test a level when playing from the worldmap.\n"
 "\n"
 "Exit the level editor instead."
-msgstr "Du kan inte testa en bana när du spelar från världskartan.\n\nAvsluta banredigeraren istället."
+msgstr "Du kan inte testa en bana medan du spelar från världskartan.\n\nAvsluta i stället banredigeraren."
 
 #: src/editor/editor.cpp:860
 msgid ""
 "This level contains deprecated tiles.\n"
 "It is strongly recommended to replace all deprecated tiles\n"
 "to avoid loss of compatibility in future versions."
-msgstr "Denna bana innehåller föråldrade plattor.\nDet är starkt rekommenderat att ersätta alla föråldrade plattor\nför att undvika förlust av kompatibilitet i framtida versioner."
+msgstr "Den här banan innehåller föråldrade plattor.\nVi rekommenderar starkt att du ersätter dem\nför att undvika kompatibilitetsproblem i framtida versioner."
 
 #: src/editor/editor.cpp:862
 msgid "Tip: Turn on \"Show Deprecated Tiles\" from the level editor menu."
@@ -1226,7 +1226,7 @@ msgid ""
 "and might cause collisions with the default SuperTux structure.\n"
 "You can still enable these add-ons in the menu.\n"
 "Disabling these add-ons will not delete your game progress."
-msgstr "Vissa föråldrade tillägg är fortfarande aktiva\noch kan orsaka kollisioner med SuperTux standardstruktur.\nDu kan fortfarande aktivera dessa tillägg i menyn.\nOm du inaktiverar dessa tillägg raderas inte dina spelframsteg."
+msgstr "Vissa föråldrade tillägg är fortfarande aktiva\noch kan orsaka konflikter med SuperTux grundstruktur.\nDu kan ändå aktivera tilläggen i menyn.\nOm du inaktiverar dem försvinner inte dina spelframsteg."
 
 #: src/editor/editor.cpp:1129
 msgid "Disable add-ons"
@@ -1247,7 +1247,7 @@ msgid ""
 "Couldn't find a sector with the name \"main\".\n"
 "Please change the name of the sector where\n"
 "you'd like the player to start to \"main\""
-msgstr "Kunde inte hitta en sektor med namnet ”main”.\nÄndra namnet på den sektor där\ndu vill att spelaren ska starta till ”main”"
+msgstr "Det gick inte att hitta någon sektor med namnet ”main”.\nByt namn på den sektor där\ndu vill att spelaren ska börja till ”main”."
 
 #. l10n: When translating this message, please keep "main" untranslated (the
 #. game expects the name of the spawnpoint to be "main").
@@ -1256,7 +1256,7 @@ msgid ""
 "Couldn't find a spawnpoint with the name \"main\".\n"
 "Please change the name of the spawnpoint where\n"
 "you'd like the player to start to \"main\""
-msgstr "Kunde inte hitta en spawnpunkt med namnet ”main”.\nÄndra namnet på den spawnpunkt där\ndu vill att spelaren ska starta till ”main”"
+msgstr "Det gick inte att hitta någon startpunkt med namnet ”main”.\nByt namn på den startpunkt där\ndu vill att spelaren ska börja till ”main”."
 
 #. l10n: A note refers to a reminder left for future
 #. level designers to read in order to better understand
@@ -1507,7 +1507,7 @@ msgid ""
 "\n"
 "Keep in mind this is very likely to break the proper behaviour of the object.\n"
 "Make sure to re-check any behaviour, related to the object."
-msgstr "Detta kommer att uppdatera objektet till dess senaste funktionalitet.\nSe \"Patchmeddelanden\" för mer information.\n\nTänk på att det är mycket troligt att detta kommer att bryta objektets korrekta beteende.\nSe till att kontrollera allt beteende som är relaterat till objektet igen."
+msgstr "Det här uppdaterar objektet till den senaste versionen.\nLäs versionsinformationen för mer information.\n\nTänk på att uppdateringen troligen gör att objektet inte fungerar som det ska.\nKontrollera därför att objektets funktion fortfarande fungerar som avsett."
 
 #: src/editor/object_menu.cpp:98
 msgid "Patch notes for v{}:"
@@ -1639,7 +1639,7 @@ msgstr "Raderingsläget för automatisk plattsättning är på (”{}”)"
 
 #: src/editor/overlay_widget.cpp:1722
 msgid "Autotile erasing cannot be performed here"
-msgstr "Automatisk plattsättning kan inte raderas här"
+msgstr "Det går inte att radera automatisk plattsättning här"
 
 #: src/editor/overlay_widget.cpp:1727
 msgid "Autotile mode is on (\"{}\")"
@@ -1651,11 +1651,11 @@ msgstr "Vald platta går inte att autoplattsätta"
 
 #: src/editor/overlay_widget.cpp:1737
 msgid "Hold Ctrl to enable autotile erasing"
-msgstr "Håll ner CTRL för att aktivera borttagning via auotplattsättning"
+msgstr "Håll ned Ctrl för att radera med automatisk plattsättning"
 
 #: src/editor/overlay_widget.cpp:1739
 msgid "Release Ctrl to use autotile erasing"
-msgstr "Släpp Ctrl för att radera autoplattsättning"
+msgstr "Släpp Ctrl för att använda automatisk plattsättning för radering"
 
 #: src/editor/overlay_widget.cpp:1744
 msgid "Hold Ctrl to enable autotile"
@@ -1902,7 +1902,7 @@ msgstr "Spara som"
 msgid ""
 "This object's current functionality is deprecated.\n"
 "Updating to get its latest functionality is recommended."
-msgstr "Detta objekts nuvarande funktionalitet är föråldrad.\nUppdatera för att få den senaste funktionaliteten rekommenderas."
+msgstr "Objektets nuvarande funktion är föråldrad.\nVi rekommenderar att du uppdaterar det för att få den senaste funktionen."
 
 #: src/editor/toolbar_widget.cpp:55 src/supertux/menu/editor_menu.cpp:188
 #: src/supertux/menu/editor_menu.cpp:210
@@ -2019,7 +2019,7 @@ msgid ""
 "An error occurred and the game could\n"
 "not clone the path. Please contact\n"
 "the developers for support."
-msgstr "Ett fel uppstod och spelet kunde\ninte klona sökvägen. Kontakta\nutvecklarna för support."
+msgstr "Ett fel uppstod och spelet kunde\ninte kopiera sökvägen. Kontakta\nutvecklarna för hjälp."
 
 #: src/gui/menu_paths.cpp:44
 msgid "Bind"
@@ -3205,7 +3205,7 @@ msgstr "  -a, --aspect BREDD:HÖJD      Kör SuperTux med angivet bildförhålla
 
 #: src/supertux/command_line_arguments.cpp:108
 msgid "  -d, --default                Reset video settings to default values"
-msgstr "  -d, --default                Återställ video-inställningar till standardvärden"
+msgstr "  -d, --default                Återställ videoinställningarna till standardvärden"
 
 #: src/supertux/command_line_arguments.cpp:109
 msgid "  --renderer RENDERER          Use sdl, opengl, or auto to render"
@@ -3263,15 +3263,15 @@ msgstr "  -s, --debug-scripts          Aktivera skriptfelsökare."
 msgid ""
 "  --spawn-pos X,Y              Where in the level to spawn Tux. Only used if"
 " level is specified."
-msgstr "  --spawn-pos X,Y              Var på banan som Tux återuppstår. Används bara om banan anges."
+msgstr "  --spawn-pos X,Y              Var på banan Tux ska placeras. Används bara om banan anges."
 
 #: src/supertux/command_line_arguments.cpp:125
 msgid "  --sector SECTOR              Spawn Tux in SECTOR\n"
-msgstr "  --sector SEKTOR              Tux återuppstår i SEKTOR\n"
+msgstr "  --sector SEKTOR              Placera Tux i SEKTOR\n"
 
 #: src/supertux/command_line_arguments.cpp:126
 msgid "  --spawnpoint SPAWNPOINT      Spawn Tux at SPAWNPOINT\n"
-msgstr "  --spawnpoint STARTPUNKT      Tux återuppstår vid STARTPUNKT\n"
+msgstr "  --spawnpoint STARTPUNKT      Placera Tux vid STARTPUNKT\n"
 
 #: src/supertux/command_line_arguments.cpp:128
 msgid "Directory Options:"
@@ -3591,7 +3591,7 @@ msgstr "Åsidosätter data: {}"
 
 #: src/supertux/menu/addon_preview_menu.cpp:154
 msgid "Failed to load all available screenshot previews."
-msgstr "Misslyckades med att läsa in alla tillgängliga förhandsvisningar av skärmbilder."
+msgstr "Det gick inte att läsa in alla tillgängliga förhandsvisningar av skärmbilder."
 
 #: src/supertux/menu/addon_preview_menu.cpp:159
 msgid "To fetch add-on screenshots, you must enable networking."
@@ -3770,7 +3770,7 @@ msgstr "Hur är det möjligt? Det finns inga officiella bidragsbanor!"
 
 #: src/supertux/menu/contrib_menu.cpp:122
 msgid "No Community Contrib Levels yet. Download them from the Add-ons Menu."
-msgstr "Inga användarbidragna banor ännu. Hämta ner dem från tilläggsmenyn."
+msgstr "Det finns inga användarskapade banor ännu. Hämta dem via tilläggsmenyn."
 
 #: src/supertux/menu/contrib_menu.cpp:128
 msgid "No User Contrib Levels yet. Create some with the Level Editor."
@@ -4046,7 +4046,7 @@ msgstr "Dela denna bana under licensen CC-BY-SA 4.0 Internationell (rekommendera
 msgid ""
 "An auto-save recovery file was found. Would you like to restore the recovery\n"
 "file and resume where you were before the editor crashed?"
-msgstr "En autosparad återställningsfil hittades. Vill du återställa från\nåterställningsfilen och fortsätta där du var innan redigeraren kraschade?"
+msgstr "En autosparad återställningsfil hittades. Vill du återställa filen\noch fortsätta där du var innan redigeraren kraschade?"
 
 #: src/supertux/menu/editor_level_select_menu.cpp:179
 msgid "This will delete the auto-save file. Are you sure?"
@@ -4756,14 +4756,14 @@ msgid ""
 "Would you allow SuperTux to connect to the Internet?\n"
 "\n"
 "This enables additional features, such as the in-game add-on catalog."
-msgstr "Skulle du tillåta SuperTux att ansluta till Internet?\n\nDetta möjliggör ytterligare funktioner, till exempel tilläggskatalogen i spelet."
+msgstr "Ska SuperTux få ansluta till internet?\n\nDå blir fler funktioner tillgängliga, till exempel spelets tilläggskatalog."
 
 #: src/supertux/menu/main_menu.cpp:91
 msgid ""
 "Would you allow SuperTux to check for new releases on startup?\n"
 "\n"
 "You will be notified if any are found."
-msgstr "Skulle du tillåta SuperTux att leta efter nya utgåvor vid start?\n\nDu kommer att meddelas om några hittas."
+msgstr "Ska SuperTux söka efter nya versioner när det startar?\n\nDu får ett meddelande om en ny version hittas."
 
 #: src/supertux/menu/main_menu.cpp:146
 msgid ""
@@ -4838,25 +4838,25 @@ msgstr "Kontroller"
 msgid ""
 "This controller does not support rumbling;\n"
 "please check the controllers manually."
-msgstr "Denna styrenhet stöder inte vibrering;\nkontrollera handkontrollerna manuellt."
+msgstr "Den här handkontrollen stöder inte vibrationer.\nKontrollera handkontrollerna manuellt."
 
 #: src/supertux/menu/multiplayer_player_menu.cpp:141
 msgid ""
 "This SuperTux build does not support rumbling\n"
 "controllers; please check the controllers manually."
-msgstr "Denna SuperTux-bygge stöder inte vibrerande\nstyrenheter; kontrollera styrenheterna manuellt."
+msgstr "Den här versionen av SuperTux stöder inte vibrationer\ni handkontroller. Kontrollera dem manuellt."
 
 #: src/supertux/menu/multiplayer_player_menu.cpp:168
 msgid ""
 "This joystick does not support rumbling;\n"
 "please check the joysticks manually."
-msgstr "Den här styrspaken stöder inte vibrering;\nkontrollera styrspaken manuellt."
+msgstr "Den här styrspaken stöder inte vibrationer.\nKontrollera styrspakarna manuellt."
 
 #: src/supertux/menu/multiplayer_player_menu.cpp:173
 msgid ""
 "This SuperTux build does not support rumbling\n"
 "joysticks; please check the joysticks manually."
-msgstr "Detta SuperTux-bygge stöder inte vibrerande\nstyrspakar; kontrollera styrspakarna manuellt."
+msgstr "Den här versionen av SuperTux stöder inte vibrationer\ni styrspakar. Kontrollera dem manuellt."
 
 #: src/supertux/menu/multiplayer_players_menu.cpp:48
 msgid "Add Player (Keyboard)"
@@ -4876,7 +4876,7 @@ msgid ""
 "remove is currently in-game.\n"
 "\n"
 "Do you wish to remove them anyways?"
-msgstr "Varning: Spelaren som du försöker ta bort\nta bort är för närvarande i spelet.\n\nVill du ta bort spelaren ändå?"
+msgstr "Varning: Spelaren du försöker ta bort\ndeltar just nu i spelet.\n\nVill du ändå ta bort spelaren?"
 
 #: src/supertux/menu/options_menu.cpp:91
 #: src/supertux/menu/options_select_menu.cpp:35
@@ -5097,7 +5097,7 @@ msgstr "Integrationer och närvaro"
 msgid ""
 "Manage whether SuperTux should display the levels you play on your social "
 "media profiles (Discord)"
-msgstr "Hantera huruvda SuperTux ska visa banor du spelar via dina sociala mediaprofiler (Discord)"
+msgstr "Välj om SuperTux ska visa vilka banor du spelar på din Discord-profil"
 
 #: src/supertux/menu/options_menu.cpp:233
 msgid "Customize the appearance of the menus"
@@ -5334,7 +5334,7 @@ msgstr "Spara partikelkonfiguration"
 
 #: src/supertux/menu/particle_editor_menu.cpp:39
 msgid "Save Particle Config as..."
-msgstr "Spara partikel konfiguration som…"
+msgstr "Spara partikelkonfiguration som…"
 
 #: src/supertux/menu/particle_editor_menu.cpp:40
 msgid "Load Another Particle Config"
@@ -5504,7 +5504,7 @@ msgstr "Gå till bana"
 
 #: src/supertux/menu/worldmap_cheat_menu.cpp:55
 msgid "Go to main spawnpoint"
-msgstr "Gå till återuppståndspunkten \"main\""
+msgstr "Gå till startpunkten ”main”"
 
 #: src/supertux/menu/worldmap_cheat_menu.cpp:177
 msgid "Select level"
@@ -5582,7 +5582,7 @@ msgstr "Upphovsrätt"
 msgid ""
 "This game comes with ABSOLUTELY NO WARRANTY. This is free software, and you are welcome to\n"
 "redistribute it under certain conditions; see the license file for details.\n"
-msgstr "Detta spelet kommer ABSOLUT INTE UNDER GARANTI. Detta är fri programvara och du är välkommen\natt återdistributera det på vissa villkor; se licensfilen för vidare information.\n"
+msgstr "Detta spel levereras UTAN NÅGON SOM HELST GARANTI. Det är fri programvara som du gärna får\nsprida vidare på vissa villkor. Läs licensfilen för mer information.\n"
 
 #: src/trigger/climbable.hpp:45
 msgid "Climbable"
@@ -5700,7 +5700,7 @@ msgstr "Snabb och stabil renderare, vilken passar de flesta spelares behov."
 msgid ""
 "Provides additional features, such as reflection and shaders.\n"
 "Might be slow and unstable on some machines."
-msgstr "Tillhandahåller ytterligare funktioner, såsom reflektioner och shaders.\nKan vara långsam och ostabil på vissa maskiner."
+msgstr "Ger tillgång till fler funktioner, till exempel spegling och skuggning.\nKan vara långsamt och instabilt på vissa datorer."
 
 #: src/video/video_system.cpp:158
 msgid "Falls back to SDL."

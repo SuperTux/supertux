@@ -18,6 +18,7 @@
 # mkkot <marcin2006@gmail.com>, 2015
 # Paweł Talar <ptalar15@gmail.com>, 2013
 # Paweł Talar <ptalar15@gmail.com>, 2013
+# Rast, 2026
 # Rob PlayZ, 2021
 # Alina Gobarov, 2021-2022
 # Seba D. <ferxiit@gmail.com>, 2020
@@ -31,7 +32,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/SuperTux/supertux/issues\n"
 "POT-Creation-Date: 2026-09-20 00:29+0000\n"
 "PO-Revision-Date: 2013-08-10 22:56+0000\n"
-"Last-Translator: Grzegorz Szymaszek, 2025\n"
+"Last-Translator: Rast, 2026\n"
 "Language-Team: Polish (http://app.transifex.com/arctic-games/supertux/language/pl/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -146,7 +147,7 @@ msgstr "SDL, OpenAL i OpenGL"
 
 #: data/credits.stxt:1458
 msgid "For making such a great gaming experience possible on Linux"
-msgstr ""
+msgstr "Za stworzenie tak świetnego doświadczenia z gry\n        możliwego na Linuksie"
 
 #: data/credits.stxt:1464
 msgid "and you, the player"
@@ -166,7 +167,7 @@ msgstr "Odwiedź naszą stronę internetową"
 
 #: data/credits.stxt:1490
 msgid "For comments, ideas and suggestions,"
-msgstr ""
+msgstr "Komentarze, pomysły i sugestie"
 
 #: data/credits.stxt:1494
 msgid "talk to us on Discord or IRC"
@@ -212,17 +213,17 @@ msgstr "Płytki Nightly"
 
 #: data/images/converters/data.stcd:11
 msgid "For levels, created in previous Nightly builds."
-msgstr ""
+msgstr "Za poziomy, stworzone w poprzednich Nocnych wersjach."
 
 #: data/images/converters/data.stcd:14
 msgid "Jagged Rock Tiles from Addon"
-msgstr ""
+msgstr "Poszarpane kamienne płytki z dodatku"
 
 #: data/images/converters/data.stcd:16
 msgid ""
 "For levels, created with the rock tiles addon, converts their IDs to vanilla"
 " rock tile IDs"
-msgstr ""
+msgstr "Za poziomy stworzone przy użyciu dodatku z kamiennymi płytkami oraz za zamianę ich ID na standardowe ID kamiennych płytek."
 
 #: data/images/engine/editor/objects.stoi:4
 msgid "Enemies"
@@ -307,11 +308,11 @@ msgstr "Leśne tło"
 
 #: data/images/tiles.strf:994
 msgid "Corrupted Forest"
-msgstr ""
+msgstr "Skażony las"
 
 #: data/images/tiles.strf:1238
 msgid "Corrupted Background"
-msgstr ""
+msgstr "Skażone tło"
 
 #: data/images/tiles.strf:1390
 msgid "Jagged Rocks"
@@ -426,7 +427,7 @@ msgstr "Kierunek"
 msgid ""
 "The direction the badguy is facing at the start of the level. AUTO makes the"
 " badguy face towards the player when activated."
-msgstr ""
+msgstr "Kierunek, w którym przeciwnik jest zwrócony na początku poziomu. Opcja AUTO sprawia, że po aktywacji przeciwnik zwraca się w stronę gracza."
 
 #: src/badguy/badguy.cpp:1387
 msgid "Death script"
@@ -434,11 +435,11 @@ msgstr "Skrypt śmierci"
 
 #: src/badguy/badguy.cpp:1388
 msgid "Script that is executed when the badguy dies."
-msgstr ""
+msgstr "Skrypt uruchamiany po śmierci przeciwnika."
 
 #: src/badguy/badguy.cpp:1391
 msgid "Glinting"
-msgstr ""
+msgstr "Lśniący"
 
 #: src/badguy/badguy.hpp:79
 msgid "Badguy"
@@ -448,7 +449,7 @@ msgstr "Wróg"
 msgid ""
 "The icon that is displayed at the top indicating how many lives this boss "
 "has left"
-msgstr ""
+msgstr "Ikona wyświetlana u góry ekranu, informująca o liczbie żyć pozostałych bossowi"
 
 #: src/badguy/boss.cpp:97
 msgid "Lives"
@@ -456,7 +457,7 @@ msgstr "Życia"
 
 #: src/badguy/boss.cpp:98
 msgid "The maximum number of lives this boss has"
-msgstr ""
+msgstr "Maksymalna liczba żyć bossa"
 
 #. l10n: Pinch Mode refers to a particular boss mode that gets
 #. activated once the boss has lost the specified amounts of lives.
@@ -464,13 +465,13 @@ msgstr ""
 #. mode is activated.
 #: src/badguy/boss.cpp:104
 msgid "Lives to Pinch Mode"
-msgstr ""
+msgstr "Liczba żyć w trybie Pinch"
 
 #: src/badguy/boss.cpp:105
 msgid ""
 "Specifies how many lives need to be spent until pinch mode (a special boss "
 "mode) is activated"
-msgstr ""
+msgstr "Określa, ile żyć trzeba stracić, aby aktywować tryb Pinch (specjalny tryb bossa)"
 
 #. l10n: Pinch Mode refers to a particular boss mode that gets
 #. activated once the boss has lost the specified amounts of lives.
@@ -478,11 +479,11 @@ msgstr ""
 #. mode.
 #: src/badguy/boss.cpp:110
 msgid "Pinch Mode Activation Script"
-msgstr ""
+msgstr "Skrypt aktywacji trybu Pinch"
 
 #: src/badguy/boss.cpp:111
 msgid "The script that gets run when pinch mode is activated"
-msgstr ""
+msgstr "Skrypt który zostanie uruchomiony po aktywacji Pinch mode "
 
 #: src/badguy/bouncing_snowball.cpp:96 src/badguy/igel.cpp:194
 #: src/badguy/kamikazesnowball.cpp:118 src/badguy/mrbomb.cpp:67
@@ -518,11 +519,11 @@ msgstr "Skacząca czaszka"
 
 #: src/badguy/corrupted_granito.hpp:43
 msgid "Corrupted Granito"
-msgstr ""
+msgstr "Skażony Granito"
 
 #: src/badguy/corrupted_granito_big.hpp:34
 msgid "Corrupted Big Granito"
-msgstr ""
+msgstr "Skażony Duży Granito"
 
 #: src/badguy/crusher.cpp:127
 msgid "Ice (normal)"
@@ -542,11 +543,11 @@ msgstr "Kamienny (duży)"
 
 #: src/badguy/crusher.cpp:131
 msgid "Corrupted (normal)"
-msgstr ""
+msgstr "Skażony (normalny)"
 
 #: src/badguy/crusher.cpp:132
 msgid "Corrupted (big)"
-msgstr ""
+msgstr "Skażony (duży)"
 
 #: src/badguy/crusher.cpp:1249
 msgid "All"
@@ -594,7 +595,7 @@ msgstr "Crusher"
 
 #: src/badguy/crystallo.cpp:50 src/badguy/rcrystallo.cpp:83
 msgid "Radius (pixels)"
-msgstr ""
+msgstr "Promień (pixele)"
 
 #: src/badguy/crystallo.hpp:32
 msgid "Crystallo"
@@ -610,7 +611,7 @@ msgstr "Początkowe opóźnienie"
 
 #: src/badguy/darttrap.cpp:155
 msgid "Time until the first dart is fired after the trap is activated."
-msgstr ""
+msgstr "Czas jaki upływa od aktywacji pułapki do wystrzelenia pierwszej strzałki."
 
 #: src/badguy/darttrap.cpp:156 src/object/particle_zone.cpp:50
 #: src/object/particlesystem.cpp:64 src/object/spotlight.cpp:104
@@ -620,7 +621,7 @@ msgstr "Włączony"
 
 #: src/badguy/darttrap.cpp:157
 msgid "Whether the trap is enabled."
-msgstr ""
+msgstr "Określa czy pułapka jest aktywna."
 
 #: src/badguy/darttrap.cpp:158
 msgid "Fire delay"
@@ -628,7 +629,7 @@ msgstr "Opóźnienie ognia"
 
 #: src/badguy/darttrap.cpp:159
 msgid "Time between consecutive darts."
-msgstr ""
+msgstr "Odstęp czasu między kolejnymi wystrzałami strzałek."
 
 #: src/badguy/darttrap.cpp:160
 msgid "Ammo"
@@ -636,7 +637,7 @@ msgstr "Amunicja"
 
 #: src/badguy/darttrap.cpp:161
 msgid "Number of darts the trap can fire. A value of -1 means infinite."
-msgstr ""
+msgstr "Liczba strzałek, które może wystrzelić pułapka. Wartość -1 oznacza nieskończoną liczbę strzałek."
 
 #: src/badguy/darttrap.cpp:162
 msgid "Dart sprite"
@@ -644,7 +645,7 @@ msgstr "Grafika strzały"
 
 #: src/badguy/darttrap.cpp:163
 msgid "Sprite used for the dart."
-msgstr ""
+msgstr "Grafika (sprite) używana do wyświetlania strzałki."
 
 #: src/badguy/darttrap.cpp:175
 msgid "Skull"
@@ -730,7 +731,7 @@ msgstr "Skacząca ryba"
 #: src/badguy/mrtree.cpp:51 src/badguy/snail.cpp:71
 #: src/badguy/viciousivy.cpp:47
 msgid "Corrupted"
-msgstr ""
+msgstr "Skażony"
 
 #: src/badguy/fish_swimming.cpp:104 src/badguy/flame.cpp:110
 #: src/object/bicycle_platform.cpp:205 src/object/circleplatform.cpp:57
@@ -807,7 +808,7 @@ msgstr "Chodzący"
 
 #: src/badguy/granito.cpp:304 src/badguy/granito_big.cpp:87
 msgid "Scriptable"
-msgstr ""
+msgstr "Skryptowalny"
 
 #: src/badguy/granito.cpp:307
 msgid "Sitting"
@@ -819,7 +820,7 @@ msgstr "Skrypt noszenia"
 
 #: src/badguy/granito_big.hpp:44
 msgid "Big Granito"
-msgstr ""
+msgstr "Duży Granito"
 
 #: src/badguy/granito_giant.cpp:70
 msgid "Awake"
@@ -831,15 +832,15 @@ msgstr "Śpiący"
 
 #: src/badguy/granito_giant.cpp:72
 msgid "Corrupted A"
-msgstr ""
+msgstr "Skażony A"
 
 #: src/badguy/granito_giant.cpp:73
 msgid "Corrupted B"
-msgstr ""
+msgstr "Skażony B"
 
 #: src/badguy/granito_giant.cpp:74
 msgid "Corrupted C"
-msgstr ""
+msgstr "Skażony C"
 
 #: src/badguy/granito_giant.hpp:31
 msgid "Giant Granito"
@@ -943,15 +944,15 @@ msgstr "Korzeń"
 
 #: src/badguy/root_sapling.hpp:41
 msgid "Root Sapling"
-msgstr ""
+msgstr "Odrośl korzeniowa"
 
 #: src/badguy/scrystallo.cpp:57
 msgid "Walk Radius (pixels)"
-msgstr ""
+msgstr "Zasięg poruszania się (w pikselach)."
 
 #: src/badguy/scrystallo.cpp:58
 msgid "Awakening Radius (pixels)"
-msgstr ""
+msgstr "Promień wybudzenia (w pikselach)."
 
 #: src/badguy/scrystallo.cpp:59
 msgid "Roof-attached"
@@ -1031,7 +1032,7 @@ msgstr "Tarantula"
 
 #: src/badguy/tarantula.cpp:414
 msgid "Spidermite"
-msgstr ""
+msgstr "Pajęczy roztocz"
 
 #: src/badguy/tarantula.cpp:434
 msgid "Static"
@@ -1039,7 +1040,7 @@ msgstr "Statyczny"
 
 #: src/badguy/tarantula.cpp:435
 msgid "Flip"
-msgstr ""
+msgstr "Odwróć"
 
 #: src/badguy/toad.hpp:38
 msgid "Toad"
@@ -1149,11 +1150,11 @@ msgstr "Zeekling"
 
 #: src/control/joystick_config.cpp:86
 msgid "Joystick Mappings"
-msgstr "Ustawienia dżojstika"
+msgstr "Ustawienia joysticka"
 
 #: src/editor/editor.cpp:345
 msgid "Note: Draggables are now hidden. Press Ctrl+H to show again."
-msgstr ""
+msgstr "Uwaga: Elementy, które można przeciągać, są teraz ukryte. Naciśnij Ctrl+H, aby ponownie je wyświetlić."
 
 #: src/editor/editor.cpp:579
 msgid "Level saved!"
@@ -1164,7 +1165,7 @@ msgid ""
 "You cannot test a level when playing from the worldmap.\n"
 "\n"
 "Exit the level editor instead."
-msgstr ""
+msgstr "Nie możesz testować poziomu podczas gry z poziomu mapy świata.\n\nNajpierw wyjdź z edytora poziomów."
 
 #: src/editor/editor.cpp:860
 msgid ""
@@ -1187,7 +1188,7 @@ msgstr "Nie zapomnij, że twoje poziomy i zasoby\nnie są zapisywane pomiędzy s
 
 #: src/editor/editor.cpp:993
 msgid "This level hasn't been saved yet. Do you want to save it instead?"
-msgstr ""
+msgstr "Ten poziom nie został jeszcze zapisany. Czy chcesz go zapisać?"
 
 #: src/editor/editor.cpp:995
 msgid "This level contains unsaved changes, do you want to save?"
@@ -1233,7 +1234,7 @@ msgid ""
 "and might cause collisions with the default SuperTux structure.\n"
 "You can still enable these add-ons in the menu.\n"
 "Disabling these add-ons will not delete your game progress."
-msgstr ""
+msgstr "Niektóre przestarzałe dodatki są nadal aktywne i mogą powodować konflikty ze standardową strukturą gry SuperTux.\nNadal możesz włączyć te dodatki z poziomu menu.\nWyłączenie tych dodatków nie spowoduje utraty dotychczasowych postępów w grze."
 
 #: src/editor/editor.cpp:1129
 msgid "Disable add-ons"
@@ -1254,7 +1255,7 @@ msgid ""
 "Couldn't find a sector with the name \"main\".\n"
 "Please change the name of the sector where\n"
 "you'd like the player to start to \"main\""
-msgstr ""
+msgstr "Nie udało się znaleźć sektora o nazwie „main”.\nZmień nazwę sektora, w którym gracz ma rozpocząć poziom na „main”."
 
 #. l10n: When translating this message, please keep "main" untranslated (the
 #. game expects the name of the spawnpoint to be "main").
@@ -1263,7 +1264,7 @@ msgid ""
 "Couldn't find a spawnpoint with the name \"main\".\n"
 "Please change the name of the spawnpoint where\n"
 "you'd like the player to start to \"main\""
-msgstr ""
+msgstr "Nie udało się znaleźć punktu odrodzenia o nazwie „main”.\nZmień nazwę punktu odrodzenia, w którym gracz ma się pojawić na początku poziomu, na „main”."
 
 #. l10n: A note refers to a reminder left for future
 #. level designers to read in order to better understand
@@ -1318,7 +1319,7 @@ msgstr "Punkt ścieżki"
 
 #: src/editor/node_marker.cpp:123
 msgid "Press CTRL to move Bézier handles"
-msgstr ""
+msgstr "Naciśnij klawisz CTRL, aby przesunąć uchwyty Beziera"
 
 #: src/editor/node_marker.cpp:124 src/object/level_time.cpp:55
 #: src/supertux/statistics.cpp:307
@@ -1530,7 +1531,7 @@ msgstr "Prawda"
 
 #: src/editor/object_option.cpp:402 src/editor/object_option.cpp:591
 msgid "Edit..."
-msgstr ""
+msgstr "Edytuj..."
 
 #: src/editor/object_option.cpp:443 src/editor/object_option.cpp:523
 msgid "invalid"
@@ -1538,20 +1539,20 @@ msgstr "nieprawidłowy"
 
 #: src/editor/object_option.cpp:653
 msgid "Browse..."
-msgstr ""
+msgstr "Przeglądaj..."
 
 #: src/editor/object_option.cpp:711
 msgid "Mix..."
-msgstr ""
+msgstr "Mieszaj..."
 
 #: src/editor/object_option.cpp:802
 msgid "Select..."
-msgstr ""
+msgstr "Wybierz..."
 
 #: src/editor/object_option.cpp:999 src/editor/object_option.cpp:1212
 #: src/editor/object_option.cpp:1246
 msgid "Change..."
-msgstr ""
+msgstr "Zmień..."
 
 #: src/editor/object_option.cpp:1090
 msgid "Scale X"
@@ -1662,7 +1663,7 @@ msgstr "Przytrzymaj Ctrl, aby włączyć kasowanie autotile"
 
 #: src/editor/overlay_widget.cpp:1739
 msgid "Release Ctrl to use autotile erasing"
-msgstr ""
+msgstr "Zwolnij klawisz CTRL aby włączyć kasowanie autotile"
 
 #: src/editor/overlay_widget.cpp:1744
 msgid "Hold Ctrl to enable autotile"
@@ -1670,7 +1671,7 @@ msgstr "Przytrzymaj Ctrl, aby włączyć autotile"
 
 #: src/editor/overlay_widget.cpp:1746
 msgid "Release Ctrl to autotile"
-msgstr ""
+msgstr "Zwolnij klawisz CTRL, aby użyć autotile"
 
 #: src/editor/particle_editor.cpp:114
 msgid "Change texture...  ->"
@@ -1923,7 +1924,7 @@ msgstr "Ponów"
 
 #: src/editor/toolbar_widget.cpp:78
 msgid "Change / Toggle grid size"
-msgstr ""
+msgstr "Zmień / przełącz rozmiar siatki"
 
 #: src/editor/toolbar_widget.cpp:83
 msgid "Test level"
@@ -1935,15 +1936,15 @@ msgstr "Zapisz poziom"
 
 #: src/editor/toolbar_widget.cpp:95
 msgid "Toggle between object and tile mode"
-msgstr ""
+msgstr "Przełącz między trybem obiektów a trybem płytek"
 
 #: src/editor/toolbar_widget.cpp:102
 msgid "Select or move the object under the mouse"
-msgstr ""
+msgstr "Zaznacz lub przesuń obiekt znajdujący się pod kursorem myszy"
 
 #: src/editor/toolbar_widget.cpp:109
 msgid "Delete the tile or object under the mouse"
-msgstr ""
+msgstr "Usuń płytkę lub obiekt znajdujący się pod kursorem myszy"
 
 #: src/editor/toolbar_widget.cpp:118
 msgid "Draw mode"
@@ -1965,15 +1966,15 @@ msgstr "Tryb zastępowania"
 msgid ""
 "Path edit mode (Clicking adds path nodes to the selected object if it "
 "supports them)"
-msgstr ""
+msgstr "Tryb edycji ścieżki (kliknięcie dodaje punkty ścieżki do zaznaczonego obiektu, jeśli obsługuje on taką funkcję)"
 
 #: src/editor/toolbar_widget.cpp:155
 msgid "Select mode (Clicking selects the object under the mouse)"
-msgstr ""
+msgstr "Tryb zaznaczania (kliknięcie zaznacza obiekt znajdujący się pod kursorem myszy)"
 
 #: src/editor/toolbar_widget.cpp:162
 msgid "Duplicate mode (Clicking duplicates the object under the mouse)"
-msgstr ""
+msgstr "Tryb duplikowania (kliknięcie tworzy kopię obiektu znajdującego się pod kursorem myszy)"
 
 #: src/editor/toolbox_widget.cpp:86 src/object/tilemap.cpp:370
 #: src/supertux/menu/editor_tilegroup_menu.cpp:26
@@ -2086,11 +2087,11 @@ msgstr "Edytuj skrypt"
 
 #: src/gui/menu_script.cpp:58
 msgid "Open in editor"
-msgstr ""
+msgstr "Otwórz w Edytorze"
 
 #: src/gui/menu_script.cpp:59
 msgid "Open in \"{}\""
-msgstr ""
+msgstr "Otwórz w \"{}\""
 
 #: src/gui/menu_string_array.cpp:40 src/gui/menu_string_array.cpp:78
 msgid "Selected item: {}"
@@ -2434,7 +2435,7 @@ msgstr "Automatyczne przewijanie"
 
 #: src/object/camera.cpp:171
 msgid "free"
-msgstr ""
+msgstr "wolna"
 
 #: src/object/camera.cpp:171
 msgid "manual"
@@ -2787,13 +2788,13 @@ msgstr "Grafika"
 
 #: src/object/moving_sprite.cpp:202
 msgid "The sprite file used for this object."
-msgstr ""
+msgstr "Grafika (sprite) używana przez ten obiekt."
 
 #: src/object/moving_sprite.cpp:204
 msgid ""
 "The layer this object is drawn on. Higher layers are drawn on top of lower "
 "layers."
-msgstr ""
+msgstr "Warstwa, na której wyświetlany jest ten obiekt. Obiekty na wyższych warstwach są rysowane nad obiektami z niższych warstw."
 
 #: src/object/particle_zone.cpp:51
 msgid "Particle Name"
@@ -3177,7 +3178,7 @@ msgstr "--debug                    Wyświetl komunikaty debugowania"
 
 #: src/supertux/command_line_arguments.cpp:99
 msgid "  --log-tinygettext            Show tinygettext logs"
-msgstr ""
+msgstr " --log-tinygettext            Wyświetlaj logi tinygettext"
 
 #: src/supertux/command_line_arguments.cpp:100
 msgid ""
@@ -3240,7 +3241,7 @@ msgstr "--edit-level Otwórz ten poziom w edytorze"
 
 #: src/supertux/command_line_arguments.cpp:117
 msgid "  --resave                     Load given level and saves it"
-msgstr ""
+msgstr "--resave             Wczytuje wskazany poziom i zapisuje go ponownie"
 
 #: src/supertux/command_line_arguments.cpp:118
 msgid "  --show-fps                   Display framerate in levels"
@@ -3287,7 +3288,7 @@ msgstr "Opcje ścieżek dostępowych:"
 #: src/supertux/command_line_arguments.cpp:129
 msgid ""
 "  --datadir DIR                Set the directory for the game's data files"
-msgstr ""
+msgstr "--datadir ŚCIEŻKA                    Ustaw ścieżkę dla plików gry"
 
 #: src/supertux/command_line_arguments.cpp:130
 msgid ""
@@ -3316,7 +3317,7 @@ msgstr "SUPERTUX2_USER_DIR                    Ścieżka dla danych użytkownika 
 #. l10n: Keep SUPERTUX2_DATA_DIR untranslated
 #: src/supertux/command_line_arguments.cpp:139
 msgid "  SUPERTUX2_DATA_DIR           Directory for the game's data files"
-msgstr ""
+msgstr "SUPERTUX2_DATA_DIR                    Ścieżka dla plików gry"
 
 #: src/supertux/direction.cpp:67
 msgid "up"
@@ -3348,7 +3349,7 @@ msgstr "Nazwa"
 msgid ""
 "The name of this object. Must not contain any spaces if this object is to be"
 " referenced from scripts"
-msgstr ""
+msgstr "Nazwa tego obiektu. Nie może zawierać spacji, jeśli obiekt ma być przywoływany w skryptach."
 
 #: src/supertux/game_object.cpp:151
 #: src/supertux/menu/editor_levelset_menu.cpp:55
@@ -3359,7 +3360,7 @@ msgstr "Typ"
 msgid ""
 "The type of an object defines its theme and behaviour. This is mostly used "
 "to distinguish between forest and ice world types of this object"
-msgstr ""
+msgstr "Typ obiektu określa jego wygląd i zachowanie. Służy głównie do rozróżniania leśnych i lodowych wariantów danego obiektu."
 
 #: src/supertux/game_object.hpp:122
 msgid "Unknown object"
@@ -3391,7 +3392,7 @@ msgstr "Wymagany czas przejścia poziomu"
 
 #: src/supertux/main.cpp:895
 msgid "New release: SuperTux {}!"
-msgstr ""
+msgstr "Nowa wersja: SuperTux {}!"
 
 #: src/supertux/main.cpp:896
 msgid "Click for more details."
@@ -3403,7 +3404,7 @@ msgid ""
 "For more information, you can visit the SuperTux website.\n"
 "\n"
 "Do you want to visit the website now?"
-msgstr ""
+msgstr "Nowa wersja SuperTux ({}) jest dostępna!\nWięcej informacji znajdziesz na stronie internetowej SuperTux.\n\nCzy chcesz teraz odwiedzić stronę?"
 
 #: src/supertux/main.cpp:910
 msgid "Checking for new releases..."
@@ -3594,7 +3595,7 @@ msgstr "Brak dostępnego opisu."
 
 #: src/supertux/menu/addon_preview_menu.cpp:140
 msgid "Overrides Data: {}"
-msgstr ""
+msgstr "Nadpisuje dane: {}"
 
 #: src/supertux/menu/addon_preview_menu.cpp:154
 msgid "Failed to load all available screenshot previews."
@@ -3652,11 +3653,11 @@ msgstr "Pobieranie podglądu zrzutów ekranu..."
 
 #: src/supertux/menu/addon_preview_menu.cpp:313
 msgid "Downloading {}"
-msgstr ""
+msgstr "Pobieranie {}"
 
 #: src/supertux/menu/addon_preview_menu.cpp:313
 msgid "Updating {}"
-msgstr ""
+msgstr "Aktualizowanie {}"
 
 #: src/supertux/menu/addon_preview_menu.cpp:341
 msgid "Add-on uninstalled successfully."
@@ -3830,7 +3831,7 @@ msgstr "Kolor podświetlenia w edytorze"
 
 #: src/supertux/menu/custom_menu_menu.cpp:62
 msgid "Editor Grab Color"
-msgstr ""
+msgstr "Pobierz kolor w edytorze"
 
 #: src/supertux/menu/custom_menu_menu.cpp:64
 msgid "Reset to defaults"
@@ -3878,7 +3879,7 @@ msgstr "Użyj czcionek rastrowych"
 
 #: src/supertux/menu/debug_menu.cpp:76
 msgid "Show Tile IDs in Editor Toolbox"
-msgstr ""
+msgstr "Pokaż ID płytki w panelu narzędzi edytora"
 
 #: src/supertux/menu/debug_menu.cpp:77
 msgid "Hide Player HUD"
@@ -3993,7 +3994,7 @@ msgstr "Dziedzicz"
 
 #: src/supertux/menu/editor_level_menu.cpp:45
 msgid "Allow Item Pocket"
-msgstr ""
+msgstr "Zezwól na korzystanie z kieszeni na przedmioty"
 
 #: src/supertux/menu/editor_level_menu.cpp:49
 msgid "Target Time"
@@ -4074,13 +4075,13 @@ msgstr "Poziom używany na ekranie tytułowym po wyjściu ze świata."
 
 #: src/supertux/menu/editor_levelset_menu.cpp:58
 msgid "Tux Dolls Required"
-msgstr ""
+msgstr "Wymagana liczba Awatarów Tuxa"
 
 #: src/supertux/menu/editor_levelset_menu.cpp:59
 msgid ""
 "Require the player to have collected a certain amount of Tux Dolls from "
 "Story Mode before they can enter the world."
-msgstr ""
+msgstr "Wymaga zebrania przez gracza określonej liczby Awatarów Tuxa w trybie fabularnym, aby mógł wejść do tego świata."
 
 #: src/supertux/menu/editor_levelset_select_menu.cpp:75
 msgid "Choose World"
@@ -4207,19 +4208,19 @@ msgstr "Czy chcesz zapakować ten świat jako dodatek?"
 
 #: src/supertux/menu/editor_menu.cpp:183
 msgid "Open Menu"
-msgstr ""
+msgstr "Otwórz menu"
 
 #: src/supertux/menu/editor_menu.cpp:186
 msgid "Test at Cursor"
-msgstr ""
+msgstr "Testuj w miejscu kursora"
 
 #: src/supertux/menu/editor_menu.cpp:187
 msgid "Test at Last Position"
-msgstr ""
+msgstr "Testuj w ostatnim miejscu"
 
 #: src/supertux/menu/editor_menu.cpp:190
 msgid "Toggle Autotiling"
-msgstr ""
+msgstr "Przełącz automatyczne płytkowanie"
 
 #: src/supertux/menu/editor_menu.cpp:191
 #: src/supertux/menu/editor_settings.cpp:46
@@ -4238,19 +4239,19 @@ msgstr "Pokaż siatkę"
 
 #: src/supertux/menu/editor_menu.cpp:194
 msgid "Hide Triggers"
-msgstr ""
+msgstr "Ukryj wyzwalacze"
 
 #: src/supertux/menu/editor_menu.cpp:195
 msgid "Toggle Between Tileset/Objects Tool"
-msgstr ""
+msgstr "Przełącz między narzędziem płytek a narzędziem obiektów"
 
 #: src/supertux/menu/editor_menu.cpp:196
 msgid "Ctrl+PLUS or Ctrl+Scroll Up = Zoom In"
-msgstr ""
+msgstr "CTRL+PLUS lub CTRL+przewiń w górę = Powiększ"
 
 #: src/supertux/menu/editor_menu.cpp:197
 msgid "Ctrl+MINUS or Ctrl+Scroll Down = Zoom Out"
-msgstr ""
+msgstr "CTRL+MINUS lub CTRL+Przewiń w dół = Pomniejsz"
 
 #: src/supertux/menu/editor_menu.cpp:198
 msgid "Reset Zoom"
@@ -4258,7 +4259,7 @@ msgstr "Zresetuj powiększenie"
 
 #: src/supertux/menu/editor_menu.cpp:199
 msgid "Scripting Shortcuts"
-msgstr ""
+msgstr "Skróty skryptowania"
 
 #: src/supertux/menu/editor_menu.cpp:200
 msgid "Home = Go to beginning of line"
@@ -4286,19 +4287,19 @@ msgstr "Delete = Kasuj za kursorem"
 
 #: src/supertux/menu/editor_menu.cpp:206
 msgid "Cut whole line"
-msgstr ""
+msgstr "Wytnij całą linię"
 
 #: src/supertux/menu/editor_menu.cpp:207
 msgid "Copy whole line"
-msgstr ""
+msgstr "Kopiuj całą linię"
 
 #: src/supertux/menu/editor_menu.cpp:208
 msgid "Paste"
-msgstr ""
+msgstr "Wklej"
 
 #: src/supertux/menu/editor_menu.cpp:209
 msgid "Duplicate line"
-msgstr ""
+msgstr "Duplikuj linię"
 
 #: src/supertux/menu/editor_menu.cpp:214
 #: src/supertux/menu/particle_editor_menu.cpp:122
@@ -4340,7 +4341,7 @@ msgstr "Skrypt inicjalizacyjny"
 
 #: src/supertux/menu/editor_sector_menu.cpp:38
 msgid "Run initialization script only once"
-msgstr ""
+msgstr "Uruchom skrypt inicjalizacyjny tylko raz"
 
 #: src/supertux/menu/editor_sector_menu.cpp:39
 msgid "Gravity"
@@ -4388,7 +4389,7 @@ msgstr "Usuń sektor"
 
 #: src/supertux/menu/editor_settings.cpp:33
 msgid "Editor Settings"
-msgstr ""
+msgstr "Ustawienia edytora"
 
 #: src/supertux/menu/editor_settings.cpp:37
 msgid "tiny tile (4px)"
@@ -4416,15 +4417,15 @@ msgstr "Renderuj tło"
 
 #: src/supertux/menu/editor_settings.cpp:47
 msgid "Render Animations"
-msgstr ""
+msgstr "Renderuj animacje"
 
 #: src/supertux/menu/editor_settings.cpp:48
 msgid "Invert Shift+Scroll"
-msgstr ""
+msgstr "Odwróć Shift+Przewijanie"
 
 #: src/supertux/menu/editor_settings.cpp:49
 msgid "Centered Zoom"
-msgstr ""
+msgstr "Wyśrodkowane powiększanie"
 
 #: src/supertux/menu/editor_settings.cpp:50
 msgid "Autotile Mode"
@@ -4440,27 +4441,27 @@ msgstr "Włacz historię operacji na obiekcie"
 
 #: src/supertux/menu/editor_settings.cpp:54
 msgid "Show Properties Sidebar"
-msgstr ""
+msgstr "Pokaż panel właściwości"
 
 #: src/supertux/menu/editor_settings.cpp:56
 msgid "Show Toolbar"
-msgstr ""
+msgstr "Pokaż pasek narzędzi"
 
 #: src/supertux/menu/editor_settings.cpp:57
 msgid "Remember Last Level"
-msgstr ""
+msgstr "Zapamiętaj ostatni poziom"
 
 #: src/supertux/menu/editor_settings.cpp:58
 msgid "Prefer Full Viewport"
-msgstr ""
+msgstr "Preferuj pełny Viewport"
 
 #: src/supertux/menu/editor_settings.cpp:59
 msgid "Blur Amount"
-msgstr ""
+msgstr "Siła rozmycia"
 
 #: src/supertux/menu/editor_settings.cpp:60
 msgid "Preferred Text Editor"
-msgstr ""
+msgstr "Preferowany edytor tekstu"
 
 #: src/supertux/menu/editor_settings.cpp:63
 msgid "Undo Stack Size"
@@ -4472,11 +4473,11 @@ msgstr "Częstotliwość automatycznego zapisu"
 
 #: src/supertux/menu/editor_temp_save_as.cpp:40
 msgid "Level name"
-msgstr ""
+msgstr "Nazwa poziomu"
 
 #: src/supertux/menu/editor_temp_save_as.cpp:91
 msgid "Level created!"
-msgstr ""
+msgstr "Poziom utworzony!"
 
 #: src/supertux/menu/game_menu.cpp:62 src/supertux/menu/worldmap_menu.cpp:30
 msgid "Continue"
@@ -4492,7 +4493,7 @@ msgstr "Zacznij od ostatniego dzwonka"
 
 #: src/supertux/menu/game_menu.cpp:75
 msgid "Edit Level"
-msgstr ""
+msgstr "Edytuj poziom"
 
 #: src/supertux/menu/game_menu.cpp:81
 msgid "Abort Level"
@@ -4505,15 +4506,15 @@ msgstr "Jesteś pewien?"
 
 #: src/supertux/menu/game_menu.cpp:124
 msgid "Couldn't open editor for this level. No worldmap!"
-msgstr ""
+msgstr "Nie można otworzyć edytora dla tego poziomu. Brak mapy świata!"
 
 #: src/supertux/menu/game_menu.cpp:151
 msgid "Couldn't open editor for this level."
-msgstr ""
+msgstr "Nie można otworzyć edytora dla tego poziomu."
 
 #: src/supertux/menu/game_menu.cpp:157
 msgid "Couldn't open worldmap for this level."
-msgstr ""
+msgstr "Nie można otworzyć mapy świata dla tego poziomu."
 
 #: src/supertux/menu/integrations_menu.cpp:49
 msgid "Integrations"
@@ -4546,7 +4547,7 @@ msgstr "Discord (wyłączony; nie skompilowany)"
 #: src/supertux/menu/joystick_menu.cpp:54
 #: src/supertux/menu/options_menu.cpp:199
 msgid "Setup Joystick"
-msgstr "Ustaw dżojstik"
+msgstr "Ustaw joysticka"
 
 #: src/supertux/menu/joystick_menu.cpp:57
 msgid "Manual Configuration"
@@ -4555,7 +4556,7 @@ msgstr "Konfiguracja ręczna"
 #: src/supertux/menu/joystick_menu.cpp:59
 msgid ""
 "Use manual configuration instead of SDL3's automatic GameController support"
-msgstr ""
+msgstr "Użyj ręcznej konfiguracji zamiast automatycznej obsługi joysticka przez SDL3"
 
 #: src/supertux/menu/joystick_menu.cpp:75
 #: src/supertux/menu/keyboard_menu.cpp:79
@@ -4613,11 +4614,11 @@ msgstr "Skok = W górę"
 
 #: src/supertux/menu/joystick_menu.cpp:94
 msgid "No Joysticks found"
-msgstr "Nie znaleziono dżojstika"
+msgstr "Nie znaleziono joysticka"
 
 #: src/supertux/menu/joystick_menu.cpp:95
 msgid "Scan for Joysticks"
-msgstr "Szukaj dżojstików"
+msgstr "Szukaj joysticka"
 
 #: src/supertux/menu/joystick_menu.cpp:99
 msgid "Globally Ignore Joystick Axis"
@@ -4805,13 +4806,13 @@ msgstr "Zezwalaj na przyporządkowanie wielu kontrolerów do jednego gracza"
 
 #: src/supertux/menu/multiplayer_menu.cpp:36
 msgid "Unlock player limit"
-msgstr ""
+msgstr "Odblokuj limit graczy"
 
 #: src/supertux/menu/multiplayer_menu.cpp:37
 msgid ""
 "Allow having more than 4 players. Some interface elements may overflow out "
 "of the screen."
-msgstr ""
+msgstr "Pozwala na grę więcej, niż 4 graczy. Niektóre elementy interfejsu mogą wychodzić poza ekran."
 
 #: src/supertux/menu/multiplayer_menu.cpp:39
 msgid "Manage Players"
@@ -4819,13 +4820,13 @@ msgstr "Zarządzaj Graczami"
 
 #: src/supertux/menu/multiplayer_player_menu.cpp:41
 msgid "Play with the keyboard"
-msgstr "Graz na klawiaturze"
+msgstr "Gra na klawiaturze"
 
 #: src/supertux/menu/multiplayer_player_menu.cpp:42
 msgid ""
 "Don't automatically bind controllers to this player, and spawn it even if it"
 " has no controller."
-msgstr ""
+msgstr "Nie przypisuj automatycznie kontrolerów do tego gracza i twórz go, nawet jeśli nie ma kontrolera."
 
 #: src/supertux/menu/multiplayer_player_menu.cpp:60
 msgid "Remove Player"
@@ -4869,11 +4870,11 @@ msgstr "Ta wersja SuperTux nie obsługuje joysticków z dźwiękiem; \nsprawdź 
 
 #: src/supertux/menu/multiplayer_players_menu.cpp:48
 msgid "Add Player (Keyboard)"
-msgstr ""
+msgstr "Dodaj gracza (klawiatura)"
 
 #: src/supertux/menu/multiplayer_players_menu.cpp:60
 msgid "Add Player (Controller)"
-msgstr ""
+msgstr "Dodaj gracza (joystick)"
 
 #: src/supertux/menu/multiplayer_players_menu.cpp:74
 msgid "Remove Last Player"
@@ -4945,11 +4946,11 @@ msgstr "Przewidywanie klatek"
 msgid ""
 "Smooth camera motion, generating intermediate frames. This has a noticeable "
 "effect on monitors at >> 60Hz. Moving objects may be blurry."
-msgstr ""
+msgstr "Płynny ruch kamery, generujący pośrednie klatki. Ma zauważalny efekt na monitorach >> 60Hz. Ruchome obiekty mogą być rozmazane."
 
 #: src/supertux/menu/options_menu.cpp:134
 msgid "Fancy Effects"
-msgstr ""
+msgstr "Zaawansowane efekty"
 
 #: src/supertux/menu/options_menu.cpp:135
 msgid ""
@@ -4959,14 +4960,14 @@ msgstr "Stosuje efekty specjalne, takie jak rozmycie, wyraźne załamanie świat
 
 #: src/supertux/menu/options_menu.cpp:145
 msgid "Camera Peek Multiplier"
-msgstr ""
+msgstr "Szybkość rozglądania kamerą"
 
 #: src/supertux/menu/options_menu.cpp:146
 msgid ""
 "The fractional distance towards the camera peek position to move each frame.\n"
 "\n"
 "0 = No Peek, 1 = Instant Peek"
-msgstr ""
+msgstr "Jak szybko kamera przesuwa się gdy rozglądasz się w różnych kierunkach.\n\n\"0 = Bez rozglądania, 1 = Natychmiastowe"
 
 #: src/supertux/menu/options_menu.cpp:148
 msgid "Change Video System"
@@ -5016,29 +5017,29 @@ msgstr "Ta funkcja jest aktualnie używana tylko w menu opcji gry wieloosobowe"
 
 #: src/supertux/menu/options_menu.cpp:186
 msgid "Show Touch Controls"
-msgstr ""
+msgstr "Pokaż sterowanie dotykowe"
 
 #: src/supertux/menu/options_menu.cpp:187
 msgid ""
 "If disabled, touch controls will still work, but the buttons will remain "
 "hidden."
-msgstr ""
+msgstr "Jeśli ta opcja jest wyłączona, sterowanie dotykowe nadal będzie działać, ale przyciski pozostaną ukryte."
 
 #: src/supertux/menu/options_menu.cpp:189
 msgid "Enable Haptic Feedback"
-msgstr ""
+msgstr "Włącz wibracje"
 
 #: src/supertux/menu/options_menu.cpp:190
 msgid "Enable haptic feedback for touchscreen controls"
-msgstr ""
+msgstr "Włącz wibracje dla sterowania dotykowego"
 
 #: src/supertux/menu/options_menu.cpp:192
 msgid "Only Haptic Feedback for D-Pad"
-msgstr ""
+msgstr "Wibracje tylko dla joysticka"
 
 #: src/supertux/menu/options_menu.cpp:193
 msgid "Only enable haptic feedback for the D-Pad"
-msgstr ""
+msgstr "Włącz wibracje wyłącznie dla joysticka"
 
 #: src/supertux/menu/options_menu.cpp:197
 msgid "Configure key-action mappings"
@@ -5080,11 +5081,11 @@ msgstr "Włącz płynne przejścia obrazu i menu"
 
 #: src/supertux/menu/options_menu.cpp:219
 msgid "Show game timer"
-msgstr ""
+msgstr "Pokazuj timer gry"
 
 #: src/supertux/menu/options_menu.cpp:220
 msgid "Show a game timer while playing a level"
-msgstr ""
+msgstr "Pokazuje timer gry podczas grania w poziom"
 
 #: src/supertux/menu/options_menu.cpp:222
 msgid "Custom title screen levels"
@@ -5096,7 +5097,7 @@ msgstr "Zezwalaj na zastępowanie poziomu ekranu tytułowego podczas wczytywania
 
 #: src/supertux/menu/options_menu.cpp:226
 msgid "Force Christmas Mode"
-msgstr ""
+msgstr "Wymuś tryb świąteczny"
 
 #: src/supertux/menu/options_menu.cpp:228
 msgid "Integrations and presence"
@@ -5147,47 +5148,47 @@ msgstr "Czy gra renderuje jej własny kursor, czy używa systemowego kursora"
 
 #: src/supertux/menu/options_menu.cpp:255
 msgid "Use native custom cursor"
-msgstr ""
+msgstr "Używaj natywnego niestandardowego kursora"
 
 #: src/supertux/menu/options_menu.cpp:255
 msgid "Whether the game uses a native custom cursor or renders it in the game"
-msgstr ""
+msgstr "Czy gra używa natywnego niestandardowego kursora czy renderuje go w grze"
 
 #: src/supertux/menu/options_menu.cpp:257
 msgid "Precise scrolling"
-msgstr ""
+msgstr "Precyzyjne przewijanie"
 
 #: src/supertux/menu/options_menu.cpp:258
 msgid ""
 "Most modern touchpads report precise scrolling events.\n"
 "Disable this if scrolling with a typical mouse seems unusual, or you simply dislike it"
-msgstr ""
+msgstr "Większość nowoczesnych touchpadów zgłasza precyzyjne zdarzenia przewijania.\nWyłącz to, jeśli przewijanie typową myszą wydaje się dziwne lub po prostu ci się nie podoba"
 
 #: src/supertux/menu/options_menu.cpp:260
 msgid "Invert horizontal scrolling"
-msgstr ""
+msgstr "Odwróć przewijanie poziome"
 
 #: src/supertux/menu/options_menu.cpp:261
 msgid "Inverts scrolling in the X-axis"
-msgstr ""
+msgstr "Odwraca przewijanie w osi X"
 
 #: src/supertux/menu/options_menu.cpp:263
 msgid "Invert vertical scrolling"
-msgstr ""
+msgstr "Odwróć przewijanie pionowe"
 
 #: src/supertux/menu/options_menu.cpp:264
 msgid "Inverts scrolling in the Y-axis"
-msgstr ""
+msgstr "Odwraca przewijanie w osi Y"
 
 #: src/supertux/menu/options_menu.cpp:270
 msgid ""
 "Don't attempt to scale or apply any aspect ratio. Ignores some video "
 "settings. Useful for arcade cabinets or unusual screens."
-msgstr ""
+msgstr "Nie próbuj skalować ani stosować żadnego współczynnika proporcji. Ignoruje niektóre ustawienia wideo. Przydatne dla automatów arcade lub nietypowych ekranów."
 
 #: src/supertux/menu/options_menu.cpp:270
 msgid "Force full viewport"
-msgstr ""
+msgstr "Wymuś pełny viewport"
 
 #: src/supertux/menu/options_menu.cpp:274
 msgid "Check for new releases"
@@ -5209,15 +5210,15 @@ msgstr "Chroni grę przed podłączeniem do sieci"
 
 #: src/supertux/menu/options_menu.cpp:282
 msgid "Network support is disabled."
-msgstr ""
+msgstr "Obsługa sieci jest wyłączona."
 
 #: src/supertux/menu/options_menu.cpp:285
 msgid "Open user directory"
-msgstr ""
+msgstr "Otwórz folder użytkownika."
 
 #: src/supertux/menu/options_menu.cpp:286
 msgid "Open the user directory containing the SuperTux configuration"
-msgstr ""
+msgstr "Otwórz folder użytkownika"
 
 #: src/supertux/menu/options_menu.cpp:352
 msgid "Magnification"
@@ -5280,19 +5281,19 @@ msgstr "Ustaw tryb synchronizacji pionowej"
 
 #: src/supertux/menu/options_menu.cpp:524
 msgid "reduced"
-msgstr ""
+msgstr "zredukowane"
 
 #: src/supertux/menu/options_menu.cpp:525
 msgid "full"
-msgstr ""
+msgstr "pełne"
 
 #: src/supertux/menu/options_menu.cpp:539
 msgid "Screen shake"
-msgstr ""
+msgstr "Drgania ekranu"
 
 #: src/supertux/menu/options_menu.cpp:540
 msgid "Adjust amount of screen shake effects"
-msgstr ""
+msgstr "Dostosuj intensywność efektów drgań ekranu"
 
 #: src/supertux/menu/options_menu.cpp:575
 msgid "Sound Volume"
@@ -5417,7 +5418,7 @@ msgstr "Usuń wszystkie"
 
 #: src/supertux/menu/profile_menu.cpp:118
 msgid "Open Profile Directory"
-msgstr ""
+msgstr "Otwórz folder profilu"
 
 #: src/supertux/menu/profile_menu.cpp:154
 msgid ""
@@ -5469,7 +5470,7 @@ msgstr "Wystąpił błąd podczas tworzenia profilu."
 
 #: src/supertux/menu/sorted_contrib_menu.cpp:45
 msgid "Collect {} more Tux Dolls in Story Mode to unlock!"
-msgstr ""
+msgstr "Zbierz jeszcze {} Awatarów Tuxa w Trybie Fabularnym aby odblokować!"
 
 #: src/supertux/menu/video_system_menu.cpp:40
 msgid "Select Video System"
@@ -5529,11 +5530,11 @@ msgstr "Opuść świat"
 
 #: src/supertux/moving_object.cpp:72
 msgid "The horizontal location of the object in pixels from the left."
-msgstr ""
+msgstr "Poziome położenie obiektu w pikselach, licząc od lewej krawędzi."
 
 #: src/supertux/moving_object.cpp:74
 msgid "The vertical location of the object in pixels from the top."
-msgstr ""
+msgstr "Pionowe położenie obiektu w pikselach, licząc od górnej krawędzi."
 
 #: src/supertux/sector.cpp:500
 msgid "Press escape to skip"
@@ -5569,7 +5570,7 @@ msgstr "Czas na przejście poziomu"
 
 #: src/supertux/statistics.cpp:92
 msgid "Tux Dolls collected:"
-msgstr ""
+msgstr "Zebrane Awatary Tuxa:"
 
 #: src/supertux/statistics.cpp:297
 msgid "You"
@@ -5713,7 +5714,7 @@ msgstr "Zapewnia dodatkowe funkcje, takie jak odbicia i shadery.  \nMoże dział
 
 #: src/video/video_system.cpp:158
 msgid "Falls back to SDL."
-msgstr ""
+msgstr "Fallback SDL."
 
 #: src/video/video_system.cpp:158
 msgid "OpenGL (AUTO)"
@@ -5749,20 +5750,20 @@ msgstr "Pokaż wiadomość"
 
 #: src/worldmap/special_tile.cpp:83
 msgid "Blocking path"
-msgstr ""
+msgstr "Blokująca ścieżka"
 
 #: src/worldmap/special_tile.cpp:84
 msgid ""
 "If true, the direction blocks the path. Useful for a \"fork in the road\" "
 "scenario."
-msgstr ""
+msgstr "Jeśli opcja jest włączona, kierunek blokuje przejście. Przydatne w sytuacji, gdy ścieżka się rozwidla."
 
 #: src/worldmap/special_tile.cpp:86
 msgid ""
 "One or more of \"north\", \"south\", \"east\", or \"west\". For example\n"
 "a value of \"north south east\" will set each respective direction for this\n"
 "special tile."
-msgstr ""
+msgstr "Jedna lub więcej wartości: „north” (północ), „south” (południe), „east” (wschód) lub „west” (zachód). Na przykład wartość „north south east” ustawi odpowiednio każdy z tych kierunków dla tego specjalnego kafelka."
 
 #: src/worldmap/special_tile.hpp:47
 msgid "Special Tile"
