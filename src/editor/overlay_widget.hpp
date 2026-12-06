@@ -136,6 +136,11 @@ private:
   void update_status_bar_text();
 
   /**
+   * Updates status bar text in case deprecated tiles have been selected
+   */
+  void update_deprecated_tiles_selection_warning();
+
+  /**
    * Sets the status bar text and color for the currently selected autotile configuration.
    * @param color Color that should be used for the autotile hint
    * @param help_text Help text that should be used to describe the current autotile configuration.
