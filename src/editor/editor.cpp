@@ -1054,6 +1054,10 @@ Editor::setup()
         World::from_directory(FileSystem::dirname(g_config->editor_last_edited_level))));
       set_level(FileSystem::basename(g_config->editor_last_edited_level));
     }
+    else if (!m_levelfile.empty())
+    {
+      set_level(LevelParser::from_file(m_levelfile, false, true), true);
+    }
     else
     {
       set_level(nullptr, true);
