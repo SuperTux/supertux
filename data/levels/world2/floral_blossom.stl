@@ -1,7 +1,7 @@
 (supertux-level
   (version 3)
   (name (_ "Floral Blossom"))
-  (author "Carsten Wirtz & Digolas8")
+  (author "Carsten Wirtz")
   (license "CC-BY-SA 4.0 International")
   (target-time 190)
   (allow-item-pocket "inherit")
