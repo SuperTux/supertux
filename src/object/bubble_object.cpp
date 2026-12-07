@@ -63,6 +63,7 @@ BubbleObject::BubbleObject(const ReaderMapping& reader) :
     m_mode = BubbleMode::STATIONARY;
 
   m_physic.enable_gravity(false);
+  set_group(COLGROUP_MOVING);
   m_can_glint = false;
   m_sprite->set_animation_loops(1);
   if (Editor::is_active())
@@ -154,7 +155,7 @@ BubbleObject::active_update(float dt_sec)
     m_is_respawning = false;
     m_float_time = 0.0f;
     set_pos(m_start_position);
-    set_colgroup_active(COLGROUP_MOVING);
+    set_group(COLGROUP_MOVING);
     set_action("default", 1);
     return;
   }
@@ -335,7 +336,7 @@ BubbleObject::pop()
   m_warp_timer.stop();
   release_player();
 
-  set_colgroup_active(COLGROUP_DISABLED);
+  set_group(COLGROUP_DISABLED);
   m_wind_velocity = Vector(0.0f, 0.0f);
   m_physic.set_velocity(0.0f, 0.0f);
   SoundManager::current()->play("sounds/pop_bubble.ogg", get_pos());
