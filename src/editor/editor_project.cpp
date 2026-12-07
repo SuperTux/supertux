@@ -118,10 +118,6 @@ EditorProject::load_initial_level()
         return;
       }
     }
-    else if (!m_level_filename.empty())
-    {
-      set_level(LevelParser::from_file(m_level_filename, false, true));
-    }
   }
   catch(const std::exception& e)
   {
