@@ -40,6 +40,9 @@ constexpr float SMALL_TUX_ANCHOR_OFFSET_Y = 6.0f;
 constexpr float RESPAWN_TIME = 2.0f;
 constexpr float STATIONARY_FLOAT_SPEED = 1.7f;
 constexpr float STATIONARY_FLOAT_AMPLITUDE = 3.0f;
+constexpr float WARP_DURATION = 0.5f;
+constexpr float WARP_FREQUENCY = 25.0f;
+constexpr float WARP_AMPLITUDE = 0.18f;
 
 BubbleObject::BubbleObject(const ReaderMapping& reader) :
   BadGuy(reader, "images/objects/bubble/bubble.sprite", LAYER_OBJECTS + 2),
@@ -50,6 +53,7 @@ BubbleObject::BubbleObject(const ReaderMapping& reader) :
   m_shoot_velocity(0.0f, 0.0f),
   m_wind_velocity(0.0f, 0.0f),
   m_respawn_timer(),
+  m_warp_timer(),
   m_in_wind(false),
   m_is_popping(false),
   m_is_respawning(false)
@@ -91,6 +95,7 @@ void
 BubbleObject::deactivate()
 {
   release_player();
+  m_warp_timer.stop();
 
   if (get_parent_dispenser() != nullptr)
   {
@@ -104,6 +109,17 @@ BubbleObject::draw(DrawingContext& context)
 {
   if (m_is_respawning)
     return;
+
+  if (m_warp_timer.started())
+  {
+    const float wave = std::sin(m_warp_timer.get_timegone() * WARP_FREQUENCY) * WARP_AMPLITUDE * (1.0f - m_warp_timer.get_progress());
+    const float width = static_cast<float>(m_sprite->get_width());
+    const float height = static_cast<float>(m_sprite->get_height());
+    const Vector center = m_col.m_bbox.get_middle() + context.get_time_offset() * m_physic.get_velocity();
+    const Rectf dest_rect = Rectf::from_center(center, Sizef(width * (1.0f + wave), height * (1.0f - wave)));
+    m_sprite->draw_scaled(context.color(), dest_rect, m_layer, m_flip);
+    return;
+  }
 
   BadGuy::draw(context);
 }
@@ -256,6 +272,7 @@ BubbleObject::collision_player(Player& player, const CollisionHit& /*hit*/)
 
   m_captured_player = &player;
   player.set_in_bubble(true);
+  m_warp_timer.start(WARP_DURATION);
   return ABORT_MOVE;
 }
 
@@ -315,6 +332,7 @@ BubbleObject::pop()
     return;
 
   m_is_popping = true;
+  m_warp_timer.stop();
   release_player();
 
   set_colgroup_active(COLGROUP_DISABLED);

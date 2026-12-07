@@ -87,8 +87,7 @@ MoleRock::collision_badguy(BadGuy& badguy, const CollisionHit& )
   if (&badguy == parent) {
     return FORCE_MOVE;
   }
-  if (!badguy.get_kill_sound().empty())
-    SoundManager::current()->play(badguy.get_kill_sound(), get_pos());
+  badguy.play_kill_sound();
   remove_me();
   badguy.kill_fall();
   return ABORT_MOVE;

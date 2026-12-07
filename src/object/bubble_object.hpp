@@ -71,6 +71,7 @@ private:
   Vector m_shoot_velocity;
   Vector m_wind_velocity;
   Timer m_respawn_timer;
+  Timer m_warp_timer;
   bool m_in_wind;
   bool m_is_popping;
   bool m_is_respawning;
