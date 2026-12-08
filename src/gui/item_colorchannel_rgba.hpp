@@ -44,6 +44,9 @@ public:
 
   virtual bool changes_width() const override { return true; }
 
+  void activate() override;
+  void deactivate() override;
+
   void change_input(const std::string& input_) { set_text(input_); }
 
 private:
