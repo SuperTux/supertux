@@ -112,6 +112,18 @@ static void start_cutscene()
 
   session->get_current_level().m_is_in_cutscene = true;
   session->get_current_level().m_skip_cutscene = false;
+
+  // Make player invincible (intentionally_safe flag)
+  // Throw carried objects backward (prevents blocking cutscene path)
+  auto& sector = session->get_current_sector();
+  for (auto* player : sector.get_players())
+  {
+    if (player && player->is_active())
+    {
+      player->set_is_intentionally_safe(true);
+      player->throw_grabbed_object_backward();
+    }
+  }
 }
 /**
  * @scripting
@@ -137,6 +149,15 @@ static void end_cutscene()
 
   session->get_current_level().m_is_in_cutscene = false;
   session->get_current_level().m_skip_cutscene = false;
+
+  auto& sector = session->get_current_sector();
+  for (auto* player : sector.get_players())
+  {
+    if (player)
+    {
+      player->set_is_intentionally_safe(false);
+    }
+  }
 }
 /**
  * @scripting
