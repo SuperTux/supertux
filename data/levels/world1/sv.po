@@ -378,7 +378,7 @@ msgid ""
 "Tux: The thing over there must be the\n"
 "     crystal mine the Yeti was talking\n"
 "     about."
-msgstr "Tux: Det där borta måste vara<br>kristallgruvan som yetin pratade<br>om."
+msgstr "Tux: Det där borta måste vara\n     kristallgruvan som yetin pratade\n     om."
 
 #: data/levels/world1/shattered_bridge.stl:3
 msgid "Shattered Bridge"
