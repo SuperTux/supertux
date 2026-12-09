@@ -4093,9 +4093,9 @@ msgstr "Salva livello come"
 #: src/supertux/menu/editor_levelset_select_menu.cpp:103
 msgid "{} level"
 msgid_plural "{} levels"
-msgstr[0] "Livello {}"
-msgstr[1] "Livelli {}"
-msgstr[2] "{} livello"
+msgstr[0] "{} livello"
+msgstr[1] "{} livelli"
+msgstr[2] "{} livelli"
 
 #: src/supertux/menu/editor_levelset_select_menu.cpp:116
 msgid "Create World"
