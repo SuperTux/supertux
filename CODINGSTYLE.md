@@ -2,30 +2,27 @@
 
 ## Language
 
-C++17 is the main language used for this project. GCC, Clang and MSVC are supported.
+C++17 is the main language used for this project. GCC, Clang and MSVC are supported compilers.
 
-For better backward compatibility with older compiler, namely gcc5,
-some C++17 features are restricted:
+For better backwards-compatibility with older compilers, namely gcc5, some C++17 features are restricted:
 
-* generic lambda functions are not allowed, e.g. `[](auto foo){}`
-* tuple constructors have to be explicit, e.g. `std::tuple<int, int>{5, 6}`, not `{5, 6}`
+* Generic lambda functions are not allowed, e.g. `[](auto foo){}`
+* Tuple constructors have to be explicit, e.g. `std::tuple<int, int>{5, 6}`, not `{5, 6}`
 
 ## Repository Structure
 
-Properly separate between generic engine code and game specific code whenever
-feasible.
+Please properly separate generic engine code from game specific code whenever feasible.
 
-Third party libraries are not allowed in `src/`, they go to `external/`.
+Third party libraries are not allowed in `src/`, they should go in `external/`.
 
-Third party libraries that are imported into `external/` as git
-submodule have to be forked and included into the SuperTux
-organisation on Github, not directly included from upstream.
+Third party libraries that are imported into `external/` as git submodules have to be forked and included in the
+SuperTux organization on GitHub, not directly included from upstream.
 
 ## File Formatting
 
-Do not have spaces at the end of lines.
+Please do not put spaces at the ends of lines.
 
-Aim for one file per class, small helper classes in the same file are ok.
+Aim for one file per class; small helper classes in the same file are okay.
 
 ## Includes
 
