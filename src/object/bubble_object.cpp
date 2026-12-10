@@ -46,7 +46,7 @@ constexpr float WARP_AMPLITUDE = 0.18f;
 
 BubbleObject::BubbleObject(const ReaderMapping& reader) :
   BadGuy(reader, "images/objects/bubble/bubble.sprite", LAYER_OBJECTS + 2),
-  m_mode(BubbleMode::DEFAULT),
+  m_mode(BubbleMode::ASCENDING),
   m_captured_player(nullptr),
   m_float_time(0.0f),
   m_shoot_elapsed(0.0f),
@@ -81,7 +81,7 @@ BubbleObject::initialize()
       set_pos(get_pos() + Vector(0.0f, DROPPER_SPAWN_OFFSET));
       m_shoot_velocity = Vector(0.0f, DROPPER_SHOOT_SPEED);
     }
-    else
+    else if (get_parent_dispenser()->get_type() == Dispenser::CANNON)
     {
       m_shoot_velocity = Vector((m_dir == Direction::RIGHT) ? SHOOT_SPEED : -SHOOT_SPEED, 0.0f);
     }
@@ -130,9 +130,9 @@ BubbleObject::get_settings()
 {
   ObjectSettings result = BadGuy::get_settings();
   result.add_enum(_("Mode"), reinterpret_cast<int*>(&m_mode),
-                  { _("Default"), _("Stationary") },
-                  { "default", "stationary" },
-                  static_cast<int>(BubbleMode::DEFAULT), "mode");
+                  { _("Ascending"), _("Stationary") },
+                  { "ascending", "stationary" },
+                  static_cast<int>(BubbleMode::ASCENDING), "mode");
   result.reorder({ "mode", "sprite", "z-pos", "x", "y" });
   return result;
 }

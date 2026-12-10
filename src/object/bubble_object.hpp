@@ -54,7 +54,7 @@ protected:
   virtual std::vector<Direction> get_allowed_directions() const override { return {}; }
 
 private:
-  enum BubbleMode : int { DEFAULT, STATIONARY };
+  enum BubbleMode : int { ASCENDING, STATIONARY };
 
 private:
   Vector update_standalone(float dt_sec);
