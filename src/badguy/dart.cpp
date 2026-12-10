@@ -121,7 +121,7 @@ Dart::collision_badguy(BadGuy& badguy, const CollisionHit& )
   if (&badguy == parent) {
     return FORCE_MOVE;
   }
-  SoundManager::current()->play("sounds/stomp.wav", get_pos());
+  badguy.play_kill_sound();
   remove_me();
   badguy.kill_fall();
   return ABORT_MOVE;
