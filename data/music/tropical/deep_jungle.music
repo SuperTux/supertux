@@ -1,0 +1,7 @@
+(supertux-music
+  (file "deep_jungle.ogg")
+  (authors "bruhmoent")
+  (license "CC-BY-SA")
+  (loop-begin 0)
+  (loop-at    -1)
+)

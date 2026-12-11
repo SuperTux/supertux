@@ -1,0 +1,7 @@
+(supertux-music
+  (file "fearful_jungle.ogg")
+  (authors "Vaesea")
+  (license "CC-BY-SA")
+  (loop-begin 8.72)
+  (loop-at    -1)
+)
