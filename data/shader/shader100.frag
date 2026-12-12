@@ -19,7 +19,10 @@ void main(void)
 {
   if (backbuffer == 0.0 || !is_displacement)
   {
-    vec4 color = diffuse_var * texture2D(diffuse_texture, texcoord_var.st + (animate * game_time));
+    vec4 color = texture2D(diffuse_texture, texcoord_var.st + (animate * game_time));
+    if (color.a <= 0)
+      discard;
+    color *= diffuse_var;
     gl_FragColor = color;
   }
   else

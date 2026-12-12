@@ -20,7 +20,10 @@ void main(void)
 {
   if (backbuffer == 0.0 || !is_displacement || blur != 0.0)
   {
-    vec4 color = diffuse_var * texture(diffuse_texture, texcoord_var.st + (animate * game_time));
+    vec4 color = texture(diffuse_texture, texcoord_var.st + (animate * game_time));
+    if (color.a <= 0)
+      discard;
+    color *= diffuse_var;
     if (blur != 0.0)
     {
       vec2 uv = (fragcoord2uv * gl_FragCoord.xyw).xy;
