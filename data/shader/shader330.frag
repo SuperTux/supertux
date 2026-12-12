@@ -26,20 +26,16 @@ void main(void)
       vec2 uv = (fragcoord2uv * gl_FragCoord.xyw).xy;
       uv.y = 1.0 - uv.y;
       vec2 texel = vec2(fragcoord2uv[0].x, fragcoord2uv[1].y);
-      float num = 0.0;
-      vec4 sum = vec4(0.0);
-      
-      for (float y = -blur; y <= blur; ++y)
-      {
-        for (float x = -blur; x <= blur; ++x)
-        {
-          vec2 offset = vec2(x, y) * texel;
-          sum += texture(framebuffer_texture, uv + offset);
-          num++;
-        }
-      }
-
-      fragColor = vec4(mix(color.rgb, (sum/num).rgb * 1.05, color.a), 1.0);
+      // Pentagon with same stddev as box blur from -blur to blur.
+      texel *= blur * 0.816497;  // sqrt(2/3).
+      // These five points form a regular pentagon at _weird_ coordinates.
+      // It's actually the standard pentagon rotated by 45 degrees.
+      vec3 sum = texture(framebuffer_texture, uv + vec2(-0.987688, -0.156434) * texel).rgb;
+      sum     += texture(framebuffer_texture, uv + vec2(-0.156434, -0.987688) * texel).rgb;
+      sum     += texture(framebuffer_texture, uv + vec2( 0.891007, -0.453990) * texel).rgb;
+      sum     += texture(framebuffer_texture, uv + vec2( 0.707107,  0.707107) * texel).rgb;
+      sum     += texture(framebuffer_texture, uv + vec2(-0.453990,  0.891007) * texel).rgb;
+      fragColor = vec4(mix(color.rgb, sum * 0.21, color.a), 1.0);
     }
     else
     {
