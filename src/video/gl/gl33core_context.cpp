@@ -71,12 +71,12 @@ GL33CoreContext::bind()
   if (!back_renderer || back_renderer->is_rendering() || !back_renderer->get_texture())
   {
     texture = m_black_texture.get();
-    glUniform1f(m_program->get_backbuffer_location(), 0.0f);
+    glUniform1i(m_program->get_backbuffer_location(), false);
   }
   else
   {
     texture = static_cast<GLTexture*>(back_renderer->get_texture().get());
-    glUniform1f(m_program->get_backbuffer_location(), 1.0f);
+    glUniform1i(m_program->get_backbuffer_location(), true);
   }
 
   glActiveTexture(GL_TEXTURE2);
