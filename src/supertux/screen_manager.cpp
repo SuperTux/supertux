@@ -53,6 +53,8 @@
 #include <emscripten/html5.h>
 #endif
 
+bool g_benchmark = false;
+
 struct ScreenManager::FPS_Stats
 {
   FPS_Stats():
@@ -63,6 +65,7 @@ struct ScreenManager::FPS_Stats
     last_fps(0),
     last_fps_min(0),
     last_fps_max(0),
+    last_ns(-1),
     // Use chrono instead of SDL_GetTicks for more precise FPS measurement
     time_prev(std::chrono::steady_clock::now())
   {
@@ -71,8 +74,10 @@ struct ScreenManager::FPS_Stats
   void report_frame()
   {
     auto time_now = std::chrono::steady_clock::now();
-    int dtime_us = static_cast<int>(std::chrono::duration_cast<
-      std::chrono::microseconds>(time_now - time_prev).count());
+    last_ns = static_cast<int64_t>(
+      std::chrono::duration_cast<std::chrono::nanoseconds>(time_now - time_prev)
+        .count());
+    int dtime_us = (last_ns + 500) / 1000;
     assert(dtime_us >= 0);  // Steady clock.
     if (dtime_us == 0)
       return;
@@ -107,6 +112,7 @@ struct ScreenManager::FPS_Stats
   inline float get_fps() const { return last_fps; }
   inline float get_fps_min() const { return last_fps_min; }
   inline float get_fps_max() const { return last_fps_max; }
+  inline int64_t get_last_frame_ns() const { return last_ns; }
 
   // This returns the highest measured delay between two frames from the
   // previous and current 0.5 s measuring intervals
@@ -128,6 +134,7 @@ private:
   float last_fps;
   float last_fps_min;
   float last_fps_max;
+  int64_t last_ns;
   std::chrono::steady_clock::time_point time_prev;
 };
 
@@ -304,7 +311,10 @@ ScreenManager::draw(Compositor& compositor, FPS_Stats& fps_statistics)
     draw_player_pos(context);
   }
 
-  MouseCursor::current()->draw(context);
+  if (!g_benchmark)
+  {
+    MouseCursor::current()->draw(context);
+  }
 
   // render everything
   compositor.render();
@@ -315,7 +325,7 @@ ScreenManager::update_gamelogic(float dt_sec)
 {
   Controller& controller = m_input_manager.get_controller();
 
-  if (g_config->mobile_controls)
+  if (!g_benchmark && g_config->mobile_controls)
   {
     m_mobile_controller.update();
     m_mobile_controller.apply(controller);
@@ -328,7 +338,10 @@ ScreenManager::update_gamelogic(float dt_sec)
     m_screen_stack.back()->update(dt_sec, controller);
   }
 
-  m_menu_manager->process_input(controller);
+  if (!g_benchmark)
+  {
+    m_menu_manager->process_input(controller);
+  }
 
   if (m_screen_fade)
   {
@@ -428,7 +441,10 @@ ScreenManager::process_events()
     }
     else
     {
-      m_menu_manager->event(event);
+      if (!g_benchmark)
+      {
+        m_menu_manager->event(event);
+      }
       m_screen_stack.back()->event(event);
     }
 #undef LOGMOUSEY
@@ -462,7 +478,7 @@ ScreenManager::process_events()
           m_menu_manager->on_window_resize();
         }
         break;
-      
+
       case SDL_EVENT_WINDOW_LEAVE_FULLSCREEN:
         if (g_config->use_fullscreen)
         {
@@ -632,6 +648,12 @@ void ScreenManager::loop_iter()
     elapsed_time = max_elapsed_time;
   }
 
+  if (g_benchmark)
+  {
+    // In benchmark mode, run as fast as possible.
+    elapsed_time = seconds_per_step;
+  }
+
   bool always_draw = g_debug.draw_redundant_frames || g_config->frame_prediction;
 
   if (elapsed_time < seconds_per_step && !always_draw) {
@@ -705,6 +727,11 @@ void ScreenManager::loop_iter()
     supertux2_syncfs();
   }, 0); // EM_ASM is a variadic macro and Clang requires at least 1 value for the variadic argument
 #endif
+}
+
+int64_t ScreenManager::get_last_frame_ns() const
+{
+  return m_fps_statistics->get_last_frame_ns();
 }
 
 #ifdef __EMSCRIPTEN__
