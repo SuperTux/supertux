@@ -432,6 +432,52 @@ TileSetParser::parse_tiles(const ReaderMapping& reader)
         m_tileset.add_tile(ids[i], std::move(tile));
       }
     }
+    else if (!shared_surface && ids.size() > 1)
+    {
+      std::vector<SurfacePtr> editor_surfaces;
+      std::optional<ReaderMapping> editor_surfaces_mapping;
+      if (reader.get("editor-images", editor_surfaces_mapping)) {
+        editor_surfaces = parse_imagespecs(*editor_surfaces_mapping, std::nullopt, true);
+      }
+
+      std::vector<SurfacePtr> surfaces;
+      std::optional<ReaderMapping> surfaces_mapping;
+      if (reader.get("image", surfaces_mapping) ||
+         reader.get("images", surfaces_mapping)) {
+        surfaces = parse_imagespecs(*surfaces_mapping, std::nullopt, true);
+      }
+
+      for (size_t i = 0; i < ids.size(); ++i)
+      {
+        if (!ids[i] || (ids[i] < static_cast<uint32_t>(m_start) || (m_end && ids[i] > static_cast<uint32_t>(m_end)))) continue;
+        ids[i] += m_offset + tiles_offset;
+
+        const int x = static_cast<int>(34 * (i % width));
+        const int y = static_cast<int>(34 * (i / width));
+
+        std::vector<SurfacePtr> regions;
+        regions.reserve(surfaces.size());
+        std::transform(surfaces.begin(), surfaces.end(), std::back_inserter(regions),
+            [x, y] (const SurfacePtr& surface) {
+              return surface->region(Rect(x + 1, y + 1, Size(32, 32)));
+            });
+
+        std::vector<SurfacePtr> editor_regions;
+        editor_regions.reserve(editor_surfaces.size());
+        std::transform(editor_surfaces.begin(), editor_surfaces.end(), std::back_inserter(editor_regions),
+            [x, y] (const SurfacePtr& surface) {
+              return surface->region(Rect(x + 1, y + 1, Size(32, 32)));
+            });
+
+        auto tile = std::make_unique<Tile>(regions,
+                                           editor_regions,
+                                           (has_attributes ? attributes[i] : 0),
+                                           (has_datas ? datas[i] : 0),
+                                           fps, deprecated);
+
+        m_tileset.add_tile(ids[i], std::move(tile));
+      }
+    }
     else // (!shared_surface)
     {
       for (size_t i = 0; i < ids.size(); ++i)
@@ -469,7 +515,8 @@ TileSetParser::parse_tiles(const ReaderMapping& reader)
 
 std::vector<SurfacePtr>
   TileSetParser::parse_imagespecs(const ReaderMapping& images_mapping,
-                                  const std::optional<Rect>& surface_region) const
+                                  const std::optional<Rect>& surface_region,
+                                  bool duplicate_tile_borders) const
 {
   std::vector<SurfacePtr> surfaces;
 
@@ -481,11 +528,11 @@ std::vector<SurfacePtr>
     if (iter.is_string())
     {
       std::string file = iter.as_string_item();
-      surfaces.push_back(Surface::from_file(FileSystem::join(m_tiles_path, file), surface_region));
+      surfaces.push_back(Surface::from_file(FileSystem::join(m_tiles_path, file), duplicate_tile_borders, surface_region));
     }
     else if (iter.is_pair() && iter.get_key() == "surface")
     {
-      surfaces.push_back(Surface::from_reader(iter.as_mapping(), surface_region));
+      surfaces.push_back(Surface::from_reader(iter.as_mapping(), duplicate_tile_borders, surface_region, ""));
     }
     else if (iter.is_pair() && iter.get_key() == "region")
     {
@@ -515,6 +562,7 @@ std::vector<SurfacePtr>
         }
 
         surfaces.push_back(Surface::from_file(FileSystem::join(m_tiles_path, file),
+                                              duplicate_tile_borders,
                                               rect));
       }
     }

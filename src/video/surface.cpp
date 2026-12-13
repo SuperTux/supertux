@@ -26,20 +26,20 @@
 #include "video/video_system.hpp"
 
 SurfacePtr
-Surface::from_reader(const ReaderMapping& mapping, const std::optional<Rect>& rect, const std::string& filename)
+Surface::from_reader(const ReaderMapping& mapping, bool duplicate_tile_borders, const std::optional<Rect>& rect, const std::string& filename)
 {
   TexturePtr diffuse_texture;
   std::optional<ReaderMapping> diffuse_texture_mapping;
   if (mapping.get("diffuse-texture", diffuse_texture_mapping))
   {
-    diffuse_texture = TextureManager::current()->get(*diffuse_texture_mapping, rect);
+    diffuse_texture = TextureManager::current()->get(*diffuse_texture_mapping, duplicate_tile_borders, rect);
   }
 
   TexturePtr displacement_texture;
   std::optional<ReaderMapping> displacement_texture_mapping;
   if (mapping.get("displacement-texture", displacement_texture_mapping))
   {
-    displacement_texture = TextureManager::current()->get(*displacement_texture_mapping, rect);
+    displacement_texture = TextureManager::current()->get(*displacement_texture_mapping, duplicate_tile_borders, rect);
   }
 
   Flip flip = NO_FLIP;
@@ -55,7 +55,7 @@ Surface::from_reader(const ReaderMapping& mapping, const std::optional<Rect>& re
 }
 
 SurfacePtr
-Surface::from_file(const std::string& filename, const std::optional<Rect>& rect)
+Surface::from_file(const std::string& filename, bool duplicate_tile_borders, const std::optional<Rect>& rect)
 {
   if (StringUtil::has_suffix(filename, ".surface"))
   {
@@ -69,14 +69,14 @@ Surface::from_file(const std::string& filename, const std::optional<Rect>& rect)
     }
     else
     {
-      return Surface::from_reader(object.get_mapping(), rect, filename);
+      return Surface::from_reader(object.get_mapping(), duplicate_tile_borders, rect, filename);
     }
   }
   else
   {
     auto textureManager = TextureManager::current();
     TexturePtr texture = rect ?
-      textureManager->get(filename, *rect) : textureManager->get(filename);
+      textureManager->get(filename, duplicate_tile_borders, *rect) : textureManager->get(filename, duplicate_tile_borders);
 
     return SurfacePtr(new Surface(texture, TexturePtr(), NO_FLIP, filename));
   }
