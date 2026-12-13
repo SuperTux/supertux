@@ -102,9 +102,9 @@ Spotlight::get_settings()
   ObjectSettings result = MovingObject::get_settings();
 
   result.add_bool(_("Enabled"), &m_enabled, "enabled", true);
-  result.add_float(_("Angle"), &m_angle, "angle");
+  result.add_float(_("Angle (degrees)"), &m_angle, "angle");
   result.add_color(_("Color"), &m_color, "color", Color::WHITE);
-  result.add_float(_("Speed"), &m_speed, "speed", 50.0f);
+  result.add_float(_("Speed (degrees/second)"), &m_speed, "speed", 50.0f);
   result.add_enum(_("Direction"), reinterpret_cast<int*>(&m_direction),
                   {_("Clockwise"), _("Counter-clockwise"), _("Stopped")},
                   {"clockwise", "counter-clockwise", "stopped"},
