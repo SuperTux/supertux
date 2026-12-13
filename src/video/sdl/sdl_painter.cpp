@@ -228,6 +228,7 @@ SDLPainter::draw_texture(const DrawingRequest& draw_req)
   {
     const SDL_Rect& src_rect = request.srcrects[i].to_rect().to_sdl();
     const SDL_FRect& dst_rect = request.dstrects[i].to_sdl();
+    const Flip flip = draw_req.flip ^ request.flips[i];
 
     Uint8 r = static_cast<Uint8>(request.color.red * 255);
     Uint8 g = static_cast<Uint8>(request.color.green * 255);
@@ -239,20 +240,20 @@ SDLPainter::draw_texture(const DrawingRequest& draw_req)
     SDL_SetTextureAlphaMod(texture.get_texture(), a);
     SDL_SetTextureBlendMode(texture.get_texture(), blend2sdl(draw_req.blend));
 
-    SDL_FlipMode flip = SDL_FLIP_NONE;
-    if ((draw_req.flip & HORIZONTAL_FLIP) != 0)
+    SDL_FlipMode sdl_flip = SDL_FLIP_NONE;
+    if ((flip & HORIZONTAL_FLIP) != 0)
     {
-      flip = static_cast<SDL_FlipMode>(flip | SDL_FLIP_HORIZONTAL);
+      sdl_flip = static_cast<SDL_FlipMode>(sdl_flip | SDL_FLIP_HORIZONTAL);
     }
 
-    if ((draw_req.flip & VERTICAL_FLIP) != 0)
+    if ((flip & VERTICAL_FLIP) != 0)
     {
-      flip = static_cast<SDL_FlipMode>(flip | SDL_FLIP_VERTICAL);
+      sdl_flip = static_cast<SDL_FlipMode>(sdl_flip | SDL_FLIP_VERTICAL);
     }
 
     RenderCopyEx(m_sdl_renderer, texture.get_texture(),
                  &src_rect, &dst_rect,
-                 static_cast<double>(request.angles[i]), nullptr, flip,
+                 static_cast<double>(request.angles[i]), nullptr, sdl_flip,
                  texture.get_sampler());
   }
 }
