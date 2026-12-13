@@ -37,6 +37,8 @@ class MenuStorage;
 class ScreenFade;
 class VideoSystem;
 
+extern bool g_benchmark;
+
 /**
  * Manages, updates and draws all Screens, Controllers, Menus and the Console.
  */
@@ -64,6 +66,8 @@ public:
   void loop_iter();
 
   inline const std::vector<std::unique_ptr<Screen>>& get_screen_stack() { return m_screen_stack; }
+
+  int64_t get_last_frame_ns() const;
 
 private:
   struct FPS_Stats;
