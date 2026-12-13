@@ -191,7 +191,7 @@ PhysfsSubsystem::PhysfsSubsystem(const char* argv0,
   androidInit.context = SDL_GetAndroidActivity();
   physfs_init_success = PHYSFS_init((const char*)(&androidInit));
 #else
-  physfs_init_success = PHYSFS_init(argv0); 
+  physfs_init_success = PHYSFS_init(argv0);
 #endif
 
   if (!physfs_init_success)
@@ -641,7 +641,7 @@ Main::launch_game(const CommandLineArguments& args)
   m_game_manager.reset(new GameManager());
   m_screen_manager.reset(new ScreenManager(*m_video_system, *m_input_manager));
 
-  if (!args.filenames.empty())
+  if (!g_benchmark && !args.filenames.empty())
   {
     for(auto start_level : args.filenames)
     {
@@ -719,7 +719,7 @@ Main::launch_game(const CommandLineArguments& args)
   }
   else
   {
-    if (args.editor)
+    if (!g_benchmark && args.editor)
     {
       m_screen_manager->push_screen(std::make_unique<Editor>());
     }
@@ -727,7 +727,7 @@ Main::launch_game(const CommandLineArguments& args)
     {
       m_screen_manager->push_screen(std::make_unique<TitleScreen>(*m_savegame, g_config->is_christmas()));
 
-      if (g_config->do_release_check)
+      if (!g_benchmark && g_config->do_release_check)
         release_check();
     }
   }
@@ -786,6 +786,7 @@ Main::run(int argc, char** argv)
       args.parse_args(argc, argv);
       g_log_level = args.get_log_level();
       g_log_tinygettext = args.log_tinygettext;
+      g_benchmark = args.benchmark;
     }
     catch(const std::exception& err)
     {
