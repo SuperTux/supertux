@@ -16,6 +16,8 @@
 
 #pragma once
 
+#include <stdint.h>
+
 #include <string>
 #include <optional>
 
@@ -56,6 +58,40 @@ public:
   inline Flip get_flip() const { return m_flip; }
   inline const std::string& get_filename() const { return m_source_filename; }
 
+  // Opaque type that can be used as a map key for batching.
+  class BatchId final
+  {
+  public:
+    BatchId(TexturePtr diffuse, TexturePtr displacement) :
+      m_diffuse(reinterpret_cast<uintptr_t>(diffuse.get())),
+      m_displacement(reinterpret_cast<uintptr_t>(displacement.get()))
+    {
+    }
+    bool operator==(const BatchId& other) const
+    {
+      return m_diffuse == other.m_diffuse &&
+             m_displacement == other.m_displacement;
+    }
+    bool operator!=(const BatchId& other) const { return !(*this == other); }
+    size_t hash_code() const
+    {
+      return std::hash<uintptr_t>()(m_diffuse) +
+             4144164697 * std::hash<uintptr_t>()(m_displacement);
+    }
+
+  private:
+    uintptr_t m_diffuse, m_displacement;
+    friend class std::hash<BatchId>;
+  };
+
+  // Returns an opaque index to be used for batching draw calls together.
+  // The idea being that draw calls using the same bound textures are
+  // substantially cheaper to sequence.
+  inline BatchId batch_id()
+  {
+    return {m_diffuse_texture, m_displacement_texture};
+  }
+
 private:
   const TexturePtr m_diffuse_texture;
   const TexturePtr m_displacement_texture;
@@ -66,3 +102,14 @@ private:
 private:
   Surface& operator=(const Surface&) = delete;
 };
+
+namespace std {
+template<>
+struct hash<Surface::BatchId>
+{
+  size_t operator()(const Surface::BatchId& batch_id) const
+  {
+    return batch_id.hash_code();
+  }
+};
+} // namespace std
