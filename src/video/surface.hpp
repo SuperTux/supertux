@@ -35,8 +35,8 @@ class Surface final
 {
 public:
   static SurfacePtr from_texture(const TexturePtr& texture);
-  static SurfacePtr from_file(const std::string& filename, const std::optional<Rect>& rect = std::nullopt);
-  static SurfacePtr from_reader(const ReaderMapping& mapping, const std::optional<Rect>& rect = std::nullopt, const std::string& filename = "");
+  static SurfacePtr from_file(const std::string& filename, bool duplicate_tile_borders = false, const std::optional<Rect>& rect = std::nullopt);
+  static SurfacePtr from_reader(const ReaderMapping& mapping, bool duplicate_tile_borders = false, const std::optional<Rect>& rect = std::nullopt, const std::string& filename = "");
 
 private:
   Surface(const TexturePtr& diffuse_texture, const TexturePtr& displacement_texture, Flip flip, const std::string& filename = "");
