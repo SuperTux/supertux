@@ -23,11 +23,6 @@ LayersNameEditTextbox::LayersNameEditTextbox(LayersListItem* parent) :
 {
 }
 
-void LayersNameEditTextbox::on_focus()
-{
-  ControlTextbox::on_focus();
-}
-
 void LayersNameEditTextbox::on_blur()
 {
   ControlTextbox::on_blur();
