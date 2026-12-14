@@ -26,6 +26,7 @@
 #include "supertux/resources.hpp"
 #include "supertux/screen_manager.hpp"
 #include "util/log.hpp"
+#include "util/reader.hpp"
 #include "util/reader_document.hpp"
 #include "util/reader_mapping.hpp"
 #include "video/compositor.hpp"
@@ -81,6 +82,7 @@ WorldSelect::WorldSelect(const std::string& current_world_filename) :
         wm.filename = world;
         wm.unlocked = unlocked;
 
+        register_translation_directory(world);
         ReaderDocument doc = ReaderDocument::from_file(world);
         if (!doc.get_root().get_mapping().get("name", wm.name))
         {
