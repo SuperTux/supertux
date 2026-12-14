@@ -403,8 +403,8 @@ bool
 EditorOverlayWidget::has_mutual_autotileset(uint32_t first_tile, uint32_t second_tile)
 {
   auto tileset = m_editor.get_project()->get_tileset();
-  auto first_value = first_tile < second_tile ? first_tile : second_tile;
-  auto second_value = first_tile >= second_tile ? first_tile : second_tile;
+  auto first_value = std::min(first_tile, second_tile);
+  auto second_value = std::max(first_tile, second_tile);
 
   auto cache_key = std::make_tuple(first_value, second_value);
   if (m_mutual_autotilesets.find(cache_key) == m_mutual_autotilesets.end())
