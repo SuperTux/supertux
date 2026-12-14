@@ -6,7 +6,7 @@ uniform sampler2D diffuse_texture;
 uniform sampler2D displacement_texture;
 uniform sampler2D framebuffer_texture;
 uniform mat3 fragcoord2uv;
-uniform float backbuffer;
+uniform bool backbuffer;
 uniform float game_time;
 uniform vec2 animate;
 uniform vec2 displacement_animate;
@@ -17,7 +17,7 @@ varying vec4 diffuse_var;
 
 void main(void)
 {
-  if (backbuffer == 0.0 || !is_displacement)
+  if (!backbuffer || !is_displacement)
   {
     vec4 color = diffuse_var * texture2D(diffuse_texture, texcoord_var.st + (animate * game_time));
     gl_FragColor = color;
