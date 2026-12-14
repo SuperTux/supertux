@@ -4,6 +4,7 @@ class TrainManager {
 
 	time = 0
 	time_multiplier = 1
+	timer_stopped = false
 
 	random_thing = 0
 
@@ -36,13 +37,15 @@ class TrainManager {
 	function start() {
 		image.set_visible(true)
 		text.set_visible(true)
-		while(time > 0) {
+		while(time > 0 && !timer_stopped) {
 			time--
 			text.set_text(time.tostring())
 			if(time == 5) play_sound(sound)
 			wait(time_multiplier)
 		}
-		leave()
+		if(!timer_stopped) {
+			leave()
+		}
 	}
 
 	function leave() {
@@ -101,6 +104,7 @@ class TrainManager {
 	}
 
 	function win() {
+		timer_stopped = true
 		Tux.trigger_sequence("endsequence")
 		depart(false)
 	}
