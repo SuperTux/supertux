@@ -19,7 +19,7 @@
     (source "autotiles.satc")
   )
 
-  ;; next-id: 8873
+  ;; next-id: 8897
   ;; free/skipped ids (please use before any other):
   ;; No group ids are currently skipped! Delete this line if any are and replace it with said ids...
 
@@ -1596,7 +1596,14 @@
       8545 8546 0    0
       8550 8551 0    0
       8555 8556 0    0
-
+	  
+	  8873 8874 8875 0
+	  8878 8879 8880 0
+	  8883 8884 8885 0
+	  8876 8877 0    0
+	  8881 8882 0    0
+      8886 8887 0    0
+	  
       8557 8558 8559 0
       8560 8561 8562 0
       8563 8564 8565 0
@@ -1653,7 +1660,11 @@
       8690 8691 8692 0
       8693 8694 8695 0
       8696 8697 0    0
-      0    0    0    0
+	  
+	  8888 8889 8890 0
+      8891 8892 8893 0
+      8894 8895 8896 0
+	  0    0    0    0
     )
   )
 
@@ -10095,6 +10106,16 @@
     )
     (images "tiles/jungle/jungle_branches_big.png")
   )
+  
+  (tiles
+    (width 3)(height 3)
+    (ids
+      8888 8889 8890
+      8891 8892 8893
+      8894 8895 8896
+    )
+    (images "tiles/jungle/bg_trunk.png")
+  )
 
   (tiles
     (width 5)(height 3)
@@ -10102,6 +10123,16 @@
       8542 8543 8544 8545 8546
       8547 8548 8549 8550 8551
       8552 8553 8554 8555 8556
+    )
+    (images "tiles/jungle/jungle_bush_front.png")
+  )
+  
+  (tiles
+    (width 5)(height 3)
+    (ids
+      8873 8874 8875 8876 8877
+      8878 8879 8880 8881 8882
+      8883 8884 8885 8886 8887
     )
     (images "tiles/jungle/jungle_bush.png")
   )
