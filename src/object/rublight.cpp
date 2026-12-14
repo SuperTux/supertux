@@ -34,16 +34,22 @@ RubLight::RubLight(const ReaderMapping& mapping) :
   light(SpriteManager::current()->create(
     "images/objects/lightmap_light/lightmap_light.sprite")),
   color(1.f, 1.f, 1.f),
-  fading_speed(5.0f),
-  strength_multiplier(1.0f)
+  fading_time(0.2f),   // Conversion of speed into time, if speed = 5 -> time = 0.2
+  strength_multiplier(1.0f),
+  old_speed(0.0f)
 {
   set_action("inactive");
 
   std::vector<float> vColor;
   if (mapping.get("color", vColor))
     color = Color(vColor);
-  mapping.get("fading_speed", fading_speed);
   mapping.get("strength_multiplier", strength_multiplier);
+
+  //  Old levels store a speed: convert it to a time
+
+  if (mapping.get("fading_speed", old_speed) && old_speed > 0.0f)
+    fading_time = 1.0f / old_speed;
+  mapping.get("fading_time", fading_time);
 }
 
 ObjectSettings
@@ -53,11 +59,11 @@ RubLight::get_settings()
 
   // The object settings and their default values shown in the Editor
   result.add_color(_("Color"), &color, "color", Color(1.0f, 0.5f, 0.3f));
-  result.add_float(_("Fading Speed"), &fading_speed, "fading_speed", 5.0f);
+  result.add_float(_("Fading Time"), &fading_time, "fading_time", 0.2f);
   result.add_float(_("Glowing Strength"), &strength_multiplier,
     "strength_multiplier", 1.0f);
 
-  result.reorder({"color", "fading_speed", "x", "y"});
+  result.reorder({"color", "fading_time", "x", "y"});
 
   return result;
 }
@@ -117,7 +123,7 @@ RubLight::update(float dt_sec)
 
   case STATE_FADING:
     // Exponential fading
-    stored_energy *= expf(-dt_sec * fading_speed);
+    stored_energy *= expf(-dt_sec / std::max(fading_time, 0.001f));
     if (get_brightness() < 0.000001f) {
       stored_energy = 0;
       state = STATE_DARK;
