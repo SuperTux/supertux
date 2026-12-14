@@ -115,6 +115,7 @@ EditorPropertiesPanel::draw(DrawingContext& context)
         .draw_text(Resources::editor_menu_font, text, get_area().p1() + Vector(4, 4),
                    FontAlignment::ALIGN_LEFT, LAYER_GUI);
 
+#if 0 // Hidden because of ongoing discussion
     auto project = Editor::current()->get_project();
     auto position = get_area().p1() + Vector(4, 50);
     context.color().draw_text(Resources::console_font, project->get_world()->get_title(),
@@ -127,6 +128,7 @@ EditorPropertiesPanel::draw(DrawingContext& context)
       context.color().draw_text(Resources::console_font, file, position, FontAlignment::ALIGN_LEFT, LAYER_GUI);
       position += Vector(0, 15);
     }
+#endif
   }
 
   for(const auto& control : m_controls)
