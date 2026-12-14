@@ -336,6 +336,9 @@ public:
 
   inline Portable* get_grabbed_object() const { return m_grabbed_object; }
   inline void stop_grabbing() { ungrab_object(); }
+  
+  /** Throws grabbed object backward (for cutscenes) */
+  void throw_grabbed_object_backward();
 
   /**
    * @scripting
