@@ -122,7 +122,7 @@ LayersListItem::event(const SDL_Event &ev)
 }
 
 Rectf
-LayersListItem::get_textbox_rect()
+LayersListItem::get_textbox_rect() const
 {
   return { get_rect().p1() + Vector(get_label_offset().x + 15.f, 2.f),
            get_rect().p2() - Vector(2.f, 2.f) };
