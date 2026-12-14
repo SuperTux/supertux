@@ -305,6 +305,7 @@ set(SUPERTUX_SOURCES_C ${CMAKE_CURRENT_SOURCE_DIR})
 
 file(GLOB SUPERTUX_SOURCES_CXX RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS
   src/*/*.cpp
+  src/editor/brushes/*.cpp
   src/editor/layers/*.cpp
   src/editor/menu_list/*.cpp
   src/supertux/menu/*.cpp
@@ -315,6 +316,7 @@ file(GLOB SUPERTUX_SOURCES_CXX RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DE
 
 file(GLOB SUPERTUX_SOURCES_HXX RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS
   src/*/*.hpp
+  src/editor/brushes/*.hpp
   src/editor/layers/*.hpp
   src/editor/menu_list/*.hpp
   src/supertux/menu/*.hpp
