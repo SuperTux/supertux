@@ -1,0 +1,8 @@
+(supertux-music
+  (file "tropical_evening.ogg")
+  (authors "Vaesea")
+  (license "CC-BY-SA 4.0")
+  (title "Tropical Evening")
+  (loop-begin 0)
+  (loop-at    -1)
+)
