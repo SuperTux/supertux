@@ -83,7 +83,7 @@ private:
   void draw_visibility_icon(DrawingContext& context);
   void draw_full_name_tooltip(DrawingContext &context);
 
-  Rectf get_textbox_rect();
+  Rectf get_textbox_rect() const;
 
   void toggle_visibility();
 
