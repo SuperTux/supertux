@@ -19,6 +19,7 @@
 
 #include "editor/button_widget.hpp"
 #include "editor/editor.hpp"
+#include "editor/brushes/brushes_list_item.hpp"
 #include "editor/menu_list/menu_list_item.hpp"
 #include "editor/menu_list/menu_list_widget.hpp"
 #include "editor/node_marker.hpp"
@@ -194,20 +195,7 @@ EditorToolboxWidget::load_brushes_for_current_tilegroup()
     if (tilegroup_id > 0 && tilegroup_id != active_tilegroup_id)
       continue;
 
-    auto on_brush_selected = [&brush, this]
-    {
-      *(m_editor.get_tile_selection()) = *(brush.get());
-    };
-    auto brush_item = std::make_unique<MenuListItem>(brush->get_name(), on_brush_selected);
-
-    auto is_brush_selected = [&brush, this]
-    {
-      return *(m_editor.get_tile_selection()) == *(brush.get());
-    };
-    brush_item->set_is_selected_handler(is_brush_selected);
-
-    brush_item->set_draw_selected_indicator(false);
-
+    auto brush_item = std::make_unique<BrushesListItem>(this, brush.get());
     m_brushes_list_widget->add_item(std::move(brush_item));
   }
   on_window_resize();
@@ -363,6 +351,45 @@ EditorToolboxWidget::on_mouse_button_down(const SDL_MouseButtonEvent& button)
     return true;
   }
 
+  return false;
+}
+
+bool
+EditorToolboxWidget::has_focus() const
+{
+  auto editor_mode = m_editor.get_editor_mode();
+  if (editor_mode != EditorMode::TILE)
+  {
+    return false;
+  }
+
+  for (const auto &item : m_brushes_list_widget->get_menu_items())
+  {
+    if (item->has_focus())
+      return true;
+  }
+
+  return false;
+}
+
+bool
+EditorToolboxWidget::on_key_up(const SDL_KeyboardEvent &key)
+{
+  if (m_editor.get_editor_mode() == EditorMode::TILE &&
+      m_brushes_list_widget->on_key_up(key))
+  {
+    return true;
+  }
+  return false;
+}
+
+bool EditorToolboxWidget::on_key_down(const SDL_KeyboardEvent& key)
+{
+  if (m_editor.get_editor_mode() == EditorMode::TILE &&
+      m_brushes_list_widget->on_key_down(key))
+  {
+    return true;
+  }
   return false;
 }
 
