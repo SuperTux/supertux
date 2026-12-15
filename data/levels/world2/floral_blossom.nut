@@ -55,7 +55,7 @@ function textbox_intro()
 
 function textbox_outro()
 {
-  state.floralgranito3 ? Text.set_text(_("With the help of the saved Granito, Tux managed to reach the other side.")) : Text.set_text("Uhm... *this wasn't a part of the script* ...Tux has managed to reach the other side of the crevice alone.");
+  state.floralgranito3 ? Text.set_text(_("With the help of the saved Granito, Tux managed to reach the other side.")) : Text.set_text(_("Uhm... *this wasn't a part of the script* ...Tux has managed to reach the other side of the crevice alone."));
   Text.fade_in(0.5);
   wait(4);
   Text.fade_out(0.5);
