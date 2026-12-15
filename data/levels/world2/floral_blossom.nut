@@ -9,18 +9,6 @@ function level_intro()
   end_cutscene();
 }
 
-function level_outro()
-{
-  start_cutscene();
-
-  Effect.sixteen_to_nine(0);
-
-  trigger_state("end_level");
-
-  end_cutscene();
-
-}
-
 function textbox_intro()
 {
   Text.set_text(_("Despite the Ghost Tree's defeat and a sliver of life returning to the once lush forest, the land was still in shambles."));
@@ -67,7 +55,7 @@ function textbox_intro()
 
 function textbox_outro()
 {
-  Text.set_text(_("With the help of the saved Granito, Tux managed to reach the other side."));
+  state.floralgranito3 ? Text.set_text(_("With the help of the saved Granito, Tux managed to reach the other side.")) : Text.set_text("Uhm... *this wasn't a part of the script* ...Tux has managed to reach the other side of the crevice alone.");
   Text.fade_in(0.5);
   wait(4);
   Text.fade_out(0.5);
@@ -101,8 +89,7 @@ function textbox_outro()
   Text.fade_out(0.5);
 
   wait(1);
-
-  Text.set_text(_("They offered to show Tux the way. It was the least they could do to show their gratitude."));
+  state.floralgranito3 ? Text.set_text(_("They offered to show Tux the way. It was the least they could do to show their gratitude.")) : Text.set_text(_("Despite the fact that he left their friends entrapped deep within, they offered to show Tux the way as they understood he may have deemed the quest too dangerous."));
   Text.fade_in(0.5);
   wait(4);
   Text.fade_out(0.5);
@@ -122,20 +109,6 @@ function textbox_outro()
   Text.fade_out(0.5);
 
 }
-
-function end_level()
-{
-  //end sequence
-  Effect.fade_out(2);
-  wait(4);
-  stop_music(1);
-  wait(1);
-  Level.finish(true);
-}
-
-// ============================================================================
-//   Granito Freed New Version
-// ============================================================================
 
 function pos_granito1()
 {
@@ -343,7 +316,8 @@ function free_granito3()
   state.floralgranito3 = true;
 }
 
-function intro2(){
+function action_intro()
+{
     start_cutscene();
 
     Effect.sixteen_to_nine(1);
