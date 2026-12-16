@@ -89,14 +89,23 @@ MovingObject::set_parent_dispenser(Dispenser* dispenser)
 void
 MovingObject::editor_select()
 {
-  Sector::get().add<ResizeMarker>(this, ResizeMarker::Side::LEFT_UP, ResizeMarker::Side::LEFT_UP);
-  Sector::get().add<ResizeMarker>(this, ResizeMarker::Side::LEFT_UP, ResizeMarker::Side::NONE);
-  Sector::get().add<ResizeMarker>(this, ResizeMarker::Side::LEFT_UP, ResizeMarker::Side::RIGHT_DOWN);
-  Sector::get().add<ResizeMarker>(this, ResizeMarker::Side::NONE, ResizeMarker::Side::LEFT_UP);
-  Sector::get().add<ResizeMarker>(this, ResizeMarker::Side::NONE, ResizeMarker::Side::RIGHT_DOWN);
-  Sector::get().add<ResizeMarker>(this, ResizeMarker::Side::RIGHT_DOWN, ResizeMarker::Side::LEFT_UP);
-  Sector::get().add<ResizeMarker>(this, ResizeMarker::Side::RIGHT_DOWN, ResizeMarker::Side::NONE);
-  Sector::get().add<ResizeMarker>(this, ResizeMarker::Side::RIGHT_DOWN, ResizeMarker::Side::RIGHT_DOWN);
+  using Side = ResizeMarker::Side;
+  static const Side marker_positions[][2] =
+  {
+    { Side::LEFT_UP, Side::LEFT_UP },
+    { Side::LEFT_UP, Side::NONE },
+    { Side::LEFT_UP, Side::RIGHT_DOWN },
+    { Side::NONE, Side::LEFT_UP },
+    { Side::NONE, Side::RIGHT_DOWN },
+    { Side::RIGHT_DOWN, Side::LEFT_UP },
+    { Side::RIGHT_DOWN, Side::NONE },
+    { Side::RIGHT_DOWN, Side::RIGHT_DOWN }
+  };
+
+  for (const auto& position : marker_positions)
+  {
+    Sector::get().add<ResizeMarker>(this, position[0], position[1]);
+  }
 }
 
 void
