@@ -888,7 +888,13 @@ Main::release_check()
     if (mapping.get("latest", latest_ver) && latest_ver != PACKAGE_VERSION_TAG)
     {
       const std::string version_tag = std::string(PACKAGE_VERSION_TAG);
-      const std::string version = version_tag.substr(version_tag.find("v"), version_tag.find("-"));
+      const size_t v_pos = version_tag.find("v");
+      const size_t dash_pos = version_tag.find("-");
+      const std::string version =
+        (v_pos != std::string::npos && dash_pos != std::string::npos &&
+         v_pos < dash_pos) ?
+          version_tag.substr(v_pos, dash_pos) :
+          version_tag;
       if (version != latest_ver)
       {
         auto notif = std::make_unique<Notification>("new_release_" + latest_ver, 20.f, false, true);
