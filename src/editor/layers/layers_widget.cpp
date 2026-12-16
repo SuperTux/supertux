@@ -17,6 +17,7 @@
 #include "editor/layers/layers_widget.hpp"
 
 #include "editor/editor.hpp"
+#include "editor/editor_camera.hpp"
 #include "editor/editor_event_handling.hpp"
 #include "editor/layers/editor_layer.hpp"
 #include "editor/layers/layers_list_item.hpp"
@@ -56,10 +57,10 @@ EditorLayersWidget::EditorLayersWidget(Editor& editor) :
   m_selected_layer(nullptr),
   m_selected_tilemap(),
   m_single_selection_mode(),
-  m_Ypos(448),
+  m_Ypos(448.f),
   m_Width(512),
   m_sector_text(),
-  m_sector_text_width(0),
+  m_sector_text_width(0.f),
   m_hovered_item(HoveredItem::NONE),
   m_layer_list_widget(std::make_unique<MenuListWidget>()),
   m_layer_list_widget_visible(true),
@@ -91,7 +92,7 @@ EditorLayersWidget::draw(DrawingContext& context)
   }
 
   context.color().set_blur(g_config->editor_blur);
-  context.color().draw_filled_rect(Rectf(Vector(0, static_cast<float>(m_Ypos)),
+  context.color().draw_filled_rect(Rectf(Vector(0, m_Ypos),
                                          Vector(static_cast<float>(m_Width), static_cast<float>(SCREEN_HEIGHT))),
                                      g_config->editorcolor,
                                      0.0f,
@@ -104,13 +105,13 @@ EditorLayersWidget::draw(DrawingContext& context)
   switch (m_hovered_item)
   {
     case HoveredItem::SPAWNPOINTS:
-      target_rect = Rectf(Vector(0, static_cast<float>(m_Ypos)),
-                          Vector(static_cast<float>(m_Xpos), static_cast<float>(SCREEN_HEIGHT)));
+      target_rect = Rectf(Vector(0, m_Ypos),
+                          Vector(m_Xpos, static_cast<float>(SCREEN_HEIGHT)));
       break;
 
     case HoveredItem::SECTOR:
-      target_rect = Rectf(Vector(static_cast<float>(m_Xpos), static_cast<float>(m_Ypos)),
-                          Vector(static_cast<float>(m_sector_text_width + m_Xpos), static_cast<float>(SCREEN_HEIGHT)));
+      target_rect = Rectf(Vector(m_Xpos, m_Ypos),
+                          Vector(m_sector_text_width + m_Xpos, static_cast<float>(SCREEN_HEIGHT)));
       break;
 
     default:
@@ -130,7 +131,7 @@ EditorLayersWidget::draw(DrawingContext& context)
   }
 
   context.color().draw_text(Resources::normal_font, m_sector_text,
-                            Vector(35.0f, static_cast<float>(m_Ypos) + 5.0f),
+                            Vector(35.0f, m_Ypos + 5.0f),
                             ALIGN_LEFT, LAYER_GUI, ColorScheme::Menu::default_color);
 }
 
@@ -224,8 +225,8 @@ EditorLayersWidget::on_mouse_motion(const SDL_MouseMotionEvent& motion)
   Vector mouse_pos = VideoSystem::current()->get_viewport().to_logical(motion.x, motion.y);
 
 
-  float x = mouse_pos.x - static_cast<float>(m_Xpos);
-  float y = mouse_pos.y - static_cast<float>(m_Ypos);
+  float x = mouse_pos.x - m_Xpos;
+  float y = mouse_pos.y - m_Ypos;
 
   if (y < 0 || x > static_cast<float>(m_Width)) {
     m_hovered_item = HoveredItem::NONE;
@@ -235,12 +236,14 @@ EditorLayersWidget::on_mouse_motion(const SDL_MouseMotionEvent& motion)
 
   m_has_mouse_focus = true;
 
-  if (x < 0) {
+  if (x < 0)
+  {
     m_hovered_item = HoveredItem::SPAWNPOINTS;
     return true;
   }
 
-  if (x <= static_cast<float>(m_sector_text_width)) {
+  if (x <= m_sector_text_width)
+  {
     m_hovered_item = HoveredItem::SECTOR;
   }
 
@@ -399,7 +402,7 @@ EditorLayersWidget::refresh_sector_text()
 {
   auto sector = m_editor.get_project()->get_sector();
   m_sector_text = fmt::format(fmt::runtime(_("Sector: {}")), sector->get_name());
-  m_sector_text_width  = int(Resources::normal_font->get_text_width(m_sector_text)) + 6;
+  m_sector_text_width = Resources::normal_font->get_text_width(m_sector_text) + 6.f;
 }
 
 void
@@ -509,23 +512,36 @@ EditorLayersWidget::set_selected_layer(GameObject* object)
 void
 EditorLayersWidget::set_selected_layer(EditorLayer *layer)
 {
-  if (layer->is_tilemap())
-  {
-    set_selected_tilemap(layer->get_tilemap());
-  }
-
   m_selected_layer = layer;
 
-  if (layer)
+  if (!layer)
   {
-    m_editor.set_selected_object(layer->get_game_object());
+    return;
+  }
 
-    auto& last_widget = m_layer_list_widget->get_menu_items().back();
-    auto actions_widget = dynamic_cast<MenuListLayerActionsItem*>(last_widget.get());
-    if (actions_widget)
+  if (layer->is_tilemap())
+  {
+    auto tilemap = layer->get_tilemap();
+    set_selected_tilemap(tilemap);
+
+    auto sector = m_editor.get_project()->get_sector();
+    auto& camera = sector->get_camera();
+
+    const auto& tilemap_box = tilemap->get_bbox();
+    if (!camera.get_rect().overlaps(tilemap_box))
     {
-      actions_widget->set_disabled(!layer->is_user_modifiable());
+      auto editor_camera = m_editor.get_camera();
+      editor_camera->center_on(tilemap_box.get_middle());
     }
+  }
+
+  m_editor.set_selected_object(layer->get_game_object());
+
+  auto& last_widget = m_layer_list_widget->get_menu_items().back();
+  auto actions_widget = dynamic_cast<MenuListLayerActionsItem*>(last_widget.get());
+  if (actions_widget)
+  {
+    actions_widget->set_disabled(!layer->is_user_modifiable());
   }
 }
 
