@@ -1,7 +1,7 @@
 (supertux-music
   (file "clavelian_march.ogg")
-  (authors "Treskalle")
+  (authors "Treskalle and Vaesea")
   (title "Clavelian March")
-  (loop-begin 0.5)
+  (loop-begin 0)
   (loop-at    -1)
 )
