@@ -120,7 +120,7 @@ Canvas::draw_surface(const SurfacePtr& surface,
   auto req = new(m_obst) DrawingRequest(m_context.transform());
 
   req->layer = std::min(layer, m_context.transform().max_layer);
-  req->flip = m_context.transform().flip ^ surface->get_flip();
+  req->flip = m_context.transform().flip;
   req->blend = blend;
 
   req->request = TextureRequest{};
@@ -130,6 +130,7 @@ Canvas::draw_surface(const SurfacePtr& surface,
                                  Sizef(static_cast<float>(surface->get_width()) * scale(),
                                        static_cast<float>(surface->get_height()) * scale())));
   req_var.angles.emplace_back(angle);
+  req_var.flips.emplace_back(surface->get_flip());
   req_var.texture = surface->get_texture().get();
   req_var.displacement_texture = surface->get_displacement_texture().get();
   req_var.color = color;
@@ -160,7 +161,7 @@ Canvas::draw_surface_part(const SurfacePtr& surface, const Rectf& srcrect, const
   auto req = new(m_obst) DrawingRequest(m_context.transform());
 
   req->layer = std::min(layer, m_context.transform().max_layer);
-  req->flip = m_context.transform().flip ^ surface->get_flip();
+  req->flip = m_context.transform().flip;
   req->alpha = m_context.transform().alpha * style.get_alpha();
   req->blend = style.get_blend();
 
@@ -169,6 +170,7 @@ Canvas::draw_surface_part(const SurfacePtr& surface, const Rectf& srcrect, const
   req_var.srcrects.emplace_back(srcrect);
   req_var.dstrects.emplace_back(apply_translate(dstrect.p1())*scale(), dstrect.get_size()*scale());
   req_var.angles.emplace_back(0.0f);
+  req_var.flips.emplace_back(surface->get_flip());
   req_var.texture = surface->get_texture().get();
   req_var.displacement_texture = surface->get_displacement_texture().get();
   req_var.color = style.get_color();
@@ -200,11 +202,46 @@ Canvas::draw_surface_batch(const SurfacePtr& surface,
                            int layer)
 {
   if (!surface) return;
+  const size_t len = srcrects.size();
+  draw_surfaces_batch(std::vector<SurfacePtr>(len, surface),
+                      std::move(srcrects),
+                      std::move(dstrects),
+                      std::move(angles),
+                      color, layer);
+}
+
+void
+Canvas::draw_surfaces_batch(std::vector<SurfacePtr> surfaces,
+                            std::vector<Rectf> srcrects,
+                            std::vector<Rectf> dstrects,
+                            std::vector<float> angles,
+                            const Color& color,
+                            int layer)
+{
+  if (surfaces.empty())
+  {
+    return;
+  }
+  if (surfaces.size() != srcrects.size() || srcrects.size() != dstrects.size() || dstrects.size() != angles.size())
+  {
+    throw std::runtime_error("draw_surfaces_batch: vectors must all have the same size");
+  }
+  for (const auto& surface : surfaces)
+  {
+    if (!surface)
+    {
+      throw std::runtime_error("draw_surfaces_batch: empty surface not supported");
+    }
+    if (surface->batch_id() != surfaces[0]->batch_id())
+    {
+      throw std::runtime_error("draw_surfaces_batch: surfaces not batchable");
+    }
+  }
 
   auto req = new(m_obst) DrawingRequest(m_context.transform());
 
   req->layer = std::min(layer, m_context.transform().max_layer);
-  req->flip = m_context.transform().flip ^ surface->get_flip();
+  req->flip = m_context.transform().flip;
 
   req->request = TextureRequest{};
   auto&& req_var = std::get<TextureRequest>(req->request);
@@ -213,14 +250,20 @@ Canvas::draw_surface_batch(const SurfacePtr& surface,
   req_var.srcrects = std::move(srcrects);
   req_var.dstrects = std::move(dstrects);
   req_var.angles = std::move(angles);
+  req_var.flips = std::vector<Flip>(surfaces.size());
+
+  for (size_t i = 0; i < surfaces.size(); ++i)
+  {
+    req_var.flips[i] = surfaces[i]->get_flip();
+  }
 
   for (auto& dstrect : req_var.dstrects)
   {
     dstrect = Rectf(apply_translate(dstrect.p1())*scale(), dstrect.get_size()*scale());
   }
 
-  req_var.texture = surface->get_texture().get();
-  req_var.displacement_texture = surface->get_displacement_texture().get();
+  req_var.texture = surfaces[0]->get_texture().get();
+  req_var.displacement_texture = surfaces[0]->get_displacement_texture().get();
 
   m_requests.push_back(req);
 }

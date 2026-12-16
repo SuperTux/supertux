@@ -384,6 +384,7 @@ SpriteData::parse_action(const ReaderMapping& mapping)
 
         auto surface = Surface::from_file(FileSystem::join(mapping.get_doc().get_directory(),
                                                            arr[1].as_string()),
+                                          false,
                                           region);
         action->surfaces.push_back(surface);
       }
