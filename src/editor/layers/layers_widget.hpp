@@ -165,12 +165,12 @@ private:
   UID m_selected_tilemap;
   bool m_single_selection_mode;
 
-  int m_Ypos;
-  const int m_Xpos = 32;
+  float m_Ypos;
+  const float m_Xpos = 32.f;
   int m_Width;
 
   std::string m_sector_text;
-  int m_sector_text_width;
+  float m_sector_text_width;
 
   HoveredItem m_hovered_item;
 
