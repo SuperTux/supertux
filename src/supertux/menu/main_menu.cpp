@@ -78,7 +78,7 @@ MainMenu::MainMenu()
 
 
   // Show network-related confirmation dialogs on first startup
-  if (g_config->is_initial() && !s_shown_initial_dialogs)
+  if (g_config->is_initial() && !s_shown_initial_dialogs && !g_benchmark)
   {
     s_shown_initial_dialogs = true;
 #ifdef NETWORKING

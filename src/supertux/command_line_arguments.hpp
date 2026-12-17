@@ -79,6 +79,7 @@ public:
   std::optional<bool> editor;
   std::optional<bool> resave;
   bool log_tinygettext;
+  bool benchmark;
 
   // std::optional<std::string> locale;
 
