@@ -81,7 +81,8 @@ GLVideoSystem::GLVideoSystem(bool use_opengl33core, bool auto_opengl_version) :
   m_back_renderer(),
   m_context(),
   m_glcontext(),
-  m_viewport()
+  m_viewport(),
+  m_frame_fence_pos(0)
 {
   create_gl_window();
 
@@ -133,6 +134,19 @@ GLVideoSystem::GLVideoSystem(bool use_opengl33core, bool auto_opengl_version) :
   m_renderer.reset(new GLScreenRenderer(*this));
 
   assert_gl();
+
+#if !defined(USE_OPENGLES2) && !defined(USE_OPENGLES1)
+  m_frame_fences.clear();
+  if (m_use_opengl33core)
+  {
+    // - A value of 1 would be like glFinish().
+    // - Every value higher allows a render delay of one frame in exchange for
+    //   less waiting and thus higher fps.
+    // - So, allow 2 frames of render delay so that this basically never impacts
+    //   fps, but detects and limits lag spikes.
+    m_frame_fences.resize(3, nullptr);
+  }
+#endif
 
   apply_config();
 }
@@ -359,6 +373,24 @@ void
 GLVideoSystem::flip()
 {
   assert_gl();
+
+#if !defined(USE_OPENGLES2) && !defined(USE_OPENGLES1)
+  if (!m_frame_fences.empty())
+  {
+    m_frame_fences[m_frame_fence_pos] =
+      glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
+    m_frame_fence_pos = (m_frame_fence_pos + 1) % m_frame_fences.size();
+    if (m_frame_fences[m_frame_fence_pos] != nullptr)
+    {
+      glClientWaitSync(m_frame_fences[m_frame_fence_pos],
+                       GL_SYNC_FLUSH_COMMANDS_BIT, 100 * 1000 * 1000);
+      glDeleteSync(m_frame_fences[m_frame_fence_pos]);
+      m_frame_fences[m_frame_fence_pos] = nullptr;
+    }
+    assert_gl();
+  }
+#endif
+
   SDL_GL_SwapWindow(m_sdl_window.get());
 
 #ifdef WIN32
