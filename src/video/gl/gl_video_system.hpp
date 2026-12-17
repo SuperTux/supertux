@@ -75,6 +75,11 @@ private:
   SDL_GLContext m_glcontext;
   Viewport m_viewport;
 
+#if !defined(USE_OPENGLES2) && !defined(USE_OPENGLES1)
+  std::vector<GLsync> m_frame_fences;
+  size_t m_frame_fence_pos;
+#endif
+
 private:
   GLVideoSystem(const GLVideoSystem&) = delete;
   GLVideoSystem& operator=(const GLVideoSystem&) = delete;
