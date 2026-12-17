@@ -22,6 +22,7 @@
 #include <config.h>
 #include "audio/sound_manager.hpp"
 #include "math/util.hpp"
+#include "gui/dialog.hpp"
 #include "gui/menu_manager.hpp"
 #include "object/camera.hpp"
 #include "object/music_object.hpp"
@@ -85,8 +86,20 @@ TitleScreen::setup()
   }
 
   refresh_level();
-  MenuManager::instance().set_menu(MenuStorage::MAIN_MENU);
-  ScreenManager::current()->set_screen_fade(std::make_unique<FadeToBlack>(FadeToBlack::FADEIN, 0.25f));
+  if (g_benchmark)
+  {
+    // Not a passive dialog so it shows up in the center.
+    auto dialog = std::make_unique<Dialog>(/*passive=*/false);
+    dialog->set_text(_("Benchmark running.\nSuperTux will exit when done.\nResults will be in standard output."));
+    dialog->clear_buttons();
+    dialog->add_button(_("Please wait"));
+    MenuManager::instance().set_dialog(std::move(dialog));
+  }
+  else
+  {
+    MenuManager::instance().set_menu(MenuStorage::MAIN_MENU);
+    ScreenManager::current()->set_screen_fade(std::make_unique<FadeToBlack>(FadeToBlack::FADEIN, 0.25f));
+  }
 
   m_fully_initialized = true;
 }
@@ -235,7 +248,7 @@ TitleScreen::update(float dt_sec, const Controller& controller)
   update_level(dt_sec);
 
   // Re-open main menu, if it was closed
-  if (!MenuManager::instance().is_active() && !ScreenManager::current()->has_pending_fadeout())
+  if (!g_benchmark && !MenuManager::instance().is_active() && !ScreenManager::current()->has_pending_fadeout())
     MenuManager::instance().set_menu(MenuStorage::MAIN_MENU);
 }
 
