@@ -16,6 +16,8 @@ in vec2 texcoord_var;
 
 out vec4 fragColor;
 
+const float TAU = radians(360);
+
 void main(void)
 {
   if (backbuffer == 0.0 || !is_displacement || blur != 0.0)
@@ -26,16 +28,20 @@ void main(void)
       vec2 uv = (fragcoord2uv * gl_FragCoord.xyw).xy;
       uv.y = 1.0 - uv.y;
       vec2 texel = vec2(fragcoord2uv[0].x, fragcoord2uv[1].y);
-      // Pentagon with same stddev as box blur from -blur to blur.
-      texel *= blur * 0.816497;  // sqrt(2/3).
-      // These five points form a regular pentagon at _weird_ coordinates.
-      // It's actually the standard pentagon rotated by 45 degrees.
-      vec3 sum = texture(framebuffer_texture, uv + vec2(-0.987688, -0.156434) * texel).rgb;
-      sum     += texture(framebuffer_texture, uv + vec2(-0.156434, -0.987688) * texel).rgb;
-      sum     += texture(framebuffer_texture, uv + vec2( 0.891007, -0.453990) * texel).rgb;
-      sum     += texture(framebuffer_texture, uv + vec2( 0.707107,  0.707107) * texel).rgb;
-      sum     += texture(framebuffer_texture, uv + vec2(-0.453990,  0.891007) * texel).rgb;
-      fragColor = vec4(mix(color.rgb, sum * 0.21, color.a), 1.0);
+      // n-gon with same stddev as box blur from -blur to blur.
+      float radius = blur * 0.816497;  // sqrt(2/3).
+      texel *= radius;
+      float taps = max(5, ceil(radius * TAU));
+      // Form a regular taps-gon at _weird_ coordinates.
+      // It's actually the standard regular n-gon rotated by 45 degrees.
+      vec3 sum = vec3(0);
+      for (float i = 0; i < taps; ++i)
+      {
+        float ang = TAU * (0.125 + i / taps);
+        vec2 dir = vec2(cos(ang), sin(ang));
+        sum += texture(framebuffer_texture, uv + dir * texel).rgb;
+      }
+      fragColor = vec4(mix(color.rgb, sum * (1.05 / taps), color.a), 1.0);
     }
     else
     {
