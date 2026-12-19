@@ -22,6 +22,7 @@
 #include "badguy/badguy.hpp"
 #include "editor/editor.hpp"
 #include "math/random.hpp"
+#include "object/bubble_object.hpp"
 #include "object/particles.hpp"
 #include "object/player.hpp"
 #include "object/rock.hpp"
@@ -150,7 +151,7 @@ Wind::collision(MovingObject& other, const CollisionHit& )
   if (!blowing) return ABORT_MOVE;
 
   auto player = dynamic_cast<Player*> (&other);
-  if (player && affects_player)
+  if (player && affects_player && !player->is_in_bubble())
   {
     player->override_velocity();
     if (!player->on_ground())
@@ -169,6 +170,15 @@ Wind::collision(MovingObject& other, const CollisionHit& )
 	      player->add_velocity((Vector(speed.x, 0) * 0.1f) * (acceleration+1), (Vector(speed.x, speed.y) * 0.5f));
 	    }
     }
+  }
+
+  auto bubble = dynamic_cast<BubbleObject*>(&other);
+  if (bubble)
+  {
+    if (affects_objects && bubble->can_be_affected_by_wind())
+      bubble->add_wind_velocity(speed * acceleration * dt_sec, speed);
+
+    return ABORT_MOVE;
   }
 
   auto badguy = dynamic_cast<BadGuy*>(&other);

@@ -1435,6 +1435,13 @@ BadGuy::after_editor_set()
   }
 }
 
+void
+BadGuy::play_kill_sound() const
+{
+  if (!get_kill_sound().empty())
+    SoundManager::current()->play(get_kill_sound(), get_pos());
+}
+
 bool
 BadGuy::can_be_affected_by_wind() const
 {

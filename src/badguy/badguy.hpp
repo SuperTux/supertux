@@ -170,6 +170,9 @@ public:
     return "images/objects/water_drop/water_drop.sprite";
   }
 
+  virtual std::string get_kill_sound() const { return "sounds/stomp.wav"; }
+  void play_kill_sound() const;
+
   /** Returns true if the badguy can currently be affected by wind */
   virtual bool can_be_affected_by_wind() const;
 

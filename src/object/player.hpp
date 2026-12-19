@@ -302,6 +302,8 @@ public:
   inline bool is_skidding() const { return m_skidding_timer.started(); }
   inline bool is_scripting_activated() const { return !m_deactivated; }
   inline float get_swimming_angle() const { return m_swimming_angle; }
+  inline bool is_in_bubble() const { return m_is_in_bubble; }
+  void set_in_bubble(bool in_bubble);
 
   /**
    * @scripting
@@ -481,9 +483,9 @@ public:
 private:
   void handle_input();
   void handle_input_ghost(); /**< input handling while in ghost mode */
-  void handle_input_climbing(); /**< input handling while climbing */
+  void handle_input_bubble(); /**< input handling while in the bubble object */
+  void handle_input_climbing();
   void handle_input_rolling();
-
   void handle_input_swimming();
 
   void handle_horizontal_input();
@@ -655,6 +657,7 @@ private:
   Timer m_sliding_rotation_timer;
   bool m_is_slidejump_falling;
   bool m_was_crawling_before_slide;
+  bool m_is_in_bubble;
 
 private:
   Player(const Player&) = delete;
