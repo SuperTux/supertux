@@ -42,6 +42,16 @@ public:
   void draw(DrawingContext& context, const Rectf& bbox, int layer, LineAlignment alignment = CENTER);
   float get_height() const;
 
+  const InfoBoxLine::LineType& get_line_type() const { return lineType; }
+
+  const FontPtr& get_font() const { return font; }
+
+  const Color& get_color() const { return color; }
+
+  const std::string& get_text() const { return text; }
+
+  const SurfacePtr get_image() const { return image; }
+
   static std::vector<std::unique_ptr<InfoBoxLine>> split(const std::string& text, float width, bool small = false);
 
   static bool is_valid_format_char(char format_char)

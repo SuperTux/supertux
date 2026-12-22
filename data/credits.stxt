@@ -851,10 +851,7 @@
     (string "Dutch")
   )
   (person
-    (name "Anne, Pieter De Decker, Toon van Gerwen, Dennis Holierhoek, Issa1552,")
-  )
-  (person
-    (name "Mar, Heimen Stoffels, thetuxgirl, Bert Van de Poel, Frank van der Loo")
+    (name "Anne, Pieter De Decker, Toon van Gerwen, Dennis Holierhoek, Issa1552, Mar, Heimen Stoffels, thetuxgirl, Bert Van de Poel, Frank van der Loo")
   )
 
   (blank)
@@ -864,13 +861,7 @@
     (string "Esperanto")
   )
   (person
-    (name "Rubén Leal Coba, Benjamin Leduc, KalipoWars, Frist Lsat, Verdulo :-),")
-  )
-  (person
-    (name "Любомир Василев, Rachel Singh, Robin van der Vliet, tellovishous")
-  )
-  (person
-    (name "Jorge Maldonado Ventura, Robin van der Vliet, vpzomtrrfrt")
+    (name "Rubén Leal Coba, Benjamin Leduc, KalipoWars, Frist Lsat, Verdulo :-), Любомир Василев, Rachel Singh, Robin van der Vliet, tellovishous, Jorge Maldonado Ventura, Robin van der Vliet, vpzomtrrfrt")
   )
 
   (blank)
@@ -890,13 +881,7 @@
     (string "Finnish")
   )
   (person
-    (name "Jiri Grönroos, Jaakoppi Horila, Lapamiko, Lassi, Jaakko Muilu,")
-  )
-  (person
-    (name "Oi Suomi On!, Lauri \"xet7\" Ojansivu, Jan Solanti, Saku Tiihonen,")
-  )
-  (person
-    (name "tingberg, Yaniel")
+    (name "Jiri Grönroos, Jaakoppi Horila, Lapamiko, Lassi, Jaakko Muilu, Oi Suomi On!, Lauri \"xet7\" Ojansivu, Jan Solanti, Saku Tiihonen, tingberg, Yaniel")
   )
 
   (blank)
@@ -906,25 +891,7 @@
     (string "French")
   )
   (person
-    (name "Maxim Bernard, Amaury Doaré, Anonymouse, Sébastien Aperghis-Tramoni,")
-  )
-  (person
-    (name "Benjamin Bertrand, Thomas Bigot, Laurent Brousse, David D,")
-  )
-  (person
-    (name "Bertrand Delaitre, Antoine Dumondel, Raphaël Desprez-Le Goarant, Groog,")
-  )
-  (person
-    (name "Florian HEGRON, Inperpetuammemoriam, Jean-Philippe L'Étoile,")
-  )
-  (person
-    (name "Simon Le Guével, Ștefan ILIE, Benjamin Leduc, Céline Marmin, Lucas Mascaro,")
-  )
-  (person
-    (name "MCMic, mol1, Nexus nexus, Irriep Nala Novram, Léo Poughon, Nathanael Ready,")
-  )
-  (person
-    (name "Frederic Rodrigo, Semphris, Sylvain St-Amand, zecas \"zezinho\"")
+    (name "Maxim Bernard, Amaury Doaré, Anonymouse, Sébastien Aperghis-Tramoni, Benjamin Bertrand, Thomas Bigot, Laurent Brousse, David D, Bertrand Delaitre, Antoine Dumondel, Raphaël Desprez-Le Goarant, Groog, Florian HEGRON, Inperpetuammemoriam, Jean-Philippe L'Étoile, Simon Le Guével, Ștefan ILIE, Benjamin Leduc, Céline Marmin, Lucas Mascaro, MCMic, mol1, Nexus nexus, Irriep Nala Novram, Léo Poughon, Nathanael Ready, Frederic Rodrigo, Semphris, Sylvain St-Amand, zecas \"zezinho\"")
   )
 
   (blank)
@@ -975,19 +942,7 @@
     (string "German")
   )
   (person
-    (name "Anonymouse, Ettore Atalan, Matthias Braun, cvcxc, divVerent, FabianF, firewiremb")
-  )
-  (person
-    (name "Florian Forster, Moritz Hofmann, Inperpetuammemoriam, Iwan Gabovitch,")
-  )
-  (person
-    (name "Marcel Haring, Ondřej Hošek, Larson März, M&m, Moritz Hofmann,")
-  )
-  (person
-    (name "Tobias Markus, millimarg, Marten S., Sless, Christoph Sommer,")
-  )
-  (person
-    (name "Max Teufel, TheTrueBrot, Nils Welzk, Wuzzy, Yepoleb")
+    (name "Anonymouse, Ettore Atalan, Matthias Braun, cvcxc, divVerent, FabianF, firewiremb, Florian Forster, Moritz Hofmann, Inperpetuammemoriam, Iwan Gabovitch, Marcel Haring, Ondřej Hošek, Larson März, M&m, Moritz Hofmann, Tobias Markus, millimarg, Marten S., Sless, Christoph Sommer, Max Teufel, TheTrueBrot, Nils Welzk, Wuzzy, Yepoleb")
   )
 
   (blank)
@@ -997,10 +952,7 @@
     (string "Greek")
   )
   (person
-    (name "Wasilis Mandratzis-Walz, Vangelis Nomikos, Marinus Savoritias,")
-  )
-  (person
-    (name "Vangelis Skarmoutsos, SomeRandomUser")
+    (name "Wasilis Mandratzis-Walz, Vangelis Nomikos, Marinus Savoritias, Vangelis Skarmoutsos, SomeRandomUser")
   )
 
   (blank)
@@ -1010,10 +962,7 @@
     (string "Hebrew")
   )
   (person
-    (name "GenghisKhan, Nemechek guricz, Evgeny Satanovsky,")
-  )
-  (person
-    (name "Yevgney Sliosarenko, Yevgeny, Omeritzics")
+    (name "GenghisKhan, Nemechek guricz, Evgeny Satanovsky, Yevgney Sliosarenko, Yevgeny, Omeritzics")
   )
 
   (blank)
@@ -1023,13 +972,7 @@
     (string "Hungarian")
   )
   (person
-    (name "Andy1210, Baráth Béla, Levente Krisztián Büte, Tibor Buzási, Galp Flark,")
-  )
-  (person
-    (name "Guih48, Krisztián Gyurász, gyeben, Kristóf Kófiás, Norbert Molnár,")
-  )
-  (person
-    (name "Balázs Podolcsák, D. J. S., symvizan, Haba Tamás, Balázs Úr, Kővágó Zoltán")
+    (name "Andy1210, Baráth Béla, Levente Krisztián Büte, Tibor Buzási, Galp Flark, Guih48, Krisztián Gyurász, gyeben, Kristóf Kófiás, Norbert Molnár, Balázs Podolcsák, D. J. S., symvizan, Haba Tamás, Balázs Úr, Kővágó Zoltán")
   )
 
   (blank)
@@ -1059,22 +1002,7 @@
     (string "Italian")
   )
   (person
-    (name "Am1g0, Angela, A-TNT DC, Bananasoft, Paride Barison,")
-  )
-  (person
-    (name "William Beltrán, Marcello Bolognesi, Simone Centonze, Andrea Decri,")
-  )
-  (person
-    (name "Gianfranco Del Borrello, Enrico, Benedetto Gregorio,")
-  )
-  (person
-    (name "Sebastiano Guerrini, Iknos, Manuela Kessler, Riccardo Di Maio,")
-  )
-  (person
-    (name "Tommaso Macchiella, PoketMarty, Irene Di Rosa, Mario Rossi,")
-  )
-  (person
-    (name "Airina Santonocito, Seb47TV, Ioma Taani")
+    (name "Am1g0, Angela, A-TNT DC, Bananasoft, Paride Barison, William Beltrán, Marcello Bolognesi, Simone Centonze, Andrea Decri, Gianfranco Del Borrello, Enrico, Benedetto Gregorio, Sebastiano Guerrini, Iknos, Manuela Kessler, Riccardo Di Maio, Tommaso Macchiella, PoketMarty, Irene Di Rosa, Mario Rossi, Airina Santonocito, Seb47TV, Ioma Taani")
   )
 
   (blank)
@@ -1084,10 +1012,7 @@
     (string "Japanese")
   )
   (person
-    (name "111More1, あわしろいくや, 堀 風羽, よっちゃん, Timothy Goya, Ubuntu Jackson, Sugahara Masayuki,")
-  )
-  (person
-    (name "Nakano Ryo, Sumita \"tako44\" Sanshiro")
+    (name "111More1, あわしろいくや, 堀 風羽, よっちゃん, Timothy Goya, Ubuntu Jackson, Sugahara Masayuki, Nakano Ryo, Sumita \"tako44\" Sanshiro")
   )
 
   (blank)
@@ -1157,10 +1082,7 @@
     (string "Nepali")
   )
   (person
-    (name "Shalil Awaley, Manish Dangol, Prabin Gautam, Bansaj Pradhan,")
-  )
-  (person
-    (name "rajansilwal, sailendrafsf")
+    (name "Shalil Awaley, Manish Dangol, Prabin Gautam, Bansaj Pradhan, rajansilwal, sailendrafsf")
   )
 
   (blank)
@@ -1190,16 +1112,7 @@
     (string "Polish")
   )
   (person
-    (name "Arkadiusz Chojnicki, Seba D., dominik232, Tomasz Dądela, Alina Gobarov,")
-  )
-  (person
-    (name "Łukasz Hryniuk, Dominik Klementowski, Marcin Kocur, Simon Kornowski, Marcin Kralka,")
-  )
-  (person
-    (name "MarPiRK, mkkot, Rob PlayZ, Grzegorz Przybylski, Marcin S, Krzysiek Szeląg,")
-  )
-  (person
-    (name "Grzegorz Szymaszek, Paweł Talar, Ziemowit Zabawa")
+    (name "Arkadiusz Chojnicki, Seba D., dominik232, Tomasz Dądela, Alina Gobarov, Łukasz Hryniuk, Dominik Klementowski, Marcin Kocur, Simon Kornowski, Marcin Kralka, MarPiRK, mkkot, Rob PlayZ, Grzegorz Przybylski, Marcin S, Krzysiek Szeląg, Grzegorz Szymaszek, Paweł Talar, Ziemowit Zabawa")
   )
 
   (blank)
@@ -1209,19 +1122,7 @@
     (string "Portuguese (Brazilian)")
   )
   (person
-    (name "Fúlvio Alves, Anyon, Gabriel Arruda, Marcelo Bitencourt, Melo Everton,")
-  )
-  (person
-    (name "Thiago Corbari Feldhaus (Ninja Apps), Daniela Ferraz, Victor Gonçalves,")
-  )
-  (person
-    (name "Joel Gil Leon, MDK3, Jonatas L. Nogueira \"Jesusaves\",")
-  )
-  (person
-    (name "Krishnamurti Lelis Lima Vieira Nunes, Filipe Oliveira,")
-  )
-  (person
-    (name "Marcelo Paez, Rodrigo Piñero, Herval Ribeiro, Rui, Caio César Tavares")
+    (name "Fúlvio Alves, Anyon, Gabriel Arruda, Marcelo Bitencourt, Melo Everton, Thiago Corbari Feldhaus (Ninja Apps), Daniela Ferraz, Victor Gonçalves, Joel Gil Leon, MDK3, Jonatas L. Nogueira \"Jesusaves\", Krishnamurti Lelis Lima Vieira Nunes, Filipe Oliveira, Marcelo Paez, Rodrigo Piñero, Herval Ribeiro, Rui, Caio César Tavares")
   )
 
   (blank)
@@ -1231,13 +1132,7 @@
     (string "Portuguese (European)")
   )
   (person
-    (name "BlaCoiso, Hugo Carvalho, Ricardo Cruz, Daniela (Dani) Ferraz, João Frade, José Fryxell")
-  )
-  (person
-    (name "Jose Jorge (zecas), lecalam, Sérgio Lopes, Ian Rodríguez Lorenzo, Sérgio Marques,")
-  )
-  (person
-    (name "André Pinheiro, Joao Polonio, Rui")
+    (name "BlaCoiso, Hugo Carvalho, Ricardo Cruz, Daniela (Dani) Ferraz, João Frade, José Fryxell, Jose Jorge (zecas), lecalam, Sérgio Lopes, Ian Rodríguez Lorenzo, Sérgio Marques, André Pinheiro, Joao Polonio, Rui")
   )
 
   (blank)
@@ -1257,19 +1152,7 @@
     (string "Russian")
   )
   (person
-    (name "Dmitry \"starwars32\" Anikonov, Constantin Baranov,")
-  )
-  (person
-    (name "Kirill Kapralov, Artem Krosheninnikov, se luxxy, Евгений малянов,")
-  )
-  (person
-    (name "melikamp, Alexander Polyanski, Evgeny Satanovsky, Savsish, Simple88,")
-  )
-  (person
-    (name "Andrei Stepanov, Темак, Svetlana Tkachenko, Translator TRA, Deividas Tvarijonas,")
-  )
-  (person
-    (name "Roman M. Yagodin")
+    (name "Dmitry \"starwars32\" Anikonov, Constantin Baranov, Kirill Kapralov, Artem Krosheninnikov, se luxxy, Евгений малянов, melikamp, Alexander Polyanski, Evgeny Satanovsky, Savsish, Simple88, Andrei Stepanov, Темак, Svetlana Tkachenko, Translator TRA, Deividas Tvarijonas, Roman M. Yagodin")
   )
 
   (blank)
@@ -1309,24 +1192,8 @@
     (string "Spanish")
   )
   (person
-    (name "alexlikerock, Francisco B.G., William Beltrán,")
+    (name "alexlikerock, Francisco B.G., William Beltrán, Jacob Burroughs, G BR, Fernando Carmona, Tam Ezquerra, Franchulo, Germana, Kory Giles, juanda097, Joel Gil Leon, Jorge, Alejandro Moctezuma, Pedro Montaño, Diego J. Romero López, JUAN DAVID JARAMILLO ORTIZ, Diego Enmanuel Rosales Santander, Rami Slicer, Swyter, Josep Tomàs, Alejandro Torres, Juan José Trujillo, Ulices")
   )
-  (person
-    (name "Jacob Burroughs, G BR, Fernando Carmona, Tam Ezquerra, Franchulo,")
-  )
-  (person
-    (name "Germana, Kory Giles, juanda097, Joel Gil Leon, Jorge, Alejandro Moctezuma,")
-  )
-  (person
-    (name "Pedro Montaño, Diego J. Romero López, JUAN DAVID JARAMILLO ORTIZ,")
-  )
-  (person
-    (name "Diego Enmanuel Rosales Santander, Rami Slicer, Swyter, Josep Tomàs,")
-  )
-  (person
-    (name "Alejandro Torres, Juan José Trujillo, Ulices")
-  )
-
   (blank)
 
   (text
@@ -1354,15 +1221,8 @@
     (string "Swedish")
   )
   (person
-    (name "Kristoffer Grundström, Simon Kornowski, Anders Jonsson,")
+    (name "Kristoffer Grundström, Simon Kornowski, Anders Jonsson, Arvid Norlander, Karl Jonatan Nyberg, Daniel Nylander, Sebastian Rasmussen, theschitz")
   )
-  (person
-    (name "Arvid Norlander, Karl Jonatan Nyberg, Daniel Nylander,")
-  )
-  (person
-    (name "Sebastian Rasmussen, theschitz")
-  )
-
   (blank)
 
   (text
@@ -1390,10 +1250,7 @@
     (string "Turkish")
   )
   (person
-    (name "Tan Siret Akıncı, Big Brother, Erdy, faradundamarti, Alkım Kaçmaz, meczup, Mahmut Özcan,")
-  )
-  (person
-    (name "Emre Özkartal, Yusuf Özsoy, root, Sarper S, Erdoğan Şahin, Utku Tönel, yakup")
+    (name "Tan Siret Akıncı, Big Brother, Erdy, faradundamarti, Alkım Kaçmaz, meczup, Mahmut Özcan, Emre Özkartal, Yusuf Özsoy, root, Sarper S, Erdoğan Şahin, Utku Tönel, yakup")
   )
 
   (blank)
@@ -1403,10 +1260,7 @@
     (string "Ukrainian")
   )
   (person
-    (name "Asemif official, Eugene Loza, Max Lyashuk, Olexandr Nesterenko, Arvid Norlander, Ievgen Tkach,")
-  )
-  (person
-    (name "Eugen Uvin")
+    (name "Asemif official, Eugene Loza, Max Lyashuk, Olexandr Nesterenko, Arvid Norlander, Ievgen Tkach, Eugen Uvin")
   )
 
   (blank)
