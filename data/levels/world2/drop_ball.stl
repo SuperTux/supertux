@@ -217,7 +217,7 @@
       (glinting #f)
     )
     (music
-      (file "/music/forest/forest_midday_alt.music")
+      (file "/music/forest/forest3.music")
     )
     (scripttrigger
       (script "state.drop_secret <- (\"drop_secret\" in state) ? (state.drop_secret | SPECIALTILE_DIR_EAST) : SPECIALTILE_DIR_EAST;
@@ -501,9 +501,9 @@ Tux.trigger_sequence(\"endsequence\");")
       (script "pause_music(0);")
       (button #f)
       (width 128)
-      (height 160)
+      (height 32)
       (x 1216)
-      (y 1984)
+      (y 2096)
     )
     (secretarea
       (width 224)
@@ -518,7 +518,7 @@ Tux.trigger_sequence(\"endsequence\");")
     )
     (spawnpoint
       (name "tunnel2")
-      (x 1280)
+      (x 1264)
       (y 2048)
     )
     (tilemap
