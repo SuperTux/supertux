@@ -147,7 +147,7 @@ TextScroller::parse_root(const ReaderObject& root)
       }
 
       // Split text string lines into a vector
-      m_lines = InfoBoxLine::split(text, static_cast<float>(SCREEN_WIDTH) - 2.0f * LEFT_BORDER);
+      m_lines = InfoBoxLine::split(text, static_cast<float>(SCREEN_WIDTH) - 200.f);
     }
     else if (version == 2)
     {
@@ -164,6 +164,8 @@ TextScroller::parse_root(const ReaderObject& root)
 void
 TextScroller::parse_content(const ReaderCollection& collection)
 {
+  float item_max_width = static_cast<float>(SCREEN_WIDTH) - 200.f;
+
   for (const auto& item : collection.get_objects())
   {
     if (item.get_name() == "image")
@@ -178,27 +180,45 @@ TextScroller::parse_content(const ReaderCollection& collection)
 
       item.get_mapping().get("simple", simple, false);
 
-      if (simple) {
-        if (!item.get_mapping().get("name", name) || !item.get_mapping().get("info", info)) {
+      if (simple)
+      {
+        if (!item.get_mapping().get("name", name) || !item.get_mapping().get("info", info))
+        {
           throw std::runtime_error("Simple entry requires both name and info specified");
         }
 
-        if (item.get_mapping().get("image", image_file)) {
+        if (item.get_mapping().get("image", image_file))
+        {
           log_warning << "[" << collection.get_doc().get_filename() << "] Simple person entry shouldn't specify images" << std::endl;
         }
 
-        m_lines.emplace_back(new InfoBoxLine(' ', name + " (" + info + ")")); // NOLINT
-      } else {
-        if (item.get_mapping().get("name", name)) {
-          m_lines.emplace_back(new InfoBoxLine('\t', name));
+        auto text = name + " (" + info + ")";
+        for(const auto& line : InfoBoxLine::split(text, item_max_width))
+        {
+          m_lines.emplace_back(new InfoBoxLine(' ', line->get_text())); // NOLINT
+        }
+      }
+      else
+      {
+        if (item.get_mapping().get("name", name))
+        {
+          for(const auto& line : InfoBoxLine::split(name, item_max_width))
+          {
+            m_lines.emplace_back(new InfoBoxLine('\t', line->get_text()));
+          }
         }
 
-        if (item.get_mapping().get("image", image_file)) {
+        if (item.get_mapping().get("image", image_file))
+        {
           m_lines.emplace_back(new InfoBoxLine('!', image_file));
         }
 
-        if (item.get_mapping().get("info", info)) {
-          m_lines.emplace_back(new InfoBoxLine(' ', info));
+        if (item.get_mapping().get("info", info))
+        {
+          for (const auto& line : InfoBoxLine::split(info, item_max_width))
+          {
+            m_lines.emplace_back(new InfoBoxLine(' ', line->get_text()));
+          }
         }
       }
     }
@@ -221,27 +241,32 @@ TextScroller::parse_content(const ReaderCollection& collection)
     {
       std::string type, string;
 
-      if (!item.get_mapping().get("type", type)) {
+      if (!item.get_mapping().get("type", type))
+      {
         type = "normal";
       }
 
-      if (!item.get_mapping().get("string", string)) {
+      if (!item.get_mapping().get("string", string))
+      {
         throw std::runtime_error("Text entry requires a string");
       }
 
-      if (type == "normal")
-        m_lines.emplace_back(new InfoBoxLine('\t', string));
-      else if (type == "normal-left")
-        m_lines.emplace_back(new InfoBoxLine('#', string));
-      else if (type == "small")
-        m_lines.emplace_back(new InfoBoxLine(' ', string));
-      else if (type == "heading")
-        m_lines.emplace_back(new InfoBoxLine('-', string));
-      else if (type == "reference")
-        m_lines.emplace_back(new InfoBoxLine('*', string));
-      else {
-        log_warning << "[" << item.get_doc().get_filename() << "] Unknown text type '" << type << "'" << std::endl;
-        m_lines.emplace_back(new InfoBoxLine('\t', string));
+      for(const auto& line : InfoBoxLine::split(string, item_max_width))
+      {
+        if (type == "normal")
+          m_lines.emplace_back(new InfoBoxLine('\t', line->get_text()));
+        else if (type == "normal-left")
+          m_lines.emplace_back(new InfoBoxLine('#', line->get_text()));
+        else if (type == "small")
+          m_lines.emplace_back(new InfoBoxLine(' ', line->get_text()));
+        else if (type == "heading")
+          m_lines.emplace_back(new InfoBoxLine('-', line->get_text()));
+        else if (type == "reference")
+          m_lines.emplace_back(new InfoBoxLine('*', line->get_text()));
+        else {
+          log_warning << "[" << item.get_doc().get_filename() << "] Unknown text type '" << type << "'" << std::endl;
+          m_lines.emplace_back(new InfoBoxLine('\t', line->get_text()));
+        }
       }
     }
     else
