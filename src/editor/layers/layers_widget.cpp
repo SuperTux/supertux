@@ -200,17 +200,10 @@ EditorLayersWidget::on_mouse_button_down(const SDL_MouseButtonEvent& button)
   auto hovered_item = m_hovered_item;
   m_hovered_item = HoveredItem::NONE;
 
-  if (button.button == SDL_BUTTON_LEFT)
+  if (button.button == SDL_BUTTON_LEFT && hovered_item == HoveredItem::SECTOR)
   {
-    switch (hovered_item)
-    {
-      case HoveredItem::SECTOR:
-        MenuManager::instance().set_menu(MenuStorage::EDITOR_SECTORS_MENU);
-        return true;
-
-      default:
-        return false;
-      }
+    MenuManager::instance().set_menu(MenuStorage::EDITOR_SECTORS_MENU);
+    return true;
   }
 
   return false;
