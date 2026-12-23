@@ -207,7 +207,7 @@ EditorLayersWidget::on_mouse_button_down(const SDL_MouseButtonEvent& button)
       case HoveredItem::SECTOR:
         MenuManager::instance().set_menu(MenuStorage::EDITOR_SECTORS_MENU);
         return true;
-      
+
       default:
         return false;
       }
@@ -348,7 +348,7 @@ EditorLayersWidget::populate_layers_list_widget()
   int idx = 0;
   for (const auto &editor_layer : m_editor_layers)
   {
-    std::unique_ptr<MenuListItem> menu_item = 
+    std::unique_ptr<MenuListItem> menu_item =
       std::make_unique<LayersListItem>(this, editor_layer.get());
     m_layer_list_widget->add_item(idx, std::move(menu_item));
     idx++;
@@ -376,7 +376,7 @@ EditorLayersWidget::handle_layer_list_widget_refresh()
     return layer_item && layer_item->is_editing_layer_name();
   };
 
-  auto is_editing_layer_name = std::any_of(layer_items.begin(), layer_items.end(), 
+  auto is_editing_layer_name = std::any_of(layer_items.begin(), layer_items.end(),
                                 layer_name_editing_predicate);
 
   if (is_editing_layer_name)
@@ -419,7 +419,7 @@ EditorLayersWidget::select_initial_layer()
 
     if (last_selected_layer != nullptr && last_selected_layer->is_valid())
     {
-      set_selected_layer(last_selected_layer->get_game_object());
+      set_selected_layer(last_selected_layer);
       return;
     }
   }
@@ -479,7 +479,7 @@ EditorLayersWidget::add_layer(GameObject* object, bool execute_post_layer_add_ac
   recalculate_positions();
 }
 
-EditorLayer* 
+EditorLayer*
 EditorLayersWidget::get_layer_for_game_object(GameObject* object) const
 {
   auto is_layer_for_object = [object] (const std::unique_ptr<EditorLayer> &editor_layer)
@@ -502,7 +502,7 @@ void
 EditorLayersWidget::set_selected_layer(GameObject* object)
 {
   auto matching_layer = get_layer_for_game_object(object);
-  
+
   if (matching_layer == nullptr)
     return;
 
@@ -521,6 +521,8 @@ EditorLayersWidget::set_selected_layer(EditorLayer *layer)
 
   if (layer->is_tilemap())
   {
+    m_editor.set_editor_mode(EditorMode::TILE);
+
     auto tilemap = layer->get_tilemap();
     set_selected_tilemap(tilemap);
 
@@ -606,7 +608,7 @@ EditorLayersWidget::move_selected_layer_up()
   auto layer = get_selected_layer();
   if (layer == nullptr || !layer->is_user_modifiable())
     return;
-  
+
   auto previous_layer = get_previous_layer(layer);
   if (previous_layer == nullptr)
     return;
@@ -640,7 +642,7 @@ EditorLayersWidget::delete_selected_layer()
   auto layer = get_selected_layer();
   if (layer == nullptr || !layer->is_user_modifiable())
     return;
-  
+
   auto next_selected_layer = get_previous_layer(layer);
   if (next_selected_layer == nullptr) // no previous layer found, try next
     next_selected_layer = get_next_layer(layer);
@@ -696,7 +698,7 @@ EditorLayersWidget::set_mode(EditorMode mode)
     set_selected_layer(get_objects_layer());
     return;
   }
-  
+
   if (mode == EditorMode::TILE)
   {
     auto last_tilemap = get_selected_tilemap();

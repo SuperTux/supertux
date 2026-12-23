@@ -113,7 +113,7 @@ EditorToolboxWidget::set_mode(const EditorMode& editor_mode)
   {
     select_last_tile_group();
   }
-  
+
   update_mouse_icon();
 }
 
@@ -153,7 +153,7 @@ EditorToolboxWidget::prepare_object_group_dropdown()
   auto& object_groups = get_tilebox().get_object_info().m_groups;
 
   m_object_groups_dropdown->clear_items();
-  
+
   int i = 0;
   auto selected_object_group = -1;
   for (const auto &object_group : object_groups)
@@ -320,7 +320,7 @@ EditorToolboxWidget::on_mouse_button_up(const SDL_MouseButtonEvent& button)
   {
     return true;
   }
-  
+
   if (m_editor.get_editor_mode() == EditorMode::OBJECT &&
       m_object_groups_dropdown->on_mouse_button_up(button))
   {
@@ -557,7 +557,6 @@ EditorToolboxWidget::setup()
 void
 EditorToolboxWidget::select_tile_group(int id)
 {
-  m_editor.set_editor_mode(EditorMode::TILE);
   m_tilebox->select_tile_group(id);
   load_brushes_for_current_tilegroup();
   update_mouse_icon();
@@ -566,7 +565,6 @@ EditorToolboxWidget::select_tile_group(int id)
 void
 EditorToolboxWidget::select_object_group(int id)
 {
-  m_editor.set_editor_mode(EditorMode::OBJECT);
   m_tilebox->select_object_group(id);
   update_mouse_icon();
 }
@@ -604,7 +602,7 @@ EditorToolboxWidget::get_tileselect_draw_mode_icon() const
     case 0:
     default:
       return "images/engine/editor/select-mode0.png";
-    
+
     case 1:
       return "images/engine/editor/select-mode1.png";
 
@@ -624,7 +622,7 @@ EditorToolboxWidget::get_rubber_mode_icon() const
     case 0:
     default:
       return "images/engine/editor/rubber.png";
-    
+
     case 1:
       return "images/engine/editor/box-rubber.png";
 
@@ -696,7 +694,7 @@ EditorToolboxWidget::get_mouse_icon() const
       {
         return m_rubber.get();
       }
-      
+
       return m_input_mode.get();
     }
 
