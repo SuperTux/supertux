@@ -193,8 +193,8 @@ EditorToolbarWidget::set_mode(const EditorMode& editor_mode)
 {
   for(const auto& widget : m_widgets)
   {
-    widget->set_visible(editor_mode == EditorMode::OBJECT ? 
-      widget->get_visible_in_object_mode() : 
+    widget->set_visible(editor_mode == EditorMode::OBJECT ?
+      widget->get_visible_in_object_mode() :
       widget->get_visible_in_tile_mode());
   }
 
@@ -250,7 +250,7 @@ EditorToolbarWidget::create_open_button() const
     });
   };
   auto open_world_item = std::make_unique<MenuListItem>(_("Open world..."), open_world);
-  open_world_item->set_is_enabled_handler([editor_project]() { 
+  open_world_item->set_is_enabled_handler([editor_project]() {
     return !editor_project->is_worldmap();
   });
   menu_list->add_item(std::move(open_world_item));
@@ -263,7 +263,7 @@ EditorToolbarWidget::create_save_button() const
 {
   auto editor_project = m_editor.get_project();
 
-  auto save_level = [editor_project] { 
+  auto save_level = [editor_project] {
     editor_project->check_save_prerequisites([editor_project]() {
       MenuManager::instance().clear_menu_stack();
       editor_project->save_level();
@@ -273,7 +273,7 @@ EditorToolbarWidget::create_save_button() const
   auto save_button =
       std::make_unique<EditorToolbarButtonWidget>("images/engine/editor/save.png", save_level, _("Save level"));
   auto menu_list = save_button->get_menu_list();
-  
+
   auto save_level_item = std::make_unique<MenuListItem>(
     editor_project->is_worldmap() ? _("Save Worldmap") : _("Save Level"), save_level);
   save_level_item->set_keyboard_shortcut(_("Ctrl+S"));
@@ -281,13 +281,13 @@ EditorToolbarWidget::create_save_button() const
   menu_list->add_item(std::move(save_level_item));
 
   auto save_level_as = [editor_project]
-  { 
+  {
     editor_project->check_save_prerequisites([] {
       MenuManager::instance().set_menu(std::make_unique<EditorSaveAs>(true));
     });
   };
   auto save_level_as_item = std::make_unique<MenuListItem>(_("Save Level as..."), save_level_as);
-  save_level_as_item->set_is_enabled_handler([editor_project]() { 
+  save_level_as_item->set_is_enabled_handler([editor_project]() {
     return !editor_project->is_worldmap();
   });
   menu_list->add_item(std::move(save_level_as_item));
@@ -299,7 +299,7 @@ EditorToolbarWidget::create_save_button() const
     });
   };
   auto save_copy_item = std::make_unique<MenuListItem>(_("Save Copy..."), save_copy);
-  save_copy_item->set_is_enabled_handler([editor_project]() { 
+  save_copy_item->set_is_enabled_handler([editor_project]() {
     return !editor_project->is_worldmap() && !editor_project->is_temp_level();
   });
   menu_list->add_item(std::move(save_copy_item));
@@ -762,7 +762,7 @@ EditorToolbarWidget::set_undo_changes(const std::vector<GameObjectChangeSet>& ch
         history_manager->undo();
       }
     };
-   
+
     auto _change = change.changes.begin();
     auto label = _change->to_string();
     auto item = std::make_unique<MenuListItem>(label, callback);
@@ -791,7 +791,7 @@ EditorToolbarWidget::set_redo_changes(const std::vector<GameObjectChangeSet>& ch
         history_manager->redo();
       }
     };
-   
+
     auto _change = change.changes.begin();
     auto label = _change->to_string();
     auto item = std::make_unique<MenuListItem>(label, callback);

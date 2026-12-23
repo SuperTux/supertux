@@ -155,4 +155,5 @@ EditorToolbarZoomWidget::set_position(const Vector& position)
 
   auto control_rect = Rectf(position + Vector(4, 5), position + Vector(60, 25));
   m_control_textbox->set_rect(control_rect);
+  m_menu_list->recalculate_item_position_and_size();
 }
