@@ -341,11 +341,9 @@ EditorEventHandling::update_keyboard(const Controller& controller)
   auto properties_panel = editor->get_properties_panel();
   auto toolbar = editor->get_toolbar_widget();
   auto layers_widget = editor->get_layers_widget();
-  auto toolbox = editor->get_toolbox_widget();
 
   if (!editor->has_focus() || properties_panel->has_focus() ||
-      toolbar->has_focus() || layers_widget->has_focus() ||
-      toolbox->has_focus())
+      toolbar->has_focus() || layers_widget->has_focus())
     return;
 
   if (m_ctrl_pressed || m_alt_pressed || m_shift_pressed)
