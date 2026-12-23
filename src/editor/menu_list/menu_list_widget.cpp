@@ -42,7 +42,7 @@ MenuListWidget::~MenuListWidget()
 
 bool
 MenuListWidget::event(const SDL_Event& ev)
-{ 
+{
   bool event_handled = false;
   for (const auto &item : m_menu_items)
   {
@@ -107,7 +107,7 @@ MenuListWidget::on_mouse_button_up(const SDL_MouseButtonEvent &button)
 }
 
 bool
-MenuListWidget::on_mouse_button_down(const SDL_MouseButtonEvent &button) 
+MenuListWidget::on_mouse_button_down(const SDL_MouseButtonEvent &button)
 {
   if (!has_mouse_focus())
     return false;
@@ -171,7 +171,7 @@ void
 MenuListWidget::recalculate_item_position_and_size(const Vector& position, bool anchor_bottom)
 {
   int i = 0;
-  float max_item_width;
+  float max_item_width = 200.f;
   float total_menu_height;
   auto menu_position = position;
 
@@ -180,11 +180,7 @@ MenuListWidget::recalculate_item_position_and_size(const Vector& position, bool 
     auto item_pos = menu_position + Vector(0, total_menu_height);
     auto item_size = item->get_size();
 
-    if (item_size.width > 200.f)
-      item_size.width = 200.f;
-
-    if (item_size.width > max_item_width)
-      max_item_width = item_size.width;
+    item_size.width = max_item_width;
 
     total_menu_height += item_size.height;
     auto rect = Rectf(item_pos, item_size);
@@ -197,7 +193,7 @@ MenuListWidget::recalculate_item_position_and_size(const Vector& position, bool 
   {
     auto item_rect = item->get_rect();
     item_rect.set_width(max_item_width);
-    
+
     item->set_rect(item_rect);
     item->set_size(item_rect.get_size());
   }
