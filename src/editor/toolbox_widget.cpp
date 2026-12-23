@@ -224,28 +224,35 @@ EditorToolboxWidget::load_brushes_from_file()
     return;
   }
 
-  auto brushes_document = ReaderDocument::from_file("editor_brushes");
-  auto brushes_root = brushes_document.get_root();
-
-  if (brushes_root.get_name() != "supertux-editor-brushes")
+  try
   {
-    log_warning << "editor_brushes file is not a valid supertux editor brush definition" << std::endl;
-    return;
+    auto brushes_document = ReaderDocument::from_file("editor_brushes");
+    auto brushes_root = brushes_document.get_root();
+
+    if (brushes_root.get_name() != "supertux-editor-brushes")
+    {
+      log_warning << "editor_brushes file is not a valid supertux editor brush definition" << std::endl;
+      return;
+    }
+
+    auto brush_definitions = brushes_root.get_collection();
+    for (const auto& brush : brush_definitions.get_objects())
+    {
+      auto brush_definition = brush.get_mapping();
+      auto editor_brush = std::make_unique<EditorBrush>();
+
+      brush_definition.get("name", editor_brush->m_name);
+      brush_definition.get("tilegroup_id", editor_brush->m_tilegroup_id);
+      brush_definition.get("width", editor_brush->m_width);
+      brush_definition.get("height", editor_brush->m_height);
+      brush_definition.get("tiles", editor_brush->m_tiles);
+
+      m_brushes.push_back(std::move(editor_brush));
+    }
   }
-
-  auto brush_definitions = brushes_root.get_collection();
-  for (const auto& brush : brush_definitions.get_objects())
+  catch(std::exception& ex)
   {
-    auto brush_definition = brush.get_mapping();
-    auto editor_brush = std::make_unique<EditorBrush>();
-
-    brush_definition.get("name", editor_brush->m_name);
-    brush_definition.get("tilegroup_id", editor_brush->m_tilegroup_id);
-    brush_definition.get("width", editor_brush->m_width);
-    brush_definition.get("height", editor_brush->m_height);
-    brush_definition.get("tiles", editor_brush->m_tiles);
-
-    m_brushes.push_back(std::move(editor_brush));
+    log_warning << "Error loading brush definitions: " << ex.what() << std::endl;
   }
 }
 
