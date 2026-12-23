@@ -536,6 +536,10 @@ EditorLayersWidget::set_selected_layer(EditorLayer *layer)
       editor_camera->center_on(tilemap_box.get_middle());
     }
   }
+  else if (layer->get_game_object() == get_objects_layer())
+  {
+    m_editor.set_editor_mode(EditorMode::OBJECT);
+  }
 
   m_editor.set_selected_object(layer->get_game_object());
 
