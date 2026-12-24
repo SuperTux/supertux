@@ -4,7 +4,7 @@ uniform sampler2D diffuse_texture;
 uniform sampler2D displacement_texture;
 uniform sampler2D framebuffer_texture;
 uniform mat3 fragcoord2uv;
-uniform float backbuffer;
+uniform bool backbuffer;
 uniform float game_time;
 uniform vec2 animate;
 uniform vec2 displacement_animate;
@@ -20,7 +20,7 @@ const float TAU = radians(360);
 
 void main(void)
 {
-  if (backbuffer == 0.0 || !is_displacement || blur != 0.0)
+  if (!backbuffer || !is_displacement || blur != 0.0)
   {
     vec4 color = diffuse_var * texture(diffuse_texture, texcoord_var.st + (animate * game_time));
     if (blur != 0.0)
@@ -48,7 +48,7 @@ void main(void)
       fragColor = color;
     }
   }
-  else if (is_displacement)
+  else
   {
     vec4 pixel = texture(displacement_texture, texcoord_var.st + (displacement_animate * game_time));
     vec2 displacement = (pixel.rg - vec2(0.5, 0.5)) * 255;
