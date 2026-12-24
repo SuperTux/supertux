@@ -17,6 +17,8 @@
 #include "util/file_system.hpp"
 #include "supertux/globals.hpp"
 
+#include <config.h>
+
 #include <physfs.h>
 #include <filesystem>
 #include <iostream>
@@ -38,7 +40,7 @@
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
 #include <emscripten/html5.h>
-#else
+#elif defined(HAVE_CURL)
 #include <curl/curl.h>
 #endif
 
