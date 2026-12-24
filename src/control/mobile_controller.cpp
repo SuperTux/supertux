@@ -205,6 +205,11 @@ MobileController::update()
   {
     activate_widget_at_pos(x, y);
   }
+  // There is only one pointer: jump while it holds a direction button
+  if ((buttons & SDL_BUTTON_RMASK) != 0)
+  {
+    m_input.set(CONTROL_INT(JUMP));
+  }
 
   for (auto& i : m_fingers)
   {

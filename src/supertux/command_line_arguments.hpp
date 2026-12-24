@@ -56,6 +56,7 @@ public:
 
   std::optional<bool> use_fullscreen;
   std::optional<VideoSystem::Enum> video;
+  std::optional<bool> mobile_controls;
   // std::optional<bool> try_vsync;
   std::optional<bool> show_fps;
   std::optional<bool> show_player_pos;
