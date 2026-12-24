@@ -3018,6 +3018,28 @@ Player::ungrab_object(GameObject* gameobject)
 }
 
 void
+Player::throw_grabbed_object_backward()
+{
+  if (!m_grabbed_object)
+    return;
+
+  auto moving_object = dynamic_cast<MovingObject*>(m_grabbed_object);
+  if (!moving_object)
+    return;
+
+  Direction original_dir = m_dir;
+  m_dir = (m_dir == Direction::LEFT) ? Direction::RIGHT : Direction::LEFT;
+  
+  m_grabbed_object->ungrab(*this, Direction::UP);
+  
+  m_dir = original_dir;
+  
+  moving_object->del_remove_listener(m_grabbed_object_remove_listener.get());
+  m_grabbed_object = nullptr;
+  m_released_object = true;
+}
+
+void
 Player::next_target()
 {
   const auto& players = Sector::get().get_players();
