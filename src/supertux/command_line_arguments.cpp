@@ -37,6 +37,7 @@ CommandLineArguments::CommandLineArguments() :
   aspect_size(),
   use_fullscreen(),
   video(),
+  mobile_controls(),
   show_fps(),
   show_player_pos(),
   sound_enabled(),
@@ -107,6 +108,7 @@ CommandLineArguments::print_help(const char* arg0) const
     << _("  -a, --aspect WIDTH:HEIGHT    Run SuperTux with given aspect ratio") << "\n"
     << _("  -d, --default                Reset video settings to default values") << "\n"
     << _("  --renderer RENDERER          Use sdl, opengl, or auto to render") << "\n"
+    << _("  --mobile-controls            Show on-screen buttons, for touchscreen and mouse") << "\n"
     << "\n"
     << _("Audio Options:") << "\n"
     << _("  --disable-sound              Disable sound effects") << "\n"
@@ -285,6 +287,10 @@ CommandLineArguments::parse_args(int argc, char** argv)
         video = VideoSystem::get_video_system(argv[i]);
       }
     }
+    else if (arg == "--mobile-controls")
+    {
+      mobile_controls = true;
+    }
     else if (arg == "--show-fps")
     {
       show_fps = true;
@@ -402,6 +408,7 @@ CommandLineArguments::merge_into(Config& config)
   merge_option(aspect_size)
   merge_option(use_fullscreen)
   merge_option(video)
+  merge_option(mobile_controls)
   merge_option(show_fps)
   merge_option(show_player_pos)
   merge_option(sound_enabled)
