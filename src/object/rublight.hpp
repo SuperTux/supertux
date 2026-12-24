@@ -48,8 +48,9 @@ private:
   SpritePtr light;
 
   Color color;
-  float fading_speed;
+  float fading_time;
   float strength_multiplier;
+  float old_speed; 
 
 private:
   void rub(float strength);
