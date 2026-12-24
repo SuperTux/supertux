@@ -118,6 +118,7 @@ Compositor::render()
                                       static_cast<float>(texture->get_image_height()));
         req_var.dstrects.emplace_back(Vector(0.0f, 0.0f), lightmap.get_logical_size());
         req_var.angles.emplace_back(0.0f);
+        req_var.flips.emplace_back(NO_FLIP);
 
         req_var.texture = texture.get();
         req_var.color = Color::WHITE;

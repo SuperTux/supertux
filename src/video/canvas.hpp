@@ -47,7 +47,7 @@ public:
 public:
   Canvas(DrawingContext& context, obstack& obst);
   ~Canvas();
-  
+
   void draw_surface(const SurfacePtr& surface, const Vector& position, int layer);
   void draw_surface(const SurfacePtr& surface, const Vector& position, float angle, const Color& color, const Blend& blend,
                     int layer);
@@ -66,6 +66,12 @@ public:
                           std::vector<float> angles,
                           const Color& color,
                           int layer);
+  void draw_surfaces_batch(std::vector<SurfacePtr> surfaces,
+                           std::vector<Rectf> srcrects,
+                           std::vector<Rectf> dstrects,
+                           std::vector<float> angles,
+                           const Color& color,
+                           int layer);
   Rectf draw_text(const FontPtr& font, const std::string& text,
                   const Vector& position, FontAlignment alignment, int layer, const Color& color = Color(1.0,1.0,1.0));
   /** Draw text to the center of the screen */
@@ -98,7 +104,7 @@ public:
 
   void clear();
   void render(Renderer& renderer, Filter filter);
-  
+
   void set_blur(int blur) { m_blur = blur; }
 
   inline DrawingContext& get_context() { return m_context; }
