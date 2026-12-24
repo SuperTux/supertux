@@ -3081,10 +3081,10 @@
       512 512 512 512
     )
     (images
-      "tiles/liquid/trans-0.png"
-      "tiles/liquid/trans-1.png"
-      "tiles/liquid/trans-2.png"
-      "tiles/liquid/trans-3.png"
+      "tiles/liquid/waterfall-0.png"
+      "tiles/liquid/waterfall-1.png"
+      "tiles/liquid/waterfall-2.png"
+      "tiles/liquid/waterfall-3.png"
     )
     (fps 10)
   )
@@ -3096,10 +3096,10 @@
       197 198 199
     )
     (images
-      "tiles/liquid/foam-0.png"
-      "tiles/liquid/foam-1.png"
-      "tiles/liquid/foam-2.png"
-      "tiles/liquid/foam-3.png"
+      "tiles/liquid/waterfall_foam-0.png"
+      "tiles/liquid/waterfall_foam-1.png"
+      "tiles/liquid/waterfall_foam-2.png"
+      "tiles/liquid/waterfall_foam-3.png"
     )
     (attributes
       512 0   512
@@ -5016,22 +5016,22 @@
       512 512 512 512
     )
     (images
-      (surface (diffuse-texture (file "tiles/liquid/antarctic-1.png"))
-              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
-      (surface (diffuse-texture (file "tiles/liquid/antarctic-2.png"))
-              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
-      (surface (diffuse-texture (file "tiles/liquid/antarctic-3.png"))
-              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
-      (surface (diffuse-texture (file "tiles/liquid/antarctic-4.png"))
-              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
-      (surface (diffuse-texture (file "tiles/liquid/antarctic-5.png"))
-              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
-      (surface (diffuse-texture (file "tiles/liquid/antarctic-6.png"))
-              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
-      (surface (diffuse-texture (file "tiles/liquid/antarctic-7.png"))
-              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
-      (surface (diffuse-texture (file "tiles/liquid/antarctic-8.png"))
-              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/water-0.png"))
+              (displacement-texture (file "tiles/liquid/water_displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/water-1.png"))
+              (displacement-texture (file "tiles/liquid/water_displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/water-2.png"))
+              (displacement-texture (file "tiles/liquid/water_displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/water-3.png"))
+              (displacement-texture (file "tiles/liquid/water_displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/water-4.png"))
+              (displacement-texture (file "tiles/liquid/water_displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/water-5.png"))
+              (displacement-texture (file "tiles/liquid/water_displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/water-6.png"))
+              (displacement-texture (file "tiles/liquid/water_displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/water-7.png"))
+              (displacement-texture (file "tiles/liquid/water_displacement.png")))
     )
     (fps 16)
   )
@@ -5039,7 +5039,7 @@
   (tile
     (id 2020)
     (images
-      "tiles/liquid/antarctic.png")
+      "tiles/liquid/water.png")
     (water #t)
     )
 
@@ -5077,6 +5077,7 @@
       3584 3584 3584 3584
     )
     (images
+      "tiles/liquid/lava-0.png"
       "tiles/liquid/lava-1.png"
       "tiles/liquid/lava-2.png"
       "tiles/liquid/lava-3.png"
@@ -5084,7 +5085,6 @@
       "tiles/liquid/lava-5.png"
       "tiles/liquid/lava-6.png"
       "tiles/liquid/lava-7.png"
-      "tiles/liquid/lava-8.png"
     )
     (fps 16)
   )
@@ -6962,8 +6962,8 @@
     (width 4)(height 1)
     (fps 16)
     (images
-      "tiles/liquid/antarctic-1a.png"
-      "tiles/liquid/antarctic-1b.png"
+      "tiles/liquid/water_electrified-0.png"
+      "tiles/liquid/water_electrified-1.png"
     )
     (ids
       3873 3874 3875 3876
@@ -6977,8 +6977,8 @@
     (width 1)(height 1)
     (fps 16)
     (images
-      "tiles/liquid/antarctic-1c.png"
-      "tiles/liquid/antarctic-1d.png"
+      "tiles/liquid/water_electrified-2.png"
+      "tiles/liquid/water_electrified-3.png"
     )
     (ids
       3877
