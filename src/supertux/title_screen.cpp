@@ -20,7 +20,9 @@
 
 #include <version.h>
 #include <config.h>
+#include "audio/sound_manager.hpp"
 #include "math/util.hpp"
+#include "gui/dialog.hpp"
 #include "gui/menu_manager.hpp"
 #include "object/camera.hpp"
 #include "object/music_object.hpp"
@@ -84,8 +86,22 @@ TitleScreen::setup()
   }
 
   refresh_level();
-  MenuManager::instance().set_menu(MenuStorage::MAIN_MENU);
-  ScreenManager::current()->set_screen_fade(std::make_unique<FadeToBlack>(FadeToBlack::FADEIN, 0.25f));
+  if (g_benchmark)
+  {
+    // Not a passive dialog so it shows up in the center.
+    auto dialog = std::make_unique<Dialog>(/*passive=*/false);
+    dialog->set_text(_(
+      "Benchmark running.\nSuperTux will exit when done.\nResults will be in standard output."));
+    dialog->clear_buttons();
+    dialog->add_button(_("Please wait"));
+    MenuManager::instance().set_dialog(std::move(dialog));
+  }
+  else
+  {
+    MenuManager::instance().set_menu(MenuStorage::MAIN_MENU);
+    ScreenManager::current()->set_screen_fade(
+      std::make_unique<FadeToBlack>(FadeToBlack::FADEIN, 0.25f));
+  }
 
   m_fully_initialized = true;
 }
@@ -172,6 +188,8 @@ TitleScreen::refresh_level()
 void
 TitleScreen::setup_sector(Sector& sector)
 {
+  benchmark_start_timing();
+
   auto& music = sector.get_singleton_by_type<MusicObject>();
   music.resume_music(true);
 
@@ -232,13 +250,15 @@ TitleScreen::update(float dt_sec, const Controller& controller)
   update_level(dt_sec);
 
   // Re-open main menu, if it was closed
-  if (!MenuManager::instance().is_active() && !ScreenManager::current()->has_pending_fadeout())
+  if (!g_benchmark && !MenuManager::instance().is_active() && !ScreenManager::current()->has_pending_fadeout())
     MenuManager::instance().set_menu(MenuStorage::MAIN_MENU);
 }
 
 void
 TitleScreen::update_level(float dt_sec)
 {
+  benchmark_add_frame();
+
   using RaycastResult = CollisionSystem::RaycastResult;
 
   Sector& sector = m_titlesession->get_current_sector();
@@ -247,6 +267,7 @@ TitleScreen::update_level(float dt_sec)
   // Restart level if Tux is dying
   if (player.is_dying())
   {
+    benchmark_report_timing();
     m_titlesession->restart_level(true, true);
     setup_sector(m_titlesession->get_current_sector());
     return;
@@ -289,6 +310,7 @@ TitleScreen::update_level(float dt_sec)
   // Wrap around at the end of the level back to the beginning
   if (sector.get_width() - 320.f < player.get_pos().x)
   {
+    benchmark_report_timing();
     sector.activate(DEFAULT_SECTOR_NAME);
     sector.get_camera().reset(player.get_pos());
   }
@@ -316,4 +338,103 @@ TitleScreen::get_status() const
   IntegrationStatus status;
   status.m_details.push_back("In main menu");
   return status;
+}
+
+void TitleScreen::benchmark_start_timing()
+{
+  if (!g_benchmark)
+  {
+    return;
+  }
+
+  // At the start of the game, stuff is loaded etc. - discard those frames.
+  // A good assumption should be that after the first game second all is done.
+  m_benchmark_discardframes = int(LOGICAL_FPS);
+
+  m_benchmark_frametimes_ns.clear();
+}
+
+void TitleScreen::benchmark_add_frame()
+{
+  if (!g_benchmark)
+  {
+    return;
+  }
+  int64_t ns = ScreenManager::current()->get_last_frame_ns();
+  if (ns >= 0)
+  {
+    if (m_benchmark_discardframes > 0)
+      --m_benchmark_discardframes;
+    else
+      m_benchmark_frametimes_ns.push_back(ns);
+  }
+}
+
+void TitleScreen::benchmark_report_timing()
+{
+  if (!g_benchmark)
+  {
+    return;
+  }
+
+  size_t n = m_benchmark_frametimes_ns.size();
+  if (n > 0)
+  {
+    int64_t avg = 0;
+    for (const auto ns : m_benchmark_frametimes_ns)
+    {
+      avg += ns;
+    }
+    avg = (avg * 2 + n) / (2 * n);
+    std::sort(m_benchmark_frametimes_ns.begin(),
+              m_benchmark_frametimes_ns.end());
+
+    auto quantile = [&](double q) {
+      double fpos = q * (n - 1);
+      size_t pos = std::min(size_t(floor(fpos)), n - 1);
+      if (pos == n - 1)
+      {
+        return m_benchmark_frametimes_ns[pos];
+      }
+      double p = std::max(0.0, std::min(fpos - pos, 1.0));
+      return m_benchmark_frametimes_ns[pos] +
+             std::lround((m_benchmark_frametimes_ns[pos + 1] -
+                          m_benchmark_frametimes_ns[pos]) *
+                         p);
+    };
+
+    int64_t max = m_benchmark_frametimes_ns.front();
+    int64_t p50 = quantile(0.5);
+    int64_t p10 = quantile(0.9);
+    int64_t p5 = quantile(0.95);
+    int64_t p1 = quantile(0.99);
+    int64_t p05 = quantile(0.995);
+    int64_t p01 = quantile(0.999);
+    int64_t min = m_benchmark_frametimes_ns.back();
+
+    size_t badframes =
+      m_benchmark_frametimes_ns.end() -
+      std::upper_bound(m_benchmark_frametimes_ns.begin(),
+                       m_benchmark_frametimes_ns.end(), 1.e9 / LOGICAL_FPS);
+
+    auto fps = [](int64_t dt) { return 1.e9 / dt; };
+    std::cout << "Benchmark result: " << n << " frames at " //
+              << fps(avg) << "fps avg, " //
+              << fps(min) << "fps min, " //
+              << fps(p01) << "fps p0.1, " //
+              << fps(p05) << "fps p0.5, " //
+              << fps(p1) << "fps p1, " //
+              << fps(p5) << "fps p5, " //
+              << fps(p10) << "fps p10, " //
+              << fps(p50) << "fps median, " //
+              << fps(max) << "fps max, " //
+              << (badframes * 100.0 / n) << "% slow frames" << std::endl;
+  }
+
+  // This is the same as `MNID_QUITMAINMENU`.
+  // Is there really no better way?
+  MenuManager::instance().clear_menu_stack();
+  ScreenManager::current()->quit(
+    std::unique_ptr<ScreenFade>(new FadeToBlack(FadeToBlack::FADEOUT, 0.25f)));
+  SoundManager::current()->stop_music(0.25);
 }

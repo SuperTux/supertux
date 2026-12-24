@@ -51,7 +51,8 @@ CommandLineArguments::CommandLineArguments() :
   repository_url(),
   editor(),
   resave(),
-  log_tinygettext(false)
+  log_tinygettext(false),
+  benchmark(false)
 {
 }
 
@@ -99,6 +100,7 @@ CommandLineArguments::print_help(const char* arg0) const
     << _("  --log-tinygettext            Show tinygettext logs") << "\n"
     << _("  --print-datadir              Print SuperTux's primary data directory.") << "\n"
     << _("  --acknowledgements           Print the licenses of libraries used by SuperTux.") << "\n"
+    << _("  --benchmark                  Run a simple benchmark.") << "\n"
     << "\n"
     << _("Video Options:") << "\n"
     << _("  -f, --fullscreen             Run in fullscreen mode") << "\n"
@@ -185,6 +187,10 @@ CommandLineArguments::parse_args(int argc, char** argv)
     else if (arg == "--log-tinygettext")
     {
       log_tinygettext = true;
+    }
+    else if (arg == "--benchmark")
+    {
+      benchmark = true;
     }
     else if (arg == "--datadir")
     {
