@@ -2519,7 +2519,7 @@
 
   (tile
     (id 75)
-    (images "tiles/water/deprecated/water.png")
+    (images "tiles/liquid/deprecated/water.png")
     (water #t)
     (deprecated #t)
   )
@@ -2527,9 +2527,9 @@
   (tile
     (id 76)
     (images
-      "tiles/water/deprecated/waves-0.png"
-      "tiles/water/deprecated/waves-1.png"
-      "tiles/water/deprecated/waves-2.png"
+      "tiles/liquid/deprecated/waves-0.png"
+      "tiles/liquid/deprecated/waves-1.png"
+      "tiles/liquid/deprecated/waves-2.png"
     )
     (water #t)
     (fps 10)
@@ -3037,10 +3037,10 @@
   (tile
     (id 173)
     (images
-      "tiles/lava/deprecated/lava1-1.png"
-      "tiles/lava/deprecated/lava1-2.png"
-      "tiles/lava/deprecated/lava1-3.png"
-      "tiles/lava/deprecated/lava1-4.png"
+      "tiles/liquid/deprecated/lava1-1.png"
+      "tiles/liquid/deprecated/lava1-2.png"
+      "tiles/liquid/deprecated/lava1-3.png"
+      "tiles/liquid/deprecated/lava1-4.png"
     )
     (water #t)
     (hurts #t)
@@ -3052,10 +3052,10 @@
   (tile
     (id 174)
     (images
-      "tiles/lava/deprecated/lava2-1.png"
-      "tiles/lava/deprecated/lava2-2.png"
-      "tiles/lava/deprecated/lava2-3.png"
-      "tiles/lava/deprecated/lava2-4.png"
+      "tiles/liquid/deprecated/lava2-1.png"
+      "tiles/liquid/deprecated/lava2-2.png"
+      "tiles/liquid/deprecated/lava2-3.png"
+      "tiles/liquid/deprecated/lava2-4.png"
     )
     (water #t)
     (hurts #t)
@@ -3081,10 +3081,10 @@
       512 512 512 512
     )
     (images
-      "tiles/waterfall/trans-0.png"
-      "tiles/waterfall/trans-1.png"
-      "tiles/waterfall/trans-2.png"
-      "tiles/waterfall/trans-3.png"
+      "tiles/liquid/trans-0.png"
+      "tiles/liquid/trans-1.png"
+      "tiles/liquid/trans-2.png"
+      "tiles/liquid/trans-3.png"
     )
     (fps 10)
   )
@@ -3096,10 +3096,10 @@
       197 198 199
     )
     (images
-      "tiles/waterfall/foam-0.png"
-      "tiles/waterfall/foam-1.png"
-      "tiles/waterfall/foam-2.png"
-      "tiles/waterfall/foam-3.png"
+      "tiles/liquid/foam-0.png"
+      "tiles/liquid/foam-1.png"
+      "tiles/liquid/foam-2.png"
+      "tiles/liquid/foam-3.png"
     )
     (attributes
       512 0   512
@@ -3111,7 +3111,7 @@
 
   (tile
     (id 200)
-    (images "tiles/water/deprecated/water-trans.png")
+    (images "tiles/liquid/deprecated/water-trans.png")
     (water #t)
     (deprecated #t)
   )
@@ -3119,9 +3119,9 @@
   (tile
     (id 201)
     (images
-      "tiles/water/deprecated/waves-trans-0.png"
-      "tiles/water/deprecated/waves-trans-1.png"
-      "tiles/water/deprecated/waves-trans-2.png"
+      "tiles/liquid/deprecated/waves-trans-0.png"
+      "tiles/liquid/deprecated/waves-trans-1.png"
+      "tiles/liquid/deprecated/waves-trans-2.png"
     )
     (water #t)
     (fps 10)
@@ -3171,10 +3171,10 @@
       512 512 512 512
     )
     (images
-      "tiles/waterfall/deprecated/waterfall-0.png"
-      "tiles/waterfall/deprecated/waterfall-1.png"
-      "tiles/waterfall/deprecated/waterfall-2.png"
-      "tiles/waterfall/deprecated/waterfall-3.png"
+      "tiles/liquid/deprecated/waterfall-0.png"
+      "tiles/liquid/deprecated/waterfall-1.png"
+      "tiles/liquid/deprecated/waterfall-2.png"
+      "tiles/liquid/deprecated/waterfall-3.png"
     )
     (fps 10)
     (deprecated #t)
@@ -4000,8 +4000,8 @@
   (tile
     (id 1421)
     (images
-      "tiles/water/deprecated/electrified-0.png"
-      "tiles/water/deprecated/electrified-1.png"
+      "tiles/liquid/deprecated/electrified-0.png"
+      "tiles/liquid/deprecated/electrified-1.png"
     )
     (fps 10)
     (hurts #t)
@@ -4012,8 +4012,8 @@
   (tile
     (id 1422)
     (images
-      "tiles/water/deprecated/electrified_waves-0.png"
-      "tiles/water/deprecated/electrified_waves-1.png"
+      "tiles/liquid/deprecated/electrified_waves-0.png"
+      "tiles/liquid/deprecated/electrified_waves-1.png"
     )
     (fps 10)
     (hurts #t)
@@ -4279,10 +4279,10 @@
   (tile
     (id 1700)
     (images
-      "tiles/lava/deprecated/zone/body-1-1.png"
-      "tiles/lava/deprecated/zone/body-1-2.png"
-      "tiles/lava/deprecated/zone/body-1-3.png"
-      "tiles/lava/deprecated/zone/body-1-4.png")
+      "tiles/liquid/deprecated/zone/body-1-1.png"
+      "tiles/liquid/deprecated/zone/body-1-2.png"
+      "tiles/liquid/deprecated/zone/body-1-3.png"
+      "tiles/liquid/deprecated/zone/body-1-4.png")
     (water #t)
     (hurts #t)
     (fire #t)
@@ -4294,10 +4294,10 @@
   (tile
     (id 1701)
     (images
-      "tiles/lava/deprecated/zone/edge-1-1.png"
-      "tiles/lava/deprecated/zone/edge-1-2.png"
-      "tiles/lava/deprecated/zone/edge-1-3.png"
-      "tiles/lava/deprecated/zone/edge-1-4.png")
+      "tiles/liquid/deprecated/zone/edge-1-1.png"
+      "tiles/liquid/deprecated/zone/edge-1-2.png"
+      "tiles/liquid/deprecated/zone/edge-1-3.png"
+      "tiles/liquid/deprecated/zone/edge-1-4.png")
     (water #t)
     (hurts #t)
     (fire #t)
@@ -4309,14 +4309,14 @@
   (tile
     (id 1702)
     (images
-      "tiles/lava/deprecated/zone/bubble-1-1.png"
-      "tiles/lava/deprecated/zone/bubble-1-2.png"
-      "tiles/lava/deprecated/zone/bubble-1-3.png"
-      "tiles/lava/deprecated/zone/bubble-1-4.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png")
+      "tiles/liquid/deprecated/zone/bubble-1-1.png"
+      "tiles/liquid/deprecated/zone/bubble-1-2.png"
+      "tiles/liquid/deprecated/zone/bubble-1-3.png"
+      "tiles/liquid/deprecated/zone/bubble-1-4.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png")
     (hurts #t)
     (fire #t)
     (solid #f)
@@ -4327,14 +4327,14 @@
   (tile
     (id 1703)
     (images
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/bubble-in-1-1.png"
-      "tiles/lava/deprecated/zone/bubble-in-1-2.png"
-      "tiles/lava/deprecated/zone/bubble-in-1-3.png"
-      "tiles/lava/deprecated/zone/bubble-in-1-4.png")
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/bubble-in-1-1.png"
+      "tiles/liquid/deprecated/zone/bubble-in-1-2.png"
+      "tiles/liquid/deprecated/zone/bubble-in-1-3.png"
+      "tiles/liquid/deprecated/zone/bubble-in-1-4.png")
     (fire #t)
     (solid #f)
     (fps 8)
@@ -4344,14 +4344,14 @@
   (tile
     (id 1704)
     (images
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/bubble-out-1-1.png"
-      "tiles/lava/deprecated/zone/bubble-out-1-2.png"
-      "tiles/lava/deprecated/zone/bubble-out-1-3.png"
-      "tiles/lava/deprecated/zone/bubble-out-1-4.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/bubble-out-1-1.png"
+      "tiles/liquid/deprecated/zone/bubble-out-1-2.png"
+      "tiles/liquid/deprecated/zone/bubble-out-1-3.png"
+      "tiles/liquid/deprecated/zone/bubble-out-1-4.png"
     )
     (fire #t)
     (solid #f)
@@ -4362,10 +4362,10 @@
   (tile
     (id 1705)
     (images
-      "tiles/lava/deprecated/zone/body-2-1.png"
-      "tiles/lava/deprecated/zone/body-2-2.png"
-      "tiles/lava/deprecated/zone/body-2-3.png"
-      "tiles/lava/deprecated/zone/body-2-4.png"
+      "tiles/liquid/deprecated/zone/body-2-1.png"
+      "tiles/liquid/deprecated/zone/body-2-2.png"
+      "tiles/liquid/deprecated/zone/body-2-3.png"
+      "tiles/liquid/deprecated/zone/body-2-4.png"
     )
     (water #t)
     (hurts #t)
@@ -4378,10 +4378,10 @@
   (tile
     (id 1706)
     (images
-      "tiles/lava/deprecated/zone/body-bottom-1-1.png"
-      "tiles/lava/deprecated/zone/body-bottom-1-2.png"
-      "tiles/lava/deprecated/zone/body-bottom-1-3.png"
-      "tiles/lava/deprecated/zone/body-bottom-1-4.png"
+      "tiles/liquid/deprecated/zone/body-bottom-1-1.png"
+      "tiles/liquid/deprecated/zone/body-bottom-1-2.png"
+      "tiles/liquid/deprecated/zone/body-bottom-1-3.png"
+      "tiles/liquid/deprecated/zone/body-bottom-1-4.png"
     )
     (water #t)
     (hurts #t)
@@ -4394,10 +4394,10 @@
   (tile
     (id 1707)
     (images
-      "tiles/lava/deprecated/zone/edge-right-1-1.png"
-      "tiles/lava/deprecated/zone/edge-right-1-2.png"
-      "tiles/lava/deprecated/zone/edge-right-1-3.png"
-      "tiles/lava/deprecated/zone/edge-right-1-4.png"
+      "tiles/liquid/deprecated/zone/edge-right-1-1.png"
+      "tiles/liquid/deprecated/zone/edge-right-1-2.png"
+      "tiles/liquid/deprecated/zone/edge-right-1-3.png"
+      "tiles/liquid/deprecated/zone/edge-right-1-4.png"
     )
     (fire #t)
     (solid #f)
@@ -4408,10 +4408,10 @@
   (tile
     (id 1708)
     (images
-      "tiles/lava/deprecated/zone/surface-1-1.png"
-      "tiles/lava/deprecated/zone/surface-1-2.png"
-      "tiles/lava/deprecated/zone/surface-1-3.png"
-      "tiles/lava/deprecated/zone/surface-1-4.png"
+      "tiles/liquid/deprecated/zone/surface-1-1.png"
+      "tiles/liquid/deprecated/zone/surface-1-2.png"
+      "tiles/liquid/deprecated/zone/surface-1-3.png"
+      "tiles/liquid/deprecated/zone/surface-1-4.png"
     )
     (solid #f)
     (fps 8)
@@ -4421,10 +4421,10 @@
   (tile
     (id 1709)
     (images
-      "tiles/lava/deprecated/zone/edge-left-1-1.png"
-      "tiles/lava/deprecated/zone/edge-left-1-2.png"
-      "tiles/lava/deprecated/zone/edge-left-1-3.png"
-      "tiles/lava/deprecated/zone/edge-left-1-4.png"
+      "tiles/liquid/deprecated/zone/edge-left-1-1.png"
+      "tiles/liquid/deprecated/zone/edge-left-1-2.png"
+      "tiles/liquid/deprecated/zone/edge-left-1-3.png"
+      "tiles/liquid/deprecated/zone/edge-left-1-4.png"
     )
     (fire #t)
     (solid #f)
@@ -4435,10 +4435,10 @@
   (tile
     (id 1710)
     (images
-      "tiles/lava/deprecated/zone/edge-right-1-4.png"
-      "tiles/lava/deprecated/zone/edge-right-1-3.png"
-      "tiles/lava/deprecated/zone/edge-right-1-2.png"
-      "tiles/lava/deprecated/zone/edge-right-1-1.png"
+      "tiles/liquid/deprecated/zone/edge-right-1-4.png"
+      "tiles/liquid/deprecated/zone/edge-right-1-3.png"
+      "tiles/liquid/deprecated/zone/edge-right-1-2.png"
+      "tiles/liquid/deprecated/zone/edge-right-1-1.png"
     )
     (fire #t)
     (solid #f)
@@ -4449,10 +4449,10 @@
   (tile
     (id 1711)
     (images
-      "tiles/lava/deprecated/zone/edge-left-1-4.png"
-      "tiles/lava/deprecated/zone/edge-left-1-3.png"
-      "tiles/lava/deprecated/zone/edge-left-1-3.png"
-      "tiles/lava/deprecated/zone/edge-left-1-4.png"
+      "tiles/liquid/deprecated/zone/edge-left-1-4.png"
+      "tiles/liquid/deprecated/zone/edge-left-1-3.png"
+      "tiles/liquid/deprecated/zone/edge-left-1-3.png"
+      "tiles/liquid/deprecated/zone/edge-left-1-4.png"
     )
     (fire #t)
     (solid #f)
@@ -4463,10 +4463,10 @@
   (tile
     (id 1712)
     (images
-      "tiles/lava/deprecated/zone/edge-flip-1-1.png"
-      "tiles/lava/deprecated/zone/edge-flip-1-2.png"
-      "tiles/lava/deprecated/zone/edge-flip-1-3.png"
-      "tiles/lava/deprecated/zone/edge-flip-1-4.png"
+      "tiles/liquid/deprecated/zone/edge-flip-1-1.png"
+      "tiles/liquid/deprecated/zone/edge-flip-1-2.png"
+      "tiles/liquid/deprecated/zone/edge-flip-1-3.png"
+      "tiles/liquid/deprecated/zone/edge-flip-1-4.png"
     )
     (fire #t)
     (solid #f)
@@ -4477,10 +4477,10 @@
   (tile
     (id 1713)
     (images
-      "tiles/lava/deprecated/zone/bubble-bottom-1-1.png"
-      "tiles/lava/deprecated/zone/bubble-bottom-1-2.png"
-      "tiles/lava/deprecated/zone/bubble-bottom-1-3.png"
-      "tiles/lava/deprecated/zone/bubble-bottom-1-4.png"
+      "tiles/liquid/deprecated/zone/bubble-bottom-1-1.png"
+      "tiles/liquid/deprecated/zone/bubble-bottom-1-2.png"
+      "tiles/liquid/deprecated/zone/bubble-bottom-1-3.png"
+      "tiles/liquid/deprecated/zone/bubble-bottom-1-4.png"
     )
     (fire #t)
     (solid #f)
@@ -4491,14 +4491,14 @@
   (tile
     (id 1714)
     (images
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/bubble-out-1-1.png"
-      "tiles/lava/deprecated/zone/bubble-out-1-2.png"
-      "tiles/lava/deprecated/zone/bubble-out-1-3.png"
-      "tiles/lava/deprecated/zone/bubble-out-1-4.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/bubble-out-1-1.png"
+      "tiles/liquid/deprecated/zone/bubble-out-1-2.png"
+      "tiles/liquid/deprecated/zone/bubble-out-1-3.png"
+      "tiles/liquid/deprecated/zone/bubble-out-1-4.png"
     )
     (fire #t)
     (solid #f)
@@ -4509,14 +4509,14 @@
   (tile
     (id 1715)
     (images
-      "tiles/lava/deprecated/zone/bubble-2-1.png"
-      "tiles/lava/deprecated/zone/bubble-2-2.png"
-      "tiles/lava/deprecated/zone/bubble-2-3.png"
-      "tiles/lava/deprecated/zone/bubble-2-4.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/bubble-2-1.png"
+      "tiles/liquid/deprecated/zone/bubble-2-2.png"
+      "tiles/liquid/deprecated/zone/bubble-2-3.png"
+      "tiles/liquid/deprecated/zone/bubble-2-4.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
     )
     (fire #t)
     (solid #f)
@@ -4527,14 +4527,14 @@
   (tile
     (id 1716)
     (images
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/rest.png"
-      "tiles/lava/deprecated/zone/bubble-in-1-1.png"
-      "tiles/lava/deprecated/zone/bubble-in-1-2.png"
-      "tiles/lava/deprecated/zone/bubble-in-1-3.png"
-      "tiles/lava/deprecated/zone/bubble-in-1-4.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/rest.png"
+      "tiles/liquid/deprecated/zone/bubble-in-1-1.png"
+      "tiles/liquid/deprecated/zone/bubble-in-1-2.png"
+      "tiles/liquid/deprecated/zone/bubble-in-1-3.png"
+      "tiles/liquid/deprecated/zone/bubble-in-1-4.png"
     )
     (fire #t)
     (solid #f)
@@ -5016,22 +5016,22 @@
       512 512 512 512
     )
     (images
-      (surface (diffuse-texture (file "tiles/water/antarctic-1.png"))
-              (displacement-texture (file "tiles/water/antarctic-displacement.png")))
-      (surface (diffuse-texture (file "tiles/water/antarctic-2.png"))
-              (displacement-texture (file "tiles/water/antarctic-displacement.png")))
-      (surface (diffuse-texture (file "tiles/water/antarctic-3.png"))
-              (displacement-texture (file "tiles/water/antarctic-displacement.png")))
-      (surface (diffuse-texture (file "tiles/water/antarctic-4.png"))
-              (displacement-texture (file "tiles/water/antarctic-displacement.png")))
-      (surface (diffuse-texture (file "tiles/water/antarctic-5.png"))
-              (displacement-texture (file "tiles/water/antarctic-displacement.png")))
-      (surface (diffuse-texture (file "tiles/water/antarctic-6.png"))
-              (displacement-texture (file "tiles/water/antarctic-displacement.png")))
-      (surface (diffuse-texture (file "tiles/water/antarctic-7.png"))
-              (displacement-texture (file "tiles/water/antarctic-displacement.png")))
-      (surface (diffuse-texture (file "tiles/water/antarctic-8.png"))
-              (displacement-texture (file "tiles/water/antarctic-displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/antarctic-1.png"))
+              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/antarctic-2.png"))
+              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/antarctic-3.png"))
+              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/antarctic-4.png"))
+              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/antarctic-5.png"))
+              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/antarctic-6.png"))
+              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/antarctic-7.png"))
+              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
+      (surface (diffuse-texture (file "tiles/liquid/antarctic-8.png"))
+              (displacement-texture (file "tiles/liquid/antarctic-displacement.png")))
     )
     (fps 16)
   )
@@ -5039,7 +5039,7 @@
   (tile
     (id 2020)
     (images
-      "tiles/water/antarctic.png")
+      "tiles/liquid/antarctic.png")
     (water #t)
     )
 
@@ -5077,14 +5077,14 @@
       3584 3584 3584 3584
     )
     (images
-      "tiles/lava/lava-1.png"
-      "tiles/lava/lava-2.png"
-      "tiles/lava/lava-3.png"
-      "tiles/lava/lava-4.png"
-      "tiles/lava/lava-5.png"
-      "tiles/lava/lava-6.png"
-      "tiles/lava/lava-7.png"
-      "tiles/lava/lava-8.png"
+      "tiles/liquid/lava-1.png"
+      "tiles/liquid/lava-2.png"
+      "tiles/liquid/lava-3.png"
+      "tiles/liquid/lava-4.png"
+      "tiles/liquid/lava-5.png"
+      "tiles/liquid/lava-6.png"
+      "tiles/liquid/lava-7.png"
+      "tiles/liquid/lava-8.png"
     )
     (fps 16)
   )
@@ -5092,7 +5092,7 @@
   (tile
     (id 4004)
     (images
-      "tiles/lava/lava.png")
+      "tiles/liquid/lava.png")
     (water #t)
     (hurts #t)
     (fire #t)
@@ -6962,8 +6962,8 @@
     (width 4)(height 1)
     (fps 16)
     (images
-      "tiles/water/antarctic-1a.png"
-      "tiles/water/antarctic-1b.png"
+      "tiles/liquid/antarctic-1a.png"
+      "tiles/liquid/antarctic-1b.png"
     )
     (ids
       3873 3874 3875 3876
@@ -6977,8 +6977,8 @@
     (width 1)(height 1)
     (fps 16)
     (images
-      "tiles/water/antarctic-1c.png"
-      "tiles/water/antarctic-1d.png"
+      "tiles/liquid/antarctic-1c.png"
+      "tiles/liquid/antarctic-1d.png"
     )
     (ids
       3877
