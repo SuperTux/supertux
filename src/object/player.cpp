@@ -248,7 +248,8 @@ Player::Player(PlayerStatus& player_status, const std::string& name_, int player
   m_target_sliding_angle(0.0f),
   m_sliding_rotation_timer(),
   m_is_slidejump_falling(false),
-  m_was_crawling_before_slide(false)
+  m_was_crawling_before_slide(false),
+  m_is_in_bubble(false)
 {
   m_name = name_;
   m_idle_timer.start(static_cast<float>(TIME_UNTIL_IDLE) / 1000.0f);
@@ -323,6 +324,7 @@ void
 Player::move_to_sector(Sector& other)
 {
   stop_climbing(*m_climbing);
+  set_in_bubble(false);
   if (m_grabbed_object)
   {
     auto grabbed_game_object = dynamic_cast<GameObject*>(m_grabbed_object);
@@ -473,7 +475,7 @@ Player::update(float dt_sec)
   //handling of swimming
 
 #ifdef SWIMMING
-  if (!m_ghost_mode)
+  if (!m_ghost_mode && !m_is_in_bubble)
   {
     if (m_no_water)
     {
@@ -657,7 +659,7 @@ Player::update(float dt_sec)
   wallclingright.set_right(wallclingright.get_right() + 8.f);
   m_on_right_wall = !Sector::get().is_free_of_statics(wallclingright);
 
-  m_can_walljump = ((m_on_right_wall || m_on_left_wall) && !on_ground() && !m_swimming && m_in_walljump_tile && !m_stone);
+  m_can_walljump = ((m_on_right_wall || m_on_left_wall) && !on_ground() && !m_swimming && m_in_walljump_tile && !m_stone && !m_is_in_bubble);
   if (m_can_walljump && (m_controller->hold(Control::LEFT) || m_controller->hold(Control::RIGHT)) && m_physic.get_velocity_y() >= 0.f && !m_controller->pressed(Control::JUMP))
   {
     m_physic.set_velocity_y(MAX_WALLCLING_YM);
@@ -1604,6 +1606,11 @@ Player::handle_input()
     handle_input_ghost();
     return;
   }
+  if (m_is_in_bubble)
+  {
+    handle_input_bubble();
+    return;
+  }
   if (m_climbing) {
     handle_input_climbing();
     return;
@@ -1920,6 +1927,30 @@ Player::handle_input_ghost()
   m_physic.set_acceleration(0, 0);
 }
 
+void
+Player::handle_input_bubble()
+{
+  if (m_controller->hold(Control::LEFT) && !m_controller->hold(Control::RIGHT))
+  {
+    m_old_dir = m_dir;
+    m_dir = Direction::LEFT;
+  }
+  else if (!m_controller->hold(Control::LEFT) && m_controller->hold(Control::RIGHT))
+  {
+    m_old_dir = m_dir;
+    m_dir = Direction::RIGHT;
+  }
+  m_physic.set_velocity(0.f, 0.f);
+  m_physic.set_acceleration(0.f, 0.f);
+  if (m_controller->pressed(Control::JUMP))
+  {
+    set_in_bubble(false);
+    m_on_ground_flag = true;
+    clear_jump_state_for_bounce();
+    do_jump(get_bonus() == BONUS_AIR ? -580.0f : -520.0f);
+  }
+}
+
 BonusType
 Player::string_to_bonus(const std::string& bonus) const
 {
@@ -1999,7 +2030,13 @@ Player::set_bonus(BonusType type, bool animate, bool pocket)
   }
 
   if ((get_bonus() == BONUS_NONE) && (type != BONUS_NONE || m_stone)) {
-    if (!m_swimming && !m_sliding)
+    if (m_is_in_bubble)
+    {
+      if (!adjust_height(DUCKED_TUX_HEIGHT))
+        return false;
+      m_duck = true;
+    }
+    else if (!m_swimming && !m_sliding)
     {
       if (!adjust_height(BIG_TUX_HEIGHT))
       {
@@ -2007,7 +2044,7 @@ Player::set_bonus(BonusType type, bool animate, bool pocket)
         return false;
       }
     }
-    if (animate) {
+    if (animate && !m_is_in_bubble) {
       m_growing = true;
       if (m_climbing)
         set_action("climbgrow", m_dir, 1);
@@ -2029,6 +2066,7 @@ Player::set_bonus(BonusType type, bool animate, bool pocket)
       log_debug << "Can't adjust Tux height" << std::endl;
       return false;
     }
+    m_duck = false;
     if (m_does_buttjump) m_does_buttjump = false;
   }
 
@@ -2547,6 +2585,7 @@ Player::kill(bool completely)
   m_growing = false;
 
   if (m_climbing) stop_climbing(*m_climbing);
+  set_in_bubble(false);
 
   m_physic.set_velocity_x(0);
   m_boost = 0.f;
@@ -2646,6 +2685,7 @@ Player::set_pos_reset(const Vector& vector)
   stop_backflipping();
   m_last_ground_y = vector.y;
   if (m_climbing) stop_climbing(*m_climbing);
+  set_in_bubble(false);
 
   // Make sure objects following Tux move directly with him
   position_grabbed_object(true);
@@ -2770,6 +2810,7 @@ Player::set_ghost_mode(bool enable)
     return;
 
   if (m_climbing) stop_climbing(*m_climbing);
+  set_in_bubble(false);
 
   ungrab_object();
 
@@ -2787,9 +2828,47 @@ Player::set_ghost_mode(bool enable)
 }
 
 void
+Player::set_in_bubble(bool in_bubble)
+{
+  if (m_is_in_bubble == in_bubble)
+    return;
+
+  m_is_in_bubble = in_bubble;
+  if (m_is_in_bubble)
+  {
+    m_climbing = nullptr;
+    m_crawl = false;
+    if (is_big())
+    {
+      adjust_height(DUCKED_TUX_HEIGHT);
+      m_duck = true;
+      m_growing = false;
+      m_unduck_hurt_timer.stop();
+    }
+    if (m_stone)
+      stop_rolling(false);
+    stop_backflipping();
+    m_sliding = false;
+    m_swimming = false;
+    m_water_jump = false;
+    m_wants_buttjump = false;
+    m_does_buttjump = false;
+    m_boost = 0.f;
+    m_physic.enable_gravity(false);
+    m_physic.set_velocity(0.f, 0.f);
+    m_physic.set_acceleration(0.f, 0.f);
+  }
+  else
+  {
+    m_physic.enable_gravity(true);
+    do_standup(false);
+  }
+}
+
+void
 Player::start_climbing(Climbable& climbable)
 {
-  if (m_climbing || m_swimming || m_stone)
+  if (m_climbing || m_swimming || m_stone || m_is_in_bubble)
     return;
 
   m_climbing = &climbable;
