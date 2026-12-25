@@ -32,10 +32,11 @@ ControlButton::ControlButton(std::string label) :
 Color
 ControlButton::get_background_color() const
 {
-  if (m_mouse_down)
+  if (m_is_hovered || m_mouse_down || m_has_focus)
   {
-    return Color(0.3f, 0.3f, 0.3f, 1.f);
+    return get_widget_color();
   }
+
   return m_background_color;
 }
 
