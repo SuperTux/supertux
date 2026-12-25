@@ -580,6 +580,9 @@ Editor::get_object_move_mode() const
 void
 Editor::set_selected_object(GameObject* object)
 {
+  if (m_selected_object.get() == object)
+    return;
+
   m_selected_object = object;
   m_properties_panel->load_object_properties(object);
 }

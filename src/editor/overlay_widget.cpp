@@ -199,7 +199,7 @@ EditorOverlayWidget::input_tile(const Vector& pos, uint32_t tile)
 
   if (events->get_pen_down())
     tile = 0;
-  
+
   tilemap->save_state();
   tilemap->change(static_cast<int>(pos.x), static_cast<int>(pos.y), tile);
 }
@@ -436,7 +436,7 @@ void
 EditorOverlayWidget::fill()
 {
   auto tilemap = m_editor.get_layers_widget()->get_selected_tilemap();
-  
+
   if (!tilemap)
   {
     return;
@@ -565,7 +565,7 @@ void
 EditorOverlayWidget::replace()
 {
   auto tilemap = m_editor.get_layers_widget()->get_selected_tilemap();
-  
+
   if (!tilemap)
     return;
 
@@ -1004,8 +1004,6 @@ EditorOverlayWidget::process_left_click()
   auto editor_events = m_editor.get_event_handling();
   auto layers_widget = m_editor.get_layers_widget();
   auto selected_tilemap = layers_widget->get_selected_tilemap();
-
-  m_editor.set_selected_object(nullptr);
 
   m_dragging = true;
   m_dragging_right = false;
@@ -1943,7 +1941,7 @@ EditorOverlayWidget::update_status_bar_text()
   auto toolbox_widget = m_editor.get_toolbox_widget();
 
   auto tilemap = layers_widget->get_selected_tilemap();
-  
+
   if (!tilemap->contains_position(m_hovered_tile))
     return;
 
