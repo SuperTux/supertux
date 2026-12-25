@@ -22,6 +22,7 @@
 #include "video/viewport.hpp"
 
 ControlButton::ControlButton(std::string label) :
+  InterfaceControl(),
   m_btn_label(std::move(label)),
   m_background_color(get_widget_color()),
   m_mouse_down(false)

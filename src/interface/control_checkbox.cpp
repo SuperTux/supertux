@@ -22,6 +22,7 @@
 #include "video/viewport.hpp"
 
 ControlCheckbox::ControlCheckbox() :
+  InterfaceControl(),
   m_value()
 {
 }

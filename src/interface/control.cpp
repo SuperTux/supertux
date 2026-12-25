@@ -21,6 +21,7 @@ InterfaceControl::InterfaceControl() :
   m_on_change_callbacks(),
   m_label(),
   m_has_focus(),
+  m_is_hovered(),
   m_rect(),
   m_parent(nullptr)
 {

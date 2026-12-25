@@ -31,6 +31,7 @@
 static const float CONTROL_CURSOR_TIMER = 0.5f;
 
 ControlTextbox::ControlTextbox() :
+  InterfaceControl(),
   m_validate_string(),
   m_charlist(),
   m_string(nullptr),
@@ -133,7 +134,7 @@ ControlTextbox::on_mouse_button_down(const SDL_MouseButtonEvent& button)
     call_on_activate_callbacks();
     return true;
   }
-  
+
   if (m_has_focus)
   {
     parse_value();

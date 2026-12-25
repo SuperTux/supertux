@@ -88,6 +88,7 @@ private:
 
 template<class T>
 ControlEnum<T>::ControlEnum() :
+  InterfaceControl(),
   m_value(),
   m_open_list(false),
   m_options(),
