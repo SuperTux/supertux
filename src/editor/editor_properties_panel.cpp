@@ -173,7 +173,7 @@ EditorPropertiesPanel::handle_tab_event(const SDL_Event& ev)
   bool shift_pressed = SDL_GetModState() & SDL_KMOD_SHIFT;
   auto focused_control = std::find_if(m_controls.begin(), m_controls.end(),
     [](const auto& control) { return control->has_focus(); });
-  
+
   if (focused_control == m_controls.end())
     return false;
 
@@ -201,34 +201,29 @@ EditorPropertiesPanel::event(const SDL_Event& ev)
   bool is_key_event =
     (ev.type == SDL_EVENT_KEY_DOWN || ev.type == SDL_EVENT_KEY_UP);
 
+  bool event_handled = false;
+
   for (const auto &control : m_controls)
   {
     if (!control->prevents_event_propagation())
       continue;
 
-    if (!control->has_focus() && is_key_event)
-      continue;
+    auto handled = control->event(ev);
 
-    control->event(ev);
-
-    if (control->has_focus())
-      return true;
+    if (!event_handled && handled)
+      event_handled = true;
   }
 
-  bool event_handled = false;
   for (const auto &control : m_controls)
   {
     // Events that don't propagate were handled earlier
     if (control->prevents_event_propagation())
       continue;
 
-    if (!control->has_focus() && is_key_event)
-      continue;
+    auto handled = control->event(ev);
 
-    control->event(ev);
-
-    if (control->has_focus())
-      return true;
+    if (!event_handled && handled)
+      event_handled = true;
   }
 
   if (!event_handled)

@@ -207,7 +207,6 @@ ControlTextbox::on_key_down(const SDL_KeyboardEvent& key)
     }
 
     recenter_offset();
-    return true;
   }
   else if (key.key == SDLK_RIGHT && m_caret_pos < int(m_charlist.size()))
   {
@@ -224,7 +223,6 @@ ControlTextbox::on_key_down(const SDL_KeyboardEvent& key)
     }
 
     recenter_offset();
-    return true;
   }
   else if (key.key == SDLK_BACKSPACE)
   {
@@ -232,7 +230,6 @@ ControlTextbox::on_key_down(const SDL_KeyboardEvent& key)
     {
       delete_char_before_caret();
     }
-    return true;
   }
   else if (key.key == SDLK_DELETE)
   {
@@ -241,7 +238,6 @@ ControlTextbox::on_key_down(const SDL_KeyboardEvent& key)
       m_caret_pos++;
       delete_char_before_caret();
     }
-    return true;
   }
   else if (key.key == SDLK_HOME)
   {
@@ -251,7 +247,6 @@ ControlTextbox::on_key_down(const SDL_KeyboardEvent& key)
       m_secondary_caret_pos = m_caret_pos;
 
     recenter_offset();
-    return true;
   }
   else if (key.key == SDLK_END)
   {
@@ -261,54 +256,49 @@ ControlTextbox::on_key_down(const SDL_KeyboardEvent& key)
       m_secondary_caret_pos = m_caret_pos;
 
     recenter_offset();
-    return true;
   }
   else if (key.key == SDLK_LSHIFT || key.key == SDLK_RSHIFT)
   {
     m_shift_pressed = true;
-    return true;
   }
   else if (key.key == SDLK_LCTRL || key.key == SDLK_RCTRL)
   {
     m_ctrl_pressed = true;
-    return true;
   }
   else if (key.key == SDLK_C && m_ctrl_pressed)
   {
     copy();
-    return true;
   }
   else if (key.key == SDLK_V && m_ctrl_pressed)
   {
     paste();
-    return true;
   }
   else if (key.key == SDLK_A && m_ctrl_pressed)
   {
     m_caret_pos = 0;
     m_secondary_caret_pos = static_cast<int>(m_charlist.size());
     recenter_offset();
-    return true;
   }
   else if (key.key == SDLK_RETURN)
   {
     set_has_focus(false);
     parse_value();
-    return true;
   }
   else if (key.key == SDLK_ESCAPE)
   {
     set_has_focus(false);
-    return true;
   }
 
-  return false;
+  return true;
 }
 
 bool
 ControlTextbox::event(const SDL_Event& ev)
 {
-  Widget::event(ev);
+  if (Widget::event(ev))
+  {
+    return true;
+  }
 
   if (ev.type == SDL_EVENT_TEXT_INPUT && m_has_focus)
   {
