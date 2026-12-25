@@ -30,42 +30,19 @@ public:
   InterfaceControl();
   ~InterfaceControl() override {}
 
-  virtual void draw(DrawingContext& context) override
-  {
-    if (m_label)
-    {
-      m_label->draw(context);
-    }
-  }
+  virtual void draw(DrawingContext& context) override;
 
-  virtual bool on_mouse_motion(const SDL_MouseMotionEvent& motion) override
-  {
-    m_is_hovered = get_rect().contains(Vector(motion.x, motion.y));
-
-    if (m_label) 
-    {
-      m_label->on_mouse_motion(motion);
-    }
-    return false;
-  }
+  virtual bool on_mouse_motion(const SDL_MouseMotionEvent& motion) override;
 
   virtual void on_focus() {}
 
   virtual void on_blur() {}
 
-  inline void set_has_focus(bool focus)
-  {
-    if (m_has_focus == focus)
-      return;
-
-    m_has_focus = focus;
-
-    m_has_focus ? on_focus() : on_blur();
-  }
+  void set_has_focus(bool focus);
   inline bool has_focus() const { return m_has_focus; }
 
   inline void set_rect(const Rectf& rect) { m_rect = rect; }
-  inline Rectf get_rect() const { return m_rect; }
+  inline const Rectf& get_rect() const { return m_rect; }
 
   virtual bool prevents_event_propagation() const { return false; }
 

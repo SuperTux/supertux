@@ -27,6 +27,38 @@ InterfaceControl::InterfaceControl() :
 }
 
 void
+InterfaceControl::draw(DrawingContext& context)
+{
+  if (m_label)
+  {
+    m_label->draw(context);
+  }
+}
+
+bool
+InterfaceControl::on_mouse_motion(const SDL_MouseMotionEvent& motion)
+{
+  m_is_hovered = get_rect().contains(Vector(motion.x, motion.y));
+
+  if (m_label)
+  {
+    m_label->on_mouse_motion(motion);
+  }
+  return false;
+}
+
+void
+InterfaceControl::set_has_focus(bool focus)
+{
+  if (m_has_focus == focus)
+    return;
+
+  m_has_focus = focus;
+
+  m_has_focus ? on_focus() : on_blur();
+}
+
+void
 InterfaceControl::call_on_activate_callbacks() const
 {
   for (const auto& on_activate : m_on_activate_callbacks)
