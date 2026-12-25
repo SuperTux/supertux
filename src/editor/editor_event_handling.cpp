@@ -118,7 +118,7 @@ EditorEventHandling::handle_toolbar_events(const SDL_Event& ev)
 
   auto editor = Editor::current();
   auto toolbar_widget = editor->get_toolbar_widget();
-  
+
   if (ev.key.key == SDLK_X) // Ctrl+X
   {
     toolbar_widget->toggle_tile_object_mode();
@@ -130,10 +130,18 @@ EditorEventHandling::handle_keyboard_move_events(const SDL_Event& ev)
 {
   if(ev.type != SDL_EVENT_KEY_DOWN)
     return;
-  
+
   auto editor = Editor::current();
+  auto properties_panel = editor->get_properties_panel();
+  auto toolbar = editor->get_toolbar_widget();
+  auto layers_widget = editor->get_layers_widget();
+
+  if (!editor->has_focus() || properties_panel->has_focus() ||
+      toolbar->has_focus() || layers_widget->has_focus())
+    return;
+
   auto selected_object = editor->get_selected_object();
-  
+
   if (selected_object == nullptr)
     return;
 
@@ -145,7 +153,7 @@ EditorEventHandling::handle_keyboard_move_events(const SDL_Event& ev)
   const auto& object_position = moving_object->get_pos();
   auto move_increment = m_shift_pressed ? 32 : 1;
   auto move_vector = Vector();
-  
+
   if (ev.key.key == SDLK_LEFT)
   {
     move_vector = Vector(-move_increment, 0);
@@ -259,7 +267,7 @@ EditorEventHandling::handle_history_manager_events(const SDL_Event &ev)
         break;
     }
   }
-  
+
   if (ev.type == SDL_EVENT_KEY_DOWN && m_ctrl_pressed)
   {
     switch (ev.key.key)
