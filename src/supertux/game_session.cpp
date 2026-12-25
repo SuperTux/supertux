@@ -145,6 +145,10 @@ GameSession::reset_level()
     currentStatus.coins = m_coins_at_start;
     currentStatus.bonus = m_boni_at_start;
     currentStatus.m_item_pockets = m_pockets_at_start;
+
+    // Players added during the level are missing from the lists saved at its start.
+    currentStatus.bonus.resize(currentStatus.m_num_players, BONUS_NONE);
+    currentStatus.m_item_pockets.resize(currentStatus.m_num_players, BONUS_NONE);
   }
 
   clear_respawn_points();
