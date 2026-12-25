@@ -30,32 +30,27 @@ public:
   InterfaceControl();
   ~InterfaceControl() override {}
 
-  virtual void draw(DrawingContext& context) override
-  {
-    if (m_label)
-    {
-      m_label->draw(context);
-    }
-  }
+  virtual void draw(DrawingContext& context) override;
 
-  virtual bool on_mouse_motion(const SDL_MouseMotionEvent& motion) override
-  {
-    if (m_label) 
-    {
-      m_label->on_mouse_motion(motion);
-    }
-    return false;
-  }
+  virtual bool on_mouse_motion(const SDL_MouseMotionEvent& motion) override;
 
-  inline void set_focus(bool focus) { m_has_focus = focus; }
+  virtual void on_focus() {}
+
+  virtual void on_blur() {}
+
+  void set_has_focus(bool focus);
   inline bool has_focus() const { return m_has_focus; }
 
   inline void set_rect(const Rectf& rect) { m_rect = rect; }
-  inline Rectf get_rect() const { return m_rect; }
+  inline const Rectf& get_rect() const { return m_rect; }
+
+  virtual bool prevents_event_propagation() const { return false; }
 
 protected:
   void call_on_activate_callbacks() const;
   void call_on_change_callbacks() const;
+
+  Color get_widget_color() const;
 
 public:
   /** Optional; a function that will be called each time the control is activated.
@@ -73,6 +68,10 @@ public:
 protected:
   /** Whether or not the user has this InterfaceControl as focused */
   bool m_has_focus;
+
+  /** Whether the mouse is currently over this InterfaceControl */
+  bool m_is_hovered;
+
   /** The rectangle where the InterfaceControl should be rendered */
   Rectf m_rect;
   /** A pointer to the parent container, or null if not in any container. */

@@ -21,9 +21,42 @@ InterfaceControl::InterfaceControl() :
   m_on_change_callbacks(),
   m_label(),
   m_has_focus(),
+  m_is_hovered(),
   m_rect(),
   m_parent(nullptr)
 {
+}
+
+void
+InterfaceControl::draw(DrawingContext& context)
+{
+  if (m_label)
+  {
+    m_label->draw(context);
+  }
+}
+
+bool
+InterfaceControl::on_mouse_motion(const SDL_MouseMotionEvent& motion)
+{
+  m_is_hovered = get_rect().contains(Vector(motion.x, motion.y));
+
+  if (m_label)
+  {
+    m_label->on_mouse_motion(motion);
+  }
+  return false;
+}
+
+void
+InterfaceControl::set_has_focus(bool focus)
+{
+  if (m_has_focus == focus)
+    return;
+
+  m_has_focus = focus;
+
+  m_has_focus ? on_focus() : on_blur();
 }
 
 void
@@ -38,4 +71,20 @@ InterfaceControl::call_on_change_callbacks() const
 {
   for (const auto& on_change : m_on_change_callbacks)
     on_change();
+}
+
+Color
+InterfaceControl::get_widget_color() const
+{
+  if (m_has_focus)
+  {
+    return Color(0.75f, 0.75f, 0.7f, 1.f);
+  }
+
+  if (m_is_hovered)
+  {
+    return Color(0.6f, 0.6f, 0.6f, 1.f);
+  }
+
+  return Color(0.5f, 0.5f, 0.5f, 1.f);
 }
