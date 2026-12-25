@@ -198,9 +198,6 @@ EditorPropertiesPanel::event(const SDL_Event& ev)
   if (handle_tab_event(ev))
     return true;
 
-  bool is_key_event =
-    (ev.type == SDL_EVENT_KEY_DOWN || ev.type == SDL_EVENT_KEY_UP);
-
   bool event_handled = false;
 
   for (const auto &control : m_controls)
