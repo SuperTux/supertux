@@ -259,7 +259,10 @@ Gradient::swap_colors()
 void
 Gradient::draw(DrawingContext& context)
 {
+  auto gradient_top = m_gradient_top;
+  auto gradient_bottom = m_gradient_bottom;
   auto previous_alpha = context.get_alpha();
+
   if (Editor::is_active())
   {
     auto editor_layer_alpha = get_editor_layer_alpha();
@@ -267,6 +270,8 @@ Gradient::draw(DrawingContext& context)
       return;
 
     context.set_alpha(editor_layer_alpha);
+    gradient_top.alpha = editor_layer_alpha;
+    gradient_bottom.alpha = editor_layer_alpha;
   }
 
   Rectf gradient_region;
@@ -285,7 +290,7 @@ Gradient::draw(DrawingContext& context)
   context.push_transform();
   context.set_translation(Vector(0, 0));
   context.transform().scale = 1.f;
-  context.get_canvas(m_target).draw_gradient(m_gradient_top, m_gradient_bottom, m_layer, m_gradient_direction,
+  context.get_canvas(m_target).draw_gradient(gradient_top, gradient_bottom, m_layer, m_gradient_direction,
                                              gradient_region, m_blend);
   context.pop_transform();
   context.set_alpha(previous_alpha);
