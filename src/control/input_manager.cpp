@@ -21,11 +21,34 @@
 #include "control/joystick_config.hpp"
 #include "control/joystick_manager.hpp"
 #include "control/keyboard_manager.hpp"
+#include "editor/editor.hpp"
+#include "supertux/game_session.hpp"
 #include "supertux/gameconfig.hpp"
 #include "supertux/globals.hpp"
+#include "supertux/player_status.hpp"
+#include "supertux/savegame.hpp"
 #include "util/log.hpp"
+#include "worldmap/worldmap.hpp"
 
 static constexpr int MAX_PLAYERS = 4;
+
+namespace {
+
+/** Returns the savegame of the running level or worldmap, or nullptr if there is none. */
+Savegame*
+get_current_savegame()
+{
+  // Levels opened in the editor may not have a savegame.
+  if (GameSession::current() && !Editor::is_active())
+    return &GameSession::current()->get_savegame();
+
+  if (worldmap::WorldMap::current())
+    return &worldmap::WorldMap::current()->get_savegame();
+
+  return nullptr;
+}
+
+} // namespace
 
 InputManager::InputManager(KeyboardConfig& keyboard_config,
                            JoystickConfig& joystick_config) :
@@ -161,6 +184,15 @@ InputManager::push_user()
     return;
 
   m_controllers.push_back(std::make_unique<Controller>());
+
+  // The savegame stores a bonus and an item pocket for every player,
+  // so it needs room for the new player too.
+  if (Savegame* savegame = get_current_savegame())
+  {
+    PlayerStatus& player_status = savegame->get_player_status();
+    while (player_status.m_num_players < get_num_users())
+      player_status.add_player();
+  }
 }
 
 void
