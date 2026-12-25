@@ -58,6 +58,10 @@ EditorToolbarWidget::EditorToolbarWidget(Editor& editor) :
   m_zoom_widget(),
   m_widgets()
 {
+  m_editor.add_on_editor_mode_change_callback([this](const EditorMode mode)
+  {
+    set_mode(mode);
+  });
   auto open_button = create_open_button();
   auto save_button = create_save_button();
   auto mouse_tool = create_mouse_tool();

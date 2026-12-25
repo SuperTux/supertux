@@ -77,6 +77,10 @@ EditorToolboxWidget::EditorToolboxWidget(Editor& editor) :
   m_rubber->push_mode("images/engine/editor/fill-rubber.png");
   m_rubber->push_mode("images/engine/editor/same-tile-rubber.png");
 
+  m_editor.add_on_editor_mode_change_callback([this](const EditorMode mode)
+  {
+    set_mode(mode);
+  });
   auto prepare_dropdowns = [this]()
   {
     prepare_tile_group_dropdown();

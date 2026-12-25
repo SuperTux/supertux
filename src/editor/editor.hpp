@@ -61,7 +61,6 @@ private:
 
 public:
 
-
   /**
    * EditorMode defines what we're currently editing
    */
@@ -106,6 +105,7 @@ public:
 
   inline EditorCamera* get_camera() const { return m_camera; }
   inline EditorHistoryManager* get_history_manager() const { return m_history_manager; }
+  inline ScriptManager get_script_manager() const { return m_script_manager; }
 
   inline EditorOverlayWidget* get_overlay_widget() const { return m_overlay_widget; }
   inline EditorToolboxWidget* get_toolbox_widget() const { return m_toolbox_widget; }
@@ -194,7 +194,7 @@ public:
    * after testing a level
    */
   void reactivate_after_level_test();
-  
+
   /**
    * Method that gets called after reactivating after showing
    * the menu
@@ -213,6 +213,15 @@ public:
 
   inline void set_on_exit_callback(exit_callback_t exit_callback) {
     m_on_exit_callback = exit_callback;
+  }
+
+  /**
+   * @brief Adds a callback that gets executed when the current editor mode changed (from Tile to Object mode or vice versa)
+   *
+   * @param callback Callback function to add
+   */
+  inline void add_on_editor_mode_change_callback(const std::function<void(EditorMode)>& callback) {
+    m_on_editor_mode_change_callbacks.push_back(callback);
   }
 
 private:
@@ -247,15 +256,13 @@ private:
   void prepare_callbacks();
 
 public:
-  bool m_testing_disabled;
-
-  ScriptManager m_script_manager;
-
-  exit_callback_t m_on_exit_callback;
-
   bool m_tilebox_something_selected;
 
 private:
+  exit_callback_t m_on_exit_callback;
+  std::vector<std::function<void(EditorMode)>> m_on_editor_mode_change_callbacks;
+  ScriptManager m_script_manager;
+  bool m_testing_disabled;
   bool m_testing_level;
   bool m_after_setup; // Set to true after setup function finishes and to false after leave function finishes
 

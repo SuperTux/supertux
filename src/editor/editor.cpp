@@ -94,6 +94,7 @@ Editor::Editor() :
   m_draggables_visible_hint_timer(),
   m_script_manager(),
   m_on_exit_callback(nullptr),
+  m_on_editor_mode_change_callbacks(),
   m_test_position(std::nullopt),
   m_test_icon(SpriteManager::current()->create("images/engine/editor/spawnpoint.png"))
 {
@@ -330,7 +331,7 @@ Editor::test_level(const std::optional<std::pair<std::string, Vector>>& test_pos
       VideoSystem::current()->get_viewport().force_full_viewport(false);
 
     bool test_successful = m_project->test_project(test_pos);
-    
+
     if (!test_successful)
     {
       reactivate_after_level_test();
@@ -428,7 +429,7 @@ Editor::deactivate()
   Compositor::s_render_lighting = true;
 
   MouseCursor::current()->set_icon(nullptr);
-  
+
   if (!m_testing_level)
   {
     MouseCursor::current()->set_visible(true);
@@ -546,10 +547,10 @@ Editor::set_editor_mode(const EditorMode& editor_mode)
 
   m_editor_mode = editor_mode;
 
-  // TODO: Convert to callback method!
-  m_toolbar_widget->set_mode(editor_mode);
-  m_layers_widget->set_mode(editor_mode);
-  m_toolbox_widget->set_mode(editor_mode);
+  for(const auto& callback : m_on_editor_mode_change_callbacks)
+  {
+    callback(editor_mode);
+  }
 }
 
 EditorTilebox&
