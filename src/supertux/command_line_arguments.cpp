@@ -26,6 +26,17 @@
 #include "util/gettext.hpp"
 #include "version.h"
 
+namespace {
+
+// Options are kept out of the translatable text, they only work as they are.
+std::string
+option_help(const char* option, const std::string& description)
+{
+  return fmt::format("  {:<28} {}\n", option, description);
+}
+
+} // namespace
+
 CommandLineArguments::CommandLineArguments() :
   m_action(NO_ACTION),
   m_log_level(LOG_WARNING),
@@ -92,51 +103,49 @@ CommandLineArguments::print_help(const char* arg0) const
   std::cerr
     << fmt::format(fmt::runtime(_("Usage: {} [OPTIONS] [LEVELFILE]")), arg0) << "\n" << "\n"
     << _("General Options:") << "\n"
-    << _("  -h, --help                   Show this help message and quit") << "\n"
-    << _("  -v, --version                Show SuperTux version and quit") << "\n"
-    << _("  --verbose                    Print verbose messages") << "\n"
-    << _("  --debug                      Print extra verbose messages") << "\n"
-    << _("  --log-tinygettext            Show tinygettext logs") << "\n"
-    << _("  --print-datadir              Print SuperTux's primary data directory.") << "\n"
-    << _("  --acknowledgements           Print the licenses of libraries used by SuperTux.") << "\n"
+    << option_help("-h, --help", _("Show this help message and quit"))
+    << option_help("-v, --version", _("Show SuperTux version and quit"))
+    << option_help("--verbose", _("Print verbose messages"))
+    << option_help("--debug", _("Print extra verbose messages"))
+    << option_help("--log-tinygettext", _("Show tinygettext logs"))
+    << option_help("--print-datadir", _("Print SuperTux's primary data directory."))
+    << option_help("--acknowledgements", _("Print the licenses of libraries used by SuperTux."))
     << "\n"
     << _("Video Options:") << "\n"
-    << _("  -f, --fullscreen             Run in fullscreen mode") << "\n"
-    << _("  -w, --window                 Run in window mode") << "\n"
-    << _("  -g, --geometry WIDTHxHEIGHT  Run SuperTux in given resolution") << "\n"
-    << _("  -a, --aspect WIDTH:HEIGHT    Run SuperTux with given aspect ratio") << "\n"
-    << _("  -d, --default                Reset video settings to default values") << "\n"
-    << _("  --renderer RENDERER          Use sdl, opengl, or auto to render") << "\n"
+    << option_help("-f, --fullscreen", _("Run in fullscreen mode"))
+    << option_help("-w, --window", _("Run in window mode"))
+    << option_help("-g, --geometry WIDTHxHEIGHT", _("Run SuperTux in given resolution"))
+    << option_help("-a, --aspect WIDTH:HEIGHT", _("Run SuperTux with given aspect ratio"))
+    << option_help("-d, --default", _("Reset video settings to default values"))
+    << option_help("--renderer RENDERER", _("Use sdl, opengl, or auto to render"))
     << "\n"
     << _("Audio Options:") << "\n"
-    << _("  --disable-sound              Disable sound effects") << "\n"
-    << _("  --disable-music              Disable music") << "\n"
+    << option_help("--disable-sound", _("Disable sound effects"))
+    << option_help("--disable-music", _("Disable music"))
     << "\n"
     << _("Game Options:") << "\n"
-    << _("  --edit-level                 Open given level in editor") << "\n"
-    << _("  --resave                     Load given level and saves it") << "\n"
-    << _("  --show-fps                   Display framerate in levels") << "\n"
-    << _("  --no-show-fps                Do not display framerate in levels") << "\n"
-    << _("  --show-pos                   Display player's current position") << "\n"
-    << _("  --no-show-pos                Do not display player's position") << "\n"
-    << _("  --developer                  Switch on developer feature") << "\n"
-    << _("  -s, --debug-scripts          Enable script debugger.") << "\n"
-    << _("  --spawn-pos X,Y              Where in the level to spawn Tux. Only used if level is specified.") << "\n"
-    << _("  --sector SECTOR              Spawn Tux in SECTOR\n") << "\n"
-    << _("  --spawnpoint SPAWNPOINT      Spawn Tux at SPAWNPOINT\n") << "\n"
+    << option_help("--edit-level", _("Open given level in editor"))
+    << option_help("--resave", _("Load given level and saves it"))
+    << option_help("--show-fps", _("Display framerate in levels"))
+    << option_help("--no-show-fps", _("Do not display framerate in levels"))
+    << option_help("--show-pos", _("Display player's current position"))
+    << option_help("--no-show-pos", _("Do not display player's position"))
+    << option_help("--developer", _("Switch on developer feature"))
+    << option_help("-s, --debug-scripts", _("Enable script debugger."))
+    << option_help("--spawn-pos X,Y", _("Where in the level to spawn Tux. Only used if level is specified."))
+    << option_help("--sector SECTOR", _("Spawn Tux in SECTOR"))
+    << option_help("--spawnpoint SPAWNPOINT", _("Spawn Tux at SPAWNPOINT"))
     << "\n"
     << _("Directory Options:") << "\n"
-    << _("  --datadir DIR                Set the directory for the game's data files") << "\n"
-    << _("  --userdir DIR                Set the directory for user data (savegames, etc.)") << "\n"
+    << option_help("--datadir DIR", _("Set the directory for the game's data files"))
+    << option_help("--userdir DIR", _("Set the directory for user data (savegames, etc.)"))
     << "\n"
     << _("Add-On Options:") << "\n"
-    << _("  --repository-url URL         Set the URL to the Add-On repository") << "\n"
+    << option_help("--repository-url URL", _("Set the URL to the Add-On repository"))
     << "\n"
     << _("Environment variables:") << "\n"
-    // l10n: Keep SUPERTUX2_USER_DIR untranslated
-    << _("  SUPERTUX2_USER_DIR           Directory for user data (savegames, etc.)" ) << "\n"
-    // l10n: Keep SUPERTUX2_DATA_DIR untranslated
-    << _("  SUPERTUX2_DATA_DIR           Directory for the game's data files" ) << "\n"
+    << option_help("SUPERTUX2_USER_DIR", _("Directory for user data (savegames, etc.)"))
+    << option_help("SUPERTUX2_DATA_DIR", _("Directory for the game's data files"))
     << "\n"
     << std::flush;
 }
