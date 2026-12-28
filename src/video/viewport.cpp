@@ -17,6 +17,7 @@
 #include "viewport.hpp"
 
 #include <algorithm>
+#include <cstdint>
 
 #include "config.h"
 
@@ -37,6 +38,23 @@ const Size Viewport::s_min_size(640, 480);
 namespace {
 
 bool force_full_viewport = false;
+bool s_lan_viewport = false;
+const Size s_lan_size(1024, 576);
+
+Rect
+get_lan_viewport(const Size& target_size)
+{
+  const int width = std::max(target_size.width, 1);
+  const int height = std::max(target_size.height, 1);
+  const int64_t scaled_width = static_cast<int64_t>(width) * s_lan_size.height;
+  const int64_t scaled_height = static_cast<int64_t>(height) * s_lan_size.width;
+  const int viewport_width = scaled_width <= scaled_height ?
+    width : std::max(1, static_cast<int>(scaled_height / s_lan_size.height));
+  const int viewport_height = scaled_width <= scaled_height ?
+    std::max(1, static_cast<int>(scaled_width / s_lan_size.width)) : height;
+  return Rect((width - viewport_width) / 2, (height - viewport_height) / 2,
+              Size(viewport_width, viewport_height));
+}
 
 inline Size
 apply_pixel_aspect_ratio_pre(const Size& window_size, float pixel_aspect_ratio)
@@ -168,6 +186,16 @@ float calculate_pixel_aspect_ratio(const Size& source, const Size& target)
 Viewport
 Viewport::from_size(const Size& target_size, const Size& desktop_size)
 {
+  if (s_lan_viewport)
+  {
+    const Rect rect = get_lan_viewport(target_size);
+    const Vector scale(static_cast<float>(rect.get_width()) / static_cast<float>(s_lan_size.width),
+                       static_cast<float>(rect.get_height()) / static_cast<float>(s_lan_size.height));
+    Viewport viewport(rect, scale);
+    viewport.m_logical_size = s_lan_size;
+    return viewport;
+  }
+
   float pixel_aspect_ratio = 1.0f;
   if (g_config->aspect_size != Size(0, 0))
   {
@@ -194,25 +222,31 @@ Viewport::from_size(const Size& target_size, const Size& desktop_size)
 
 Viewport::Viewport() :
   m_rect(),
-  m_scale(0.0f, 0.0f)
+  m_scale(0.0f, 0.0f),
+  m_logical_size()
 {
 }
 
 Viewport::Viewport(const Rect& rect, const Vector& scale) :
   m_rect(rect),
-  m_scale(scale)
+  m_scale(scale),
+  m_logical_size()
 {
 }
 
 int
 Viewport::get_screen_width() const
 {
+  if (m_logical_size.width > 0)
+    return m_logical_size.width;
   return static_cast<int>(static_cast<float>(m_rect.get_width()) / m_scale.x);
 }
 
 int
 Viewport::get_screen_height() const
 {
+  if (m_logical_size.height > 0)
+    return m_logical_size.height;
   return static_cast<int>(static_cast<float>(m_rect.get_height()) / m_scale.y);
 }
 
@@ -233,6 +267,18 @@ bool
 Viewport::needs_clear_screen() const
 {
   return (m_rect.left != 0 || m_rect.top != 0);
+}
+
+void
+Viewport::use_lan_viewport(bool enabled)
+{
+  s_lan_viewport = enabled;
+}
+
+bool
+Viewport::lan_viewport_enabled()
+{
+  return s_lan_viewport;
 }
 
 void

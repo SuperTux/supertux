@@ -121,8 +121,20 @@ PlayerStatusHUD::draw(DrawingContext& context)
 
   if (m_player_status.is_item_pocket_allowed())
   {
-    for (int i = 0; i < InputManager::current()->get_num_users(); i++)
+    const int local_players = InputManager::current()->get_num_users();
+#ifdef ENABLE_LAN_COOP
+    const auto* game = GameSession::current();
+    const int player_slots = game && game->is_lan_level() ?
+      std::max(local_players, m_player_status.m_num_players) : local_players;
+#else
+    const int player_slots = local_players;
+#endif
+    for (int i = 0; i < player_slots; ++i)
     {
+#ifdef ENABLE_LAN_COOP
+      if (i >= local_players && !game->has_lan_player(i))
+        continue;
+#endif
       constexpr float POCKET_FADE_AT = .7f;
       constexpr float POCKET_FADE_MULT = 1.4f;
       float prog = m_item_pocket_fade.started() ? m_item_pocket_fade.get_progress() : 1.f;

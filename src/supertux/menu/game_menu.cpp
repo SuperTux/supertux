@@ -16,6 +16,8 @@
 
 #include "supertux/menu/game_menu.hpp"
 
+#include "config.h"
+
 #include "audio/sound_manager.hpp"
 #include "editor/editor.hpp"
 #include "gui/dialog.hpp"
@@ -27,6 +29,9 @@
 #include "supertux/gameconfig.hpp"
 #include "supertux/globals.hpp"
 #include "supertux/level.hpp"
+#ifdef ENABLE_LAN_COOP
+#  include "supertux/lan_session.hpp"
+#endif
 #include "supertux/menu/menu_storage.hpp"
 #include "supertux/screen_manager.hpp"
 #include "supertux/sector.hpp"
@@ -76,6 +81,10 @@ GameMenu::GameMenu() :
   }
 #endif
 
+#ifdef ENABLE_LAN_COOP
+  if (lan::session().hosting())
+    add_submenu(_("LAN Co-op"), MenuStorage::INGAME_LAN_MENU);
+#endif
   add_submenu(_("Options"), MenuStorage::INGAME_OPTIONS_MENU);
   add_hl();
   add_entry(MNID_ABORTLEVEL, _("Abort Level"));

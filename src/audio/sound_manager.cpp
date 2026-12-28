@@ -26,7 +26,9 @@
 #include "audio/dummy_sound_source.hpp"
 #include "audio/sound_file.hpp"
 #include "audio/stream_sound_source.hpp"
+#include "physfs/util.hpp"
 #include "util/log.hpp"
+#include "util/string_util.hpp"
 
 SoundManager::SoundManager() :
   m_device(alcOpenDevice(nullptr)),
@@ -312,7 +314,10 @@ SoundManager::play_music(const std::string& filename, float fadetime)
   if (!m_music_enabled)
     return;
 
-  if (filename.empty()) {
+  const bool uses_soundtrack = StringUtil::starts_with(filename, "music/") ||
+    StringUtil::starts_with(filename, "/music/");
+  // The soundtrack can be omitted from a distribution or supplied by the user.
+  if (filename.empty() || (uses_soundtrack && !physfsutil::is_directory("music"))) {
     m_music_source.reset();
     return;
   }

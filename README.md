@@ -77,6 +77,26 @@ Other useful keys include the Esc key, which is used to go to the menu
 or to go up a level in the menu. The menu can be navigated using the
 arrow keys or the mouse.
 
+### LAN co-op
+
+Run matching LAN-enabled versions of SuperTux with the same game data on all
+computers. The host opens **LAN Co-op → Host LAN Game**. Guests choose
+**Find LAN Games**, or enter the host's IPv4 address and select
+**Join LAN Game**. Discovery uses UDP and the game uses TCP. Both use port
+27870 by default.
+
+The host selects a built-in level with **Choose Level**. One host and up to
+three guests play, with one player per computer. Each computer simulates,
+renders and plays the level's sounds locally. The host sends timed inputs and
+round events. LAN rounds have their own score and items, separate from story
+progress. Guests joining during the first three minutes replay the round and
+catch up. After that, new guests wait in the lobby for the next round.
+
+The host can pause the round and end the session with **Stop Hosting** in the
+LAN menu. Guests can press Esc to disconnect. The feature is intended for a
+trusted local network. Desktop builds can disable it with
+`-DENABLE_LAN_COOP=OFF`.
+
 ## Community
 
 In case you need help, feel free to reach out using the following means:

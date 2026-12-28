@@ -154,3 +154,31 @@ SquirrelVirtualMachine::wakeup_screenswitch()
 {
   m_screenswitch_queue->wakeup();
 }
+
+void
+SquirrelVirtualMachine::begin_lan_round()
+{
+  auto scheduler = std::make_unique<SquirrelScheduler>(m_vm);
+  auto queue = std::make_unique<SquirrelThreadQueue>(m_vm);
+  if (m_vm.hasEntry("state"))
+    m_saved_state = m_vm.findTable("state");
+  m_saved_scheduler = std::move(m_scheduler);
+  m_saved_screenswitch_queue = std::move(m_screenswitch_queue);
+  m_scheduler = std::move(scheduler);
+  m_screenswitch_queue = std::move(queue);
+}
+
+void
+SquirrelVirtualMachine::end_lan_round()
+{
+  if (m_saved_scheduler)
+  {
+    m_scheduler = std::move(m_saved_scheduler);
+    m_screenswitch_queue = std::move(m_saved_screenswitch_queue);
+    if (m_saved_state)
+      m_vm.set("state", *m_saved_state);
+    else if (m_vm.hasEntry("state"))
+      m_vm.remove("state");
+    m_saved_state.reset();
+  }
+}

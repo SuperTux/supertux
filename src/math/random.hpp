@@ -16,15 +16,33 @@
 
 #pragma once
 
+#include <optional>
 #include <random>
 
 class Random
 {
 public:
+  class PreserveGenerator final
+  {
+  public:
+    explicit PreserveGenerator(Random& random);
+    ~PreserveGenerator();
+
+  private:
+    Random& m_random;
+    std::mt19937 m_state;
+
+    PreserveGenerator(const PreserveGenerator&) = delete;
+    PreserveGenerator& operator=(const PreserveGenerator&) = delete;
+  };
+
   Random();
 
   /** Seed the generator */
   void seed(int v);
+  void use_lan_random(int seed);
+  void leave_lan_random();
+  PreserveGenerator preserve_generator() { return PreserveGenerator(*this); }
 
   /** Generate random integers between [0, INT_MAX) */
   int rand();
@@ -43,6 +61,7 @@ public:
 
 private:
   std::mt19937 m_generator;
+  std::optional<std::mt19937> m_saved_generator;
 
 private:
   Random(const Random&) = delete;

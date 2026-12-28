@@ -19,7 +19,9 @@
 #include "supertux/screen.hpp"
 #include "util/currenton.hpp"
 
+#include <array>
 #include <cassert>
+#include <cstdint>
 #include <memory>
 #include <sstream>
 #include <unordered_map>
@@ -28,7 +30,12 @@
 
 #include <simplesquirrel/table.hpp>
 
+#include "config.h"
+
 #include "math/vector.hpp"
+#ifdef ENABLE_LAN_COOP
+#  include "network/lan_transport.hpp"
+#endif
 #include "squirrel/squirrel_scheduler.hpp"
 #include "squirrel/squirrel_util.hpp"
 #include "supertux/game_object.hpp"
@@ -83,6 +90,7 @@ public:
   GameSession(Level* level, Savegame* savegame = nullptr, Statistics* statistics = nullptr);
   GameSession(const std::string& levelfile, Savegame& savegame, Statistics* statistics = nullptr);
   GameSession(std::istream& istream, Savegame* savegame = nullptr, Statistics* statistics = nullptr);
+  ~GameSession() override;
 
   virtual void draw(Compositor& compositor) override;
   virtual void update(float dt_sec, const Controller& controller) override;
@@ -139,6 +147,18 @@ public:
   void toggle_pause();
   void abort_level();
   bool is_active() const;
+#ifdef ENABLE_LAN_COOP
+  static std::unique_ptr<GameSession> create_lan_level(const std::string& path);
+  bool is_lan_round() const { return m_lan_savegame != nullptr; }
+  bool is_lan_level() const;
+  bool has_lan_player(int id) const;
+  bool update_lan_pause(const Controller& controller);
+  float lan_tick_duration(float duration) const;
+  bool take_lan_skip();
+  void skip_lan_cutscene();
+  void request_lan_exit();
+  std::uint64_t lan_fingerprint() const;
+#endif
   inline void skip_intro() { m_skip_intro = true; }
 
   // TODO: Use pointer instead of reference. m_savegame can be NULL when the
@@ -153,6 +173,11 @@ public:
 
 private:
   void check_end_conditions();
+  void resume_from_pause();
+#ifdef ENABLE_LAN_COOP
+  void update_lan_players();
+  void remove_lan_players();
+#endif
 
   void drawstatus(DrawingContext& context);
   void draw_pause(DrawingContext& context);
@@ -169,6 +194,12 @@ public:
   bool m_prevent_death; /**< true if players should enter ghost mode instead of dying */
 
 private:
+#ifdef ENABLE_LAN_COOP
+  std::unique_ptr<Savegame> m_lan_savegame{};
+  std::array<uint32_t, lan::max_guests> m_lan_players{};
+  bool m_lan_exit_requested = false;
+  bool m_lan_skip_requested = false;
+#endif
   Level* m_level;
   std::unique_ptr<Level> m_level_storage;
   SurfacePtr m_statistics_backdrop;

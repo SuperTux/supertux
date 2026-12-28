@@ -336,7 +336,8 @@ const char* physfs_userdir = PHYSFS_getUserDir();
 #pragma GCC diagnostic pop
 #endif
 
-if (physfs_userdir != nullptr)
+// Custom profiles may be used alongside the regular installation.
+if (physfs_userdir != nullptr && !m_forced_userdir && !getenv("SUPERTUX2_USER_DIR"))
 {
 #ifndef __HAIKU__
 #ifdef _WIN32

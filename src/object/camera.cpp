@@ -60,6 +60,7 @@ Camera::Camera(const std::string& name) :
   m_lookahead_pos(0.0f, 0.0f),
   m_peek_pos(0.0f, 0.0f),
   m_cached_translation(0.0f, 0.0f),
+  m_last_player_pos(),
   m_shaketimer(),
   m_shakespeed(),
   m_shakedepth_x(),
@@ -98,6 +99,7 @@ Camera::Camera(const ReaderMapping& reader) :
   m_lookahead_pos(0.0f, 0.0f),
   m_peek_pos(0.0f, 0.0f),
   m_cached_translation(0.0f, 0.0f),
+  m_last_player_pos(),
   m_shaketimer(),
   m_shakespeed(),
   m_shakedepth_x(),
@@ -225,7 +227,7 @@ void Camera::reset_prediction_state()
 std::pair<Vector, float>
 Camera::get_predicted_transform(float time_offset) const
 {
-  if (g_config->frame_prediction) {
+  if (g_config->frame_prediction && !Viewport::lan_viewport_enabled()) {
     // TODO: extrapolate forwards instead of interpolating over the last frame
     float x = time_offset * LOGICAL_FPS;
     Vector translation = get_translation() * x + (1.f - x) * m_last_translation;
@@ -259,7 +261,7 @@ Camera::get_rect() const
 void
 Camera::reset(const Vector& tuxpos)
 {
-
+  m_last_player_pos.reset();
   m_translation.x = tuxpos.x - m_screen_size.width / 2.0f;
   m_translation.y = tuxpos.y - m_screen_size.height / 2.0f;
 
@@ -275,7 +277,7 @@ Camera::reset(const Vector& tuxpos)
 void
 Camera::shake(float duration, float x, float y)
 {
-  if (g_config->screen_shake_mode == Config::ScreenShakeMode::OFF)
+  if (Viewport::lan_viewport_enabled() || g_config->screen_shake_mode == Config::ScreenShakeMode::OFF)
     return;
 
   m_shaketimer.start(duration*100.f);
@@ -287,7 +289,7 @@ Camera::shake(float duration, float x, float y)
 void
 Camera::start_earthquake(float strength, float delay)
 {
-  if (g_config->screen_shake_mode != Config::ScreenShakeMode::FULL) {
+  if (Viewport::lan_viewport_enabled() || g_config->screen_shake_mode != Config::ScreenShakeMode::FULL) {
     return;
   }
   if (strength <= 0.f)
@@ -355,6 +357,9 @@ Camera::update(float dt_sec)
 
   // Minimum scale should be set during the update sequence; else, reset it.
   m_enfore_minimum_scale = false;
+
+  if (m_mode != Mode::NORMAL)
+    m_last_player_pos.reset();
 
   switch (m_mode) {
     case Mode::NORMAL:
@@ -503,13 +508,14 @@ Camera::update_scroll_normal(float dt_sec)
   // TODO: Co-op mode needs a good camera.
   const Vector player_pos(player.get_bbox().get_left(),
                           player.get_bbox().get_bottom());
-  static Vector last_player_pos = player_pos;
-  const Vector player_delta = player_pos - last_player_pos;
-  last_player_pos = player_pos;
+  const Vector player_delta = player_pos - m_last_player_pos.value_or(player_pos);
+  m_last_player_pos = player_pos;
 
   // Check that we don't have division by zero later.
   if (dt_sec < CAMERA_EPSILON)
     return;
+
+  const float peek_multiplier = Viewport::lan_viewport_enabled() ? 0.03f : g_config->camera_peek_multiplier;
 
   /****** Vertical Scrolling part. ******/
   if (!player.is_dying())
@@ -534,7 +540,7 @@ Camera::update_scroll_normal(float dt_sec)
       peek_to_y = top_edge - translation_compensation_y;
 
     if (m_translation.y + m_screen_size.height < get_parent()->get_height())
-      m_peek_pos.y += (peek_to_y - m_peek_pos.y) * g_config->camera_peek_multiplier;
+      m_peek_pos.y += (peek_to_y - m_peek_pos.y) * peek_multiplier;
 
     m_translation.y -= m_peek_pos.y;
     m_translation.y = math::clamp(m_translation.y,
@@ -579,7 +585,7 @@ Camera::update_scroll_normal(float dt_sec)
     else if (player.peeking_direction_x() == Direction::RIGHT)
       peek_to_x = left_edge - translation_compensation_x;
 
-    m_peek_pos.x += (peek_to_x - m_peek_pos.x) * g_config->camera_peek_multiplier;
+    m_peek_pos.x += (peek_to_x - m_peek_pos.x) * peek_multiplier;
 
     m_translation.x -= m_peek_pos.x;
     m_translation.x = math::clamp(m_translation.x,
@@ -597,6 +603,7 @@ Camera::update_scroll_normal(float dt_sec)
 void
 Camera::update_scroll_normal_multiplayer(float dt_sec)
 {
+  m_last_player_pos.reset();
   m_enfore_minimum_scale = true;
 
   float x1 = Sector::get().get_width();

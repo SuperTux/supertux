@@ -27,6 +27,7 @@ class SquirrelThreadQueue final
 {
 public:
   SquirrelThreadQueue(ssq::VM& vm);
+  ~SquirrelThreadQueue();
 
   /** adds a thread (actually a weakref to the thread) */
   SQInteger add(HSQUIRRELVM vm);

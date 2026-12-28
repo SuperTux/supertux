@@ -35,6 +35,7 @@ static const int START_COINS = 100;
 static const int MAX_COINS = 9999;
 
 PlayerStatus::PlayerStatus(int num_players) :
+  m_local_inventory(),
   m_num_players(num_players),
   m_item_pockets(num_players),
   m_override_item_pocket(Level::INHERIT),
@@ -67,6 +68,7 @@ PlayerStatus::take_checkpoint_coins()
 void
 PlayerStatus::reset(int num_players)
 {
+  m_local_inventory.reset();
   coins = START_COINS;
   tuxdolls = 0;
 
@@ -178,17 +180,20 @@ PlayerStatus::add_coins(int count, bool play_sound)
 void
 PlayerStatus::write(Writer& writer)
 {
-  writer.write("num_players", m_num_players);
+  const int num_players = m_local_inventory ?
+    static_cast<int>(m_local_inventory->bonuses.size()) : m_num_players;
+  writer.write("num_players", num_players);
 
-  for (int i = 0; i < m_num_players; i++)
+  for (int i = 0; i < num_players; i++)
   {
     if (i != 0)
     {
       writer.start_list("tux" + std::to_string(i + 1));
     }
 
-    writer.write("bonus", get_bonus_name(bonus[i]));
-    writer.write("item-pocket", get_bonus_name(m_item_pockets[i]));
+    const LocalInventory* local = i != 0 && m_local_inventory ? &*m_local_inventory : nullptr;
+    writer.write("bonus", get_bonus_name(local ? local->bonuses[i] : bonus[i]));
+    writer.write("item-pocket", get_bonus_name(local ? local->pockets[i] : m_item_pockets[i]));
 
     if (i != 0)
     {
@@ -400,6 +405,28 @@ PlayerStatus::remove_player(int player_id)
 
   bonus.resize(m_num_players, BONUS_NONE);
   m_item_pockets.resize(m_num_players, BONUS_NONE);
+}
+
+void
+PlayerStatus::begin_temporary_players()
+{
+  if (!m_local_inventory)
+    m_local_inventory.emplace(LocalInventory{bonus, m_item_pockets});
+}
+
+void
+PlayerStatus::end_temporary_players()
+{
+  if (!m_local_inventory)
+    return;
+
+  // Keep the host's current inventory while restoring any saved local co-op slots.
+  m_local_inventory->bonuses.front() = bonus.front();
+  m_local_inventory->pockets.front() = m_item_pockets.front();
+  bonus = std::move(m_local_inventory->bonuses);
+  m_item_pockets = std::move(m_local_inventory->pockets);
+  m_num_players = static_cast<int>(bonus.size());
+  m_local_inventory.reset();
 }
 
 void

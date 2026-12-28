@@ -17,6 +17,7 @@
 #pragma once
 
 #include <memory>
+#include <optional>
 
 #include <simplesquirrel/vm.hpp>
 
@@ -42,6 +43,8 @@ public:
 
   /** wakes up threads waiting for a screen switch event */
   void wakeup_screenswitch();
+  void begin_lan_round();
+  void end_lan_round();
 
 private:
   void update_debugger();
@@ -51,6 +54,9 @@ private:
 
   std::unique_ptr<SquirrelThreadQueue> m_screenswitch_queue;
   std::unique_ptr<SquirrelScheduler> m_scheduler;
+  std::unique_ptr<SquirrelThreadQueue> m_saved_screenswitch_queue{};
+  std::unique_ptr<SquirrelScheduler> m_saved_scheduler{};
+  std::optional<ssq::Table> m_saved_state{};
 
 private:
   SquirrelVirtualMachine(const SquirrelVirtualMachine&) = delete;

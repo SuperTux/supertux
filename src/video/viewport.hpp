@@ -25,6 +25,10 @@ private:
 public:
   static Viewport from_size(const Size& target_size, const Size& desktop_size);
 
+  /** Use the same logical screen size on each peer during LAN simulation. */
+  static void use_lan_viewport(bool enabled);
+  static bool lan_viewport_enabled();
+
   /** Whether to use the full viewport or not */
   static void force_full_viewport(bool flag, bool just_set_it = false);
 
@@ -63,4 +67,5 @@ private:
 private:
   Rect m_rect;
   Vector m_scale;
+  Size m_logical_size;
 };

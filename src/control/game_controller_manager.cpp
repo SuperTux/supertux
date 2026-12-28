@@ -241,7 +241,11 @@ GameControllerManager::on_controller_added(int joystick_index)
         }
 
         if (id == m_parent->get_num_users())
+        {
+          if (!m_parent->can_add_user())
+            return;
           m_parent->push_user();
+        }
 
         m_game_controllers[game_controller] = id;
 

@@ -19,6 +19,7 @@
 
 #include "editor/layer_object.hpp"
 
+#include <optional>
 #include <string>
 #include <utility>
 
@@ -292,6 +293,7 @@ private:
   Vector m_lookahead_pos;
   Vector m_peek_pos;
   Vector m_cached_translation;
+  std::optional<Vector> m_last_player_pos;
 
   // shaking
   Timer m_shaketimer;

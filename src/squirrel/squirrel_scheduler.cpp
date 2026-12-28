@@ -31,6 +31,12 @@ SquirrelScheduler::SquirrelScheduler(ssq::VM& vm) :
 {
 }
 
+SquirrelScheduler::~SquirrelScheduler()
+{
+  for (auto& entry : schedule)
+    sq_release(m_vm.getHandle(), &entry.thread_ref);
+}
+
 void
 SquirrelScheduler::update(float time)
 {

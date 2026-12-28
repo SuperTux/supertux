@@ -31,6 +31,7 @@
 class Compositor;
 class ControllerHUD;
 class DrawingContext;
+class GameSession;
 class InputManager;
 class MenuManager;
 class MenuStorage;
@@ -73,6 +74,12 @@ private:
   void update_gamelogic(float dt_sec);
   void process_events();
   void handle_screen_switch();
+#ifdef ENABLE_LAN_COOP
+  void update_lan_connection();
+  void draw_lan_status(DrawingContext& context);
+  GameSession* get_lan_game() const;
+  bool step_lan_game(GameSession& game, const Controller& host_input, float dt_sec);
+#endif
 
 private:
   VideoSystem& m_video_system;
@@ -81,6 +88,10 @@ private:
   std::unique_ptr<MenuManager> m_menu_manager;
   std::unique_ptr<ControllerHUD> m_controller_hud;
   MobileController m_mobile_controller;
+#ifdef ENABLE_LAN_COOP
+  bool m_lan_client = false;
+  bool m_lan_leave_requested = false;
+#endif
 
   std::chrono::steady_clock::time_point last_time;
   float elapsed_time;

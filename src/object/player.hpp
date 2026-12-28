@@ -79,6 +79,8 @@ public:
 
 public:
   Player(PlayerStatus& player_status, const std::string& name, int player_id);
+  Player(PlayerStatus& player_status, const std::string& name, int player_id,
+         const Controller& controller);
   ~Player() override;
 
   virtual void update(float dt_sec) override;
@@ -467,7 +469,7 @@ public:
   /** Boosts Tux in a certain direction, sideways. Useful for bumpers/walljumping. */
   void sideways_push(float delta);
 
-  void multiplayer_prepare_spawn();
+  void multiplayer_prepare_spawn(bool spawn_immediately = false);
 
   inline void set_ending_direction(int direction) { m_ending_direction = direction; }
   inline int get_ending_direction() const { return m_ending_direction; }

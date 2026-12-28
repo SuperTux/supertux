@@ -94,7 +94,11 @@ JoystickManager::on_joystick_added(int joystick_index)
       }
 
       if (id == parent->get_num_users())
+      {
+        if (!parent->can_add_user())
+          return;
         parent->push_user();
+      }
 
       joysticks[joystick] = id;
 

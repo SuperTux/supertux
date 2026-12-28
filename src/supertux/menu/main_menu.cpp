@@ -16,6 +16,8 @@
 
 #include "supertux/menu/main_menu.hpp"
 
+#include "config.h"
+
 #include "audio/sound_manager.hpp"
 #include "editor/editor.hpp"
 #include "gui/dialog.hpp"
@@ -52,6 +54,9 @@ bool MainMenu::s_shown_initial_dialogs = false;
 MainMenu::MainMenu()
 {
   add_entry(MNID_WORLDSET_STORY, _("Start Game"));
+#ifdef ENABLE_LAN_COOP
+  add_submenu(_("LAN Co-op"), MenuStorage::LAN_MENU);
+#endif
   add_entry(MNID_WORLDSET_CONTRIB, _("Contrib Levels"));
   // TODO: Manage to build OpenSSL for Emscripten so we can build CURL so we can
   //       build the add-ons so we can re-enable them.

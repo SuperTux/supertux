@@ -41,6 +41,7 @@
 #include "supertux/sector.hpp"
 #include "supertux/textscroller_screen.hpp"
 #include "supertux/title_screen.hpp"
+#include "video/viewport.hpp"
 #include "worldmap/worldmap.hpp"
 
 namespace scripting {
@@ -85,7 +86,7 @@ static SQInteger get_current_thread(HSQUIRRELVM vm)
  */
 static bool is_christmas()
 {
-  return g_config->is_christmas();
+  return !Viewport::lan_viewport_enabled() && g_config->is_christmas();
 }
 
 /**

@@ -26,6 +26,7 @@ class SquirrelScheduler final
 {
 public:
   SquirrelScheduler(ssq::VM& vm);
+  ~SquirrelScheduler();
 
   /** time must be absolute time, not relative updates, i.e. g_game_time */
   void update(float time);

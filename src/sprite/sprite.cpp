@@ -17,12 +17,51 @@
 #include "sprite/sprite.hpp"
 
 #include <assert.h>
+#include <unordered_set>
 
 #include "editor/editor.hpp"
 #include "supertux/direction.hpp"
 #include "supertux/globals.hpp"
 #include "util/log.hpp"
 #include "video/surface.hpp"
+
+namespace {
+
+bool s_lan_animation_mode = false;
+
+std::unordered_set<Sprite*>&
+lan_animations()
+{
+  static std::unordered_set<Sprite*> s_animations;
+  return s_animations;
+}
+
+} // namespace
+
+void
+Sprite::set_lan_animation_mode(bool enabled)
+{
+  if (s_lan_animation_mode == enabled)
+    return;
+
+  s_lan_animation_mode = enabled;
+  if (!enabled)
+  {
+    for (auto* sprite : lan_animations())
+      sprite->m_lan_animation = false;
+
+    lan_animations().clear();
+  }
+}
+
+void
+Sprite::advance_lan_animations()
+{
+  // Doors, traps and enemies use animation completion in their update logic.
+  // Advancing during the shared simulation tick keeps it independent of draw rate.
+  for (auto* sprite : lan_animations())
+    sprite->update();
+}
 
 Sprite::Sprite(SpriteData& newdata) :
   m_data(newdata),
@@ -35,11 +74,25 @@ Sprite::Sprite(SpriteData& newdata) :
   m_color(1.0f, 1.0f, 1.0f, 1.0f),
   m_blend(),
   m_is_paused(false),
+  m_lan_animation(s_lan_animation_mode),
   m_action(m_data.get_action("default"))
 {
   if (!m_action)
+  {
     m_action = m_data.actions.begin()->second.get();
+    if (m_lan_animation)
+    {
+      // The unordered action table may have a different order on each peer.
+      for (const auto& action : m_data.actions)
+      {
+        if (action.first < m_action->name)
+          m_action = action.second.get();
+      }
+    }
+  }
   m_last_ticks = g_game_time;
+  if (m_lan_animation)
+    lan_animations().insert(this);
 }
 
 Sprite::Sprite(const Sprite& other) :
@@ -53,12 +106,17 @@ Sprite::Sprite(const Sprite& other) :
   m_color(1.0f, 1.0f, 1.0f, 1.0f),
   m_blend(),
   m_is_paused(other.m_is_paused),
+  m_lan_animation(s_lan_animation_mode),
   m_action(other.m_action)
 {
+  if (m_lan_animation)
+    lan_animations().insert(this);
 }
 
 Sprite::~Sprite()
 {
+  if (m_lan_animation)
+    lan_animations().erase(this);
 }
 
 SpritePtr
@@ -176,7 +234,8 @@ Sprite::draw(Canvas& canvas, const Vector& pos, int layer,
              Flip flip)
 {
   assert(m_action);
-  update();
+  if (!m_lan_animation)
+    update();
 
   DrawingContext& context = canvas.get_context();
   context.push_transform();
@@ -199,7 +258,8 @@ Sprite::draw_scaled(Canvas& canvas, const Rectf& dest_rect, int layer,
                     Flip flip)
 {
   assert(m_action);
-  update();
+  if (!m_lan_animation)
+    update();
 
   DrawingContext& context = canvas.get_context();
   context.push_transform();

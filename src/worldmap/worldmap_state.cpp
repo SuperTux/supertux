@@ -19,6 +19,7 @@
 #include "worldmap/worldmap_state.hpp"
 
 #include <fmt/format.h>
+#include <physfs.h>
 #include "math/vector.hpp"
 #include "object/music_object.hpp"
 #include "object/tilemap.hpp"
@@ -66,7 +67,11 @@ WorldMapState::load_state()
   Savegame& savegame = m_worldmap.get_savegame();
 
   ssq::VM& vm = SquirrelVirtualMachine::current()->get_vm();
-  if (savegame.get_save_version() == m_worldmap.get_save_version())
+  if (!PHYSFS_exists(savegame.get_filename().c_str()))
+  {
+    new_save(true);
+  }
+  else if (savegame.get_save_version() == m_worldmap.get_save_version())
   {
     try
     {

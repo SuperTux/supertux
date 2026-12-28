@@ -33,6 +33,15 @@ make_unit_test(CollisionTest SOURCE collision_test.cpp
   EXTERNAL math/rectf.cpp
   LIBRARIES SDL3 glm DEFINITIONS GLM_ENABLE_EXPERIMENTAL)
 
+if(ENABLE_LAN_COOP)
+  find_package(Threads REQUIRED)
+  make_unit_test(LanTransportTest SOURCE lan_transport_test.cpp
+    EXTERNAL network/lan_transport.cpp
+    LIBRARIES Threads::Threads $<$<PLATFORM_ID:Windows>:ws2_32>)
+  make_unit_test(LanGameProtocolTest SOURCE lan_game_protocol_test.cpp
+    EXTERNAL network/lan_game_protocol.cpp)
+endif()
+
 message("ALL TESTS: ${all_test_targets}")
 
 add_custom_target(tests DEPENDS ${all_test_targets})

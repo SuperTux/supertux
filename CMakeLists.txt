@@ -163,6 +163,11 @@ endif()
 
 option(ENABLE_OPENGL "Enable OpenGL support" ON)
 option(ENABLE_NETWORKING "Turns on networking features, thus requiring libcurl" ON)
+if(EMSCRIPTEN OR ANDROID OR IOS OR UBUNTU_TOUCH)
+  set(ENABLE_LAN_COOP OFF)
+else()
+  option(ENABLE_LAN_COOP "Enable LAN co-op on desktop builds" ON)
+endif()
 
 # CI builds should never rely on this, as system SDL2_TTF has no RAQM support, causing Arabic to not be rendered properly.
 # TODO: SDL3
@@ -306,6 +311,10 @@ set(SUPERTUX_SOURCES_C ${CMAKE_CURRENT_SOURCE_DIR})
 file(GLOB SUPERTUX_SOURCES_CXX RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS src/*/*.cpp src/supertux/menu/*.cpp src/video/sdl/*.cpp src/video/null/*.cpp)
 file(GLOB SUPERTUX_SOURCES_HXX RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS  src/*/*.hpp src/supertux/menu/*.hpp src/video/sdl/*.hpp src/video/null/*.hpp)
 file(GLOB SUPERTUX_RESOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS "${PROJECT_BINARY_DIR}/tmp/*.rc")
+
+if(NOT ENABLE_LAN_COOP)
+  list(FILTER SUPERTUX_SOURCES_CXX EXCLUDE REGEX "(^|/)lan_[^/]+\\.cpp$")
+endif()
 
 if(HAVE_OPENGL)
   message(STATUS "Adding OpenGL sources")
@@ -464,6 +473,9 @@ if(NOT EMSCRIPTEN)
     # SDL3
     SDL3
   )
+  if(ENABLE_LAN_COOP AND WIN32)
+    target_link_libraries(supertux2 PRIVATE ws2_32)
+  endif()
   target_link_libraries(supertux2 PUBLIC
     Ogg
     Vorbis

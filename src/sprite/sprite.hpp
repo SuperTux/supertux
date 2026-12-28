@@ -30,12 +30,19 @@ public:
   };
 
 public:
+  /** Track animation instances created during a synchronized level. */
+  static void set_lan_animation_mode(bool enabled);
+
+  /** Advance tracked animations at the shared simulation time before updating gameplay. */
+  static void advance_lan_animations();
+
+public:
   Sprite(SpriteData& data);
   ~Sprite();
 
   SpritePtr clone() const;
 
-  /** Draw sprite, automatically calculates next frame */
+  /** Draw the sprite, advancing its animation in normal play. */
   void draw(Canvas& canvas, const Vector& pos, int layer,
             Flip flip = NO_FLIP);
   void draw_scaled(Canvas& canvas, const Rectf& dest_rect, int layer,
@@ -142,6 +149,7 @@ private:
   Color m_color;
   Blend m_blend;
   bool m_is_paused;
+  bool m_lan_animation;
 
   const SpriteData::Action* m_action;
 

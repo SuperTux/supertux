@@ -17,12 +17,17 @@
 
 #include "control/input_manager.hpp"
 
+#include "config.h"
+
 #include "control/game_controller_manager.hpp"
 #include "control/joystick_config.hpp"
 #include "control/joystick_manager.hpp"
 #include "control/keyboard_manager.hpp"
 #include "supertux/gameconfig.hpp"
 #include "supertux/globals.hpp"
+#ifdef ENABLE_LAN_COOP
+#  include "supertux/lan_session.hpp"
+#endif
 #include "util/log.hpp"
 
 static constexpr int MAX_PLAYERS = 4;
@@ -58,6 +63,10 @@ InputManager::get_controller(int player_id)
 bool
 InputManager::can_add_user() const
 {
+#ifdef ENABLE_LAN_COOP
+  if (lan::session().hosting())
+    return false;
+#endif
   return get_num_users() < MAX_PLAYERS || g_config->multiplayer_no_limit;
 }
 

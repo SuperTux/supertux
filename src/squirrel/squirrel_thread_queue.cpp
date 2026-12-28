@@ -28,6 +28,12 @@ SquirrelThreadQueue::SquirrelThreadQueue(ssq::VM& vm) :
 {
 }
 
+SquirrelThreadQueue::~SquirrelThreadQueue()
+{
+  for (auto& thread : m_threads)
+    sq_release(m_vm.getHandle(), &thread);
+}
+
 SQInteger
 SquirrelThreadQueue::add(HSQUIRRELVM vm)
 {

@@ -19,6 +19,7 @@
 
 #include <algorithm>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -51,6 +52,13 @@ enum BonusType {
     example when switching maps in the worldmap) */
 class PlayerStatus final
 {
+private:
+  struct LocalInventory final
+  {
+    std::vector<BonusType> bonuses;
+    std::vector<BonusType> pockets;
+  };
+
 public:
   PlayerStatus(int num_players);
   void reset(int num_players);
@@ -80,11 +88,14 @@ public:
 
   void add_player();
   void remove_player(int player_id);
+  void begin_temporary_players();
+  void end_temporary_players();
 
   void set_hud_hint(PlayerStatusHUD* hud);
 
 private:
   void parse_bonus_mapping(const ReaderMapping& map, int id);
+  std::optional<LocalInventory> m_local_inventory;
 
 private:
   /// PowerUp that flings itself upwards

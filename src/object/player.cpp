@@ -49,6 +49,7 @@
 #include "trigger/climbable.hpp"
 #include "trigger/trigger_base.hpp"
 #include "video/surface.hpp"
+#include "video/viewport.hpp"
 
 #define SWIMMING
 
@@ -158,11 +159,17 @@ const int MAX_ICE_BULLETS  = 2;
 } // namespace
 
 Player::Player(PlayerStatus& player_status, const std::string& name_, int player_id) :
+  Player(player_status, name_, player_id, InputManager::current()->get_controller(player_id))
+{
+}
+
+Player::Player(PlayerStatus& player_status, const std::string& name_, int player_id,
+               const Controller& controller) :
   MovingSprite({0, 0}, "images/creatures/tux/tux.sprite", 9001, COLGROUP_MOVING),
   m_id(player_id),
   m_target(nullptr),
   m_deactivated(false),
-  m_controller(&InputManager::current()->get_controller(player_id)),
+  m_controller(&controller),
   m_scripting_controller(new CodeController()),
   m_player_status(player_status),
   m_duck(false),
@@ -2307,7 +2314,7 @@ Player::draw(DrawingContext& context)
   }
 
   /* Set Tux powerup sprite action */
-  if (g_config->is_christmas())
+  if (!Viewport::lan_viewport_enabled() && g_config->is_christmas())
   {
     //TODO: Implement new santa hats
     //m_santahatsprite->set_action(m_sprite->get_action());
@@ -3090,7 +3097,7 @@ Player::prev_target()
 }
 
 void
-Player::multiplayer_prepare_spawn()
+Player::multiplayer_prepare_spawn(bool spawn_immediately)
 {
   m_physic.enable_gravity(true);
   m_physic.set_gravity_modifier(1.0f); // Undo jump_early_apex
@@ -3104,6 +3111,8 @@ Player::multiplayer_prepare_spawn()
   m_dead = true;
 
   next_target();
+  if (spawn_immediately && m_target)
+    multiplayer_respawn();
 }
 
 void

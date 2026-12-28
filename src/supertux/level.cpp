@@ -97,7 +97,11 @@ Level::initialize()
   Sector* sector = m_sectors.at(0).get();
   sector->add<Player>(player_status, "Tux", 0);
 
-  if (savegame && !savegame->is_title_screen())
+  if (savegame && !savegame->is_title_screen()
+#ifdef ENABLE_LAN_COOP
+      && !GameSession::current()->is_lan_round()
+#endif
+     )
   {
     for (int id = 1; id < InputManager::current()->get_num_users() || id == 0; id++)
     {

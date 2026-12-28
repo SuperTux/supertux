@@ -17,10 +17,13 @@
 #include "supertux/game_session.hpp"
 
 #include <cfloat>
+#include <cmath>
 #include <fmt/format.h>
 #include <stdexcept>
+#include <utility>
 
 #include "audio/sound_manager.hpp"
+#include "badguy/badguy.hpp"
 #include "control/input_manager.hpp"
 #include "editor/editor.hpp"
 #include "gui/menu_manager.hpp"
@@ -34,17 +37,22 @@
 #include "object/player.hpp"
 #include "object/spawnpoint.hpp"
 #include "object/textscroller.hpp"
+#include "object/tilemap.hpp"
 #include "sdk/integration.hpp"
 #include "squirrel/squirrel_virtual_machine.hpp"
 #include "supertux/constants.hpp"
 #include "supertux/debug.hpp"
 #include "supertux/fadetoblack.hpp"
 #include "supertux/gameconfig.hpp"
+#ifdef ENABLE_LAN_COOP
+#  include "supertux/lan_session.hpp"
+#endif
 #include "supertux/level.hpp"
 #include "supertux/level_parser.hpp"
 #include "supertux/levelintro.hpp"
 #include "supertux/levelset_screen.hpp"
 #include "supertux/menu/menu_storage.hpp"
+#include "supertux/profile_manager.hpp"
 #include "supertux/resources.hpp"
 #include "supertux/savegame.hpp"
 #include "supertux/screen_manager.hpp"
@@ -78,12 +86,12 @@ GameSession::GameSession(Savegame* savegame, Statistics* statistics) :
   m_activated_checkpoint(),
   m_newsector(),
   m_newspawnpoint(),
+  m_levelstream(nullptr),
   m_spawn_fade_type(ScreenFade::FadeType::NONE),
   m_spawn_fade_timer(),
   m_spawn_with_invincibility(false),
   m_best_level_statistics(statistics),
   m_savegame(savegame),
-  m_levelstream(nullptr),
   m_tmp_playerstatus(0),
   m_play_time(0),
   m_levelintro_shown(false),
@@ -123,6 +131,8 @@ GameSession::GameSession(std::istream& istream_, Savegame* savegame, Statistics*
 {
   m_levelstream = &istream_;
 }
+
+GameSession::~GameSession() = default;
 
 void
 GameSession::reset_level()
@@ -197,6 +207,217 @@ GameSession::on_player_removed(int id)
   return false;
 }
 
+#ifdef ENABLE_LAN_COOP
+std::unique_ptr<GameSession>
+GameSession::create_lan_level(const std::string& path)
+{
+  auto game = std::make_unique<GameSession>();
+  game->m_lan_savegame = std::make_unique<Savegame>(ProfileManager::current()->get_current_profile(), "lan");
+  game->m_savegame = game->m_lan_savegame.get();
+  game->m_savegame->get_player_status().reset(1);
+  game->m_savegame->clear_state_table();
+  game->m_levelfile = path;
+  game->skip_intro();
+  game->restart_level();
+  return game;
+}
+
+bool
+GameSession::is_lan_level() const
+{
+  return is_lan_round() && m_currentsector;
+}
+
+bool
+GameSession::has_lan_player(int id) const
+{
+  return id > 0 && static_cast<size_t>(id) <= m_lan_players.size() && m_lan_players[id - 1] != 0;
+}
+
+void
+GameSession::update_lan_players()
+{
+  if (!is_lan_level())
+    return;
+
+  auto& network = lan::session();
+  auto& status = m_savegame->get_player_status();
+  bool removed = false;
+  for (unsigned slot = 0; slot < m_lan_players.size(); ++slot)
+  {
+    const uint32_t generation = network.slot_generation(slot);
+    const int id = static_cast<int>(slot) + 1;
+    if (m_lan_players[slot] != 0 && m_lan_players[slot] != generation)
+    {
+      removed |= on_player_removed(id);
+      m_lan_players[slot] = 0;
+      if (id < status.m_num_players)
+      {
+        status.bonus[id] = BONUS_NONE;
+        status.m_item_pockets[id] = BONUS_NONE;
+      }
+    }
+  }
+  if (removed)
+    m_currentsector->flush_game_objects();
+
+  bool any_guest = false;
+  for (unsigned slot = 0; slot < m_lan_players.size(); ++slot)
+    any_guest |= network.slot_generation(slot) != 0;
+  if (!any_guest)
+  {
+    status.end_temporary_players();
+    return;
+  }
+
+  if (m_game_pause || m_end_sequence ||
+      m_currentsector->get_object_count<Player>([](const Player& player) { return player.is_active(); }) == 0)
+    return;
+
+  bool added = false;
+  for (unsigned slot = 0; slot < m_lan_players.size(); ++slot)
+  {
+    const auto generation = network.slot_generation(slot);
+    if (generation == 0 || m_lan_players[slot] != 0)
+      continue;
+
+    const int id = static_cast<int>(slot) + 1;
+    status.begin_temporary_players();
+    while (status.m_num_players <= id)
+      status.add_player();
+    status.bonus[id] = BONUS_NONE;
+    status.m_item_pockets[id] = BONUS_NONE;
+    if (m_boni_at_start.size() <= static_cast<size_t>(id))
+    {
+      m_boni_at_start.resize(id + 1, BONUS_NONE);
+      m_pockets_at_start.resize(id + 1, BONUS_NONE);
+    }
+    m_boni_at_start[id] = BONUS_NONE;
+    m_pockets_at_start[id] = BONUS_NONE;
+    auto& player = m_currentsector->add<Player>(status, "Tux" + std::to_string(id + 1), id,
+                                               network.controller(id));
+    player.multiplayer_prepare_spawn(true);
+    player.make_temporarily_safe(SAFE_TIME);
+    m_lan_players[slot] = generation;
+    added = true;
+  }
+  if (added)
+    m_currentsector->flush_game_objects();
+}
+
+void
+GameSession::remove_lan_players()
+{
+  if (!is_lan_level())
+    return;
+
+  bool changed = false;
+  for (unsigned slot = 0; slot < m_lan_players.size(); ++slot)
+  {
+    if (m_lan_players[slot] != 0)
+      changed |= on_player_removed(static_cast<int>(slot) + 1);
+  }
+  m_lan_players.fill(0);
+  if (changed)
+    m_currentsector->flush_game_objects();
+  m_savegame->get_player_status().end_temporary_players();
+}
+
+bool
+GameSession::update_lan_pause(const Controller& controller)
+{
+  if (m_game_pause)
+    resume_from_pause();
+  else if (controller.pressed_any(Control::ESCAPE, Control::START) && !MenuManager::instance().is_active())
+  {
+    if (m_level->m_is_in_cutscene && !m_level->m_skip_cutscene)
+      m_lan_skip_requested = true;
+    else if (!m_level->m_suppress_pause_menu && !m_end_sequence)
+      toggle_pause();
+  }
+  return m_game_pause;
+}
+
+float
+GameSession::lan_tick_duration(float duration) const
+{
+  return m_end_sequence && m_end_sequence->is_running() ? duration * 0.5f : duration;
+}
+
+bool
+GameSession::take_lan_skip()
+{
+  return std::exchange(m_lan_skip_requested, false);
+}
+
+void
+GameSession::skip_lan_cutscene()
+{
+  m_level->m_skip_cutscene = true;
+}
+
+void
+GameSession::request_lan_exit()
+{
+  if (std::exchange(m_lan_exit_requested, true))
+    return;
+
+  MenuManager::instance().clear_menu_stack(true);
+  ScreenManager::current()->set_speed(1.f);
+  ScreenManager::current()->pop_screen();
+  SoundManager::current()->stop_sounds();
+}
+
+std::uint64_t
+GameSession::lan_fingerprint() const
+{
+  std::uint64_t hash = 14695981039346656037ull;
+  const auto add = [&hash](std::uint32_t value) {
+    for (unsigned byte = 0; byte < sizeof(value); ++byte)
+    {
+      hash ^= (value >> (byte * 8)) & 0xffu;
+      hash *= 1099511628211ull;
+    }
+  };
+  const auto add_vector = [&add](const Vector& vec) {
+    for (float axis : {vec.x, vec.y})
+    {
+      const auto scaled = std::max(-8000000.f, std::min(axis, 8000000.f)) * 256.f;
+      add(std::isfinite(axis) ? static_cast<std::uint32_t>(std::lround(scaled)) : 0x80000000u);
+    }
+  };
+
+  for (unsigned char letter : m_currentsector->get_name())
+    add(letter);
+  add(m_savegame->get_player_status().coins);
+  add(m_end_sequence != nullptr);
+  for (const auto* player : m_currentsector->get_players())
+  {
+    add(player->get_id());
+    add_vector(player->get_pos());
+    add_vector(player->get_velocity());
+    add(player->is_dead());
+    add(player->is_dying());
+    add(player->is_winning());
+    add(player->get_bonus());
+  }
+  for (const auto& map : m_currentsector->get_objects_by_type<TileMap>())
+  {
+    if (!map.is_solid())
+      continue;
+    add_vector(map.get_offset());
+    for (const auto tile : map.get_tiles())
+      add(tile);
+  }
+  for (const auto& object : m_currentsector->get_objects())
+  {
+    if (const auto* enemy = dynamic_cast<const BadGuy*>(object.get()))
+      add_vector(enemy->get_pos());
+  }
+  return hash == 0 ? 1 : hash;
+}
+#endif
+
 void
 GameSession::restart_level(bool after_death, bool preserve_music)
 {
@@ -232,9 +453,15 @@ GameSession::restart_level(bool after_death, bool preserve_music)
   m_endsequence_timer.stop();
   m_spawn_with_invincibility = false;
 
-  InputManager::current()->reset();
+#ifdef ENABLE_LAN_COOP
+  if (!is_lan_round())
+#endif
+    InputManager::current()->reset();
 
   m_currentsector = nullptr;
+#ifdef ENABLE_LAN_COOP
+  m_lan_players.fill(0);
+#endif
 
   try {
     if (FileSystem::dirname(m_levelfile) == "./") {
@@ -316,6 +543,11 @@ GameSession::restart_level(bool after_death, bool preserve_music)
 	// ScreenManager::current()->pop_screen();
 	//return (-1);
   }
+
+#ifdef ENABLE_LAN_COOP
+  if (is_lan_round())
+    m_currentsector->get_players().at(0)->set_controller(&lan::session().controller(0));
+#endif
 
   if (m_levelintro_shown && !m_skip_intro)
   {
@@ -467,6 +699,13 @@ GameSession::toggle_pause()
 void
 GameSession::abort_level()
 {
+#ifdef ENABLE_LAN_COOP
+  if (is_lan_round())
+  {
+    request_lan_exit();
+    return;
+  }
+#endif
   MenuManager::instance().clear_menu_stack();
   ScreenManager::current()->pop_screen();
 
@@ -585,6 +824,13 @@ GameSession::setup()
 void
 GameSession::leave()
 {
+#ifdef ENABLE_LAN_COOP
+  if (is_lan_round())
+  {
+    remove_lan_players();
+    lan::session().level_left(*this);
+  }
+#endif
   MouseCursor::current()->set_visible(true);
   m_data_table.clear();
 }
@@ -629,6 +875,9 @@ GameSession::update(float dt_sec, const Controller& controller)
   // design choice, if you prefer it not to animate when paused, add `if (!m_game_pause)`).
   m_level->m_stats.update_timers(dt_sec);
 
+#ifdef ENABLE_LAN_COOP
+  update_lan_players();
+#endif
   check_end_conditions();
 
   const auto& players = m_currentsector->get_players();
@@ -768,16 +1017,7 @@ GameSession::update(float dt_sec, const Controller& controller)
     music_object.play_music(LEVEL_MUSIC);
   }
 
-  // Unpause the game if the menu has been closed.
-  if (m_game_pause && !MenuManager::instance().is_active()) {
-    ScreenManager::current()->set_speed(m_speed_before_pause);
-    SoundManager::current()->resume_music();
-    SoundManager::current()->resume_sounds();
-    assert(m_currentsector != nullptr);
-    m_currentsector->play_looping_sounds();
-    m_game_pause = false;
-    MouseCursor::current()->set_visible(false);
-  }
+  resume_from_pause();
 
   if (reset_button) {
     reset_button = false;
@@ -787,6 +1027,21 @@ GameSession::update(float dt_sec, const Controller& controller)
     for (auto* p : m_currentsector->get_players())
       p->kill(true);
   }
+}
+
+void
+GameSession::resume_from_pause()
+{
+  if (!m_game_pause || MenuManager::instance().is_active())
+    return;
+
+  ScreenManager::current()->set_speed(m_speed_before_pause);
+  SoundManager::current()->resume_music();
+  SoundManager::current()->resume_sounds();
+  assert(m_currentsector != nullptr);
+  m_currentsector->play_looping_sounds();
+  m_game_pause = false;
+  MouseCursor::current()->set_visible(false);
 }
 
 IntegrationStatus
@@ -805,6 +1060,13 @@ GameSession::get_status() const
 void
 GameSession::finish(bool win)
 {
+#ifdef ENABLE_LAN_COOP
+  if (is_lan_round())
+  {
+    request_lan_exit();
+    return;
+  }
+#endif
   if (m_end_seq_started)
     return;
   m_end_seq_started = true;

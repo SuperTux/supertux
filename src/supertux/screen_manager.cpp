@@ -18,12 +18,21 @@
 
 #include "supertux/screen_manager.hpp"
 
+#ifdef ENABLE_LAN_COOP
+#  include <optional>
+
+#  include <fmt/format.h>
+#endif
+
 #include "addon/addon_manager.hpp"
 #include "audio/sound_manager.hpp"
 #include "control/input_manager.hpp"
 #include "gui/dialog.hpp"
 #include "gui/menu_manager.hpp"
 #include "gui/mousecursor.hpp"
+#ifdef ENABLE_LAN_COOP
+#  include "math/random.hpp"
+#endif
 #include "object/player.hpp"
 #include "sdk/integration.hpp"
 #include "squirrel/squirrel_virtual_machine.hpp"
@@ -35,14 +44,19 @@
 #include "supertux/game_session.hpp"
 #include "supertux/gameconfig.hpp"
 #include "supertux/globals.hpp"
+#ifdef ENABLE_LAN_COOP
+#  include "supertux/lan_session.hpp"
+#endif
 #include "supertux/level.hpp"
 #include "supertux/menu/menu_storage.hpp"
 #include "supertux/resources.hpp"
 #include "supertux/screen_fade.hpp"
 #include "supertux/sector.hpp"
+#include "util/gettext.hpp"
 #include "util/log.hpp"
 #include "video/compositor.hpp"
 #include "video/drawing_context.hpp"
+#include "video/video_system.hpp"
 
 #include <stdio.h>
 #include <chrono>
@@ -151,6 +165,9 @@ ScreenManager::ScreenManager(VideoSystem& video_system, InputManager& input_mana
 
 ScreenManager::~ScreenManager()
 {
+#ifdef ENABLE_LAN_COOP
+  lan::session().stop();
+#endif
 }
 
 void
@@ -182,7 +199,7 @@ ScreenManager::pop_screen(std::unique_ptr<ScreenFade> screen_fade)
 void
 ScreenManager::set_screen_fade(std::unique_ptr<ScreenFade> screen_fade)
 {
-  if (g_config->transitions_enabled)
+  if (!screen_fade || g_config->transitions_enabled)
   {
     m_screen_fade = std::move(screen_fade);
   }
@@ -277,6 +294,14 @@ ScreenManager::draw(Compositor& compositor, FPS_Stats& fps_statistics)
 {
   assert(!m_screen_stack.empty());
 
+#ifdef ENABLE_LAN_COOP
+  // Cosmetic draw calls must not consume the random stream shared by
+  // gameplay. Peers can render at different rates between simulation ticks.
+  std::optional<Random::PreserveGenerator> random_state;
+  if (get_lan_game())
+    random_state.emplace(graphicsRandom);
+#endif
+
   // draw the actual screen
   m_screen_stack.back()->draw(compositor);
 
@@ -306,9 +331,88 @@ ScreenManager::draw(Compositor& compositor, FPS_Stats& fps_statistics)
 
   MouseCursor::current()->draw(context);
 
-  // render everything
+#ifdef ENABLE_LAN_COOP
+  if (m_lan_client)
+    draw_lan_status(context);
+#endif
+
   compositor.render();
 }
+
+#ifdef ENABLE_LAN_COOP
+void
+ScreenManager::update_lan_connection()
+{
+  auto& network = lan::session();
+  if (network.connected() == m_lan_client)
+    return;
+
+  m_lan_client = network.connected();
+  m_input_manager.reset();
+  m_lan_leave_requested = false;
+  if (m_lan_client)
+  {
+    m_screen_fade.reset();
+    m_menu_manager->clear_menu_stack(true);
+    if (Console::current()->hasFocus())
+      Console::current()->toggle();
+  }
+  else
+  {
+    m_menu_manager->set_menu(MenuStorage::MAIN_MENU, true);
+    m_menu_manager->push_menu(MenuStorage::LAN_MENU, true);
+    if (!network.error().empty())
+      Dialog::show_message(fmt::format(fmt::runtime(_("LAN connection ended.\n{}")), network.error()));
+  }
+}
+
+void
+ScreenManager::draw_lan_status(DrawingContext& context)
+{
+  const auto& network = lan::session();
+  const float center = context.get_width() * 0.5f;
+  const float bottom = context.get_height() - BORDER_Y;
+  if (network.waiting() || network.paused())
+  {
+    context.color().draw_filled_rect(context.get_rect(), Color(0.f, 0.f, 0.f, 0.64f), LAYER_GUI);
+    context.color().draw_text(Resources::normal_font,
+                              network.waiting() ? _("Waiting for the host to start a level…") :
+                                                  _("Paused by the host"),
+                              Vector(center, context.get_height() * 0.5f), ALIGN_CENTER, LAYER_GUI + 1);
+  }
+  const std::string label = fmt::format(fmt::runtime(_("Player {}  ·  Esc to disconnect")), network.player_slot() + 2);
+  const float half_width = Resources::small_font->get_text_width(label) * 0.5f + 6.f;
+  context.color().draw_filled_rect(Rectf(center - half_width, bottom - 4.f, center + half_width,
+                                        bottom + Resources::small_font->get_height()),
+                                   Color(0.f, 0.f, 0.f, 0.75f), LAYER_GUI + 1);
+  context.color().draw_text(Resources::small_font, label, Vector(center, bottom), ALIGN_CENTER, LAYER_GUI + 2);
+}
+
+GameSession*
+ScreenManager::get_lan_game() const
+{
+  auto* game = m_screen_stack.empty() ? nullptr : dynamic_cast<GameSession*>(m_screen_stack.back().get());
+  return game && lan::session().is_level(*game) ? game : nullptr;
+}
+
+bool
+ScreenManager::step_lan_game(GameSession& game, const Controller& host_input, float dt_sec)
+{
+  auto& network = lan::session();
+  if (!network.advance(game, host_input, dt_sec))
+    return false;
+
+  SquirrelVirtualMachine::current()->update(g_game_time);
+  // Only the replicated player controllers drive gameplay. The host menu
+  // controller is handled separately, outside the synchronized step.
+  const Controller menu_input;
+  game.update(dt_sec, menu_input);
+  network.after_step(game);
+  if (m_screen_fade)
+    m_screen_fade->update(dt_sec);
+  return true;
+}
+#endif
 
 void
 ScreenManager::update_gamelogic(float dt_sec)
@@ -320,6 +424,35 @@ ScreenManager::update_gamelogic(float dt_sec)
     m_mobile_controller.update();
     m_mobile_controller.apply(controller);
   }
+
+#ifdef ENABLE_LAN_COOP
+  auto& network = lan::session();
+  if (m_lan_client)
+  {
+    if (m_lan_leave_requested || controller.pressed_any(Control::ESCAPE, Control::START))
+    {
+      network.stop();
+    }
+    else
+    {
+      auto* window = m_video_system.get_window();
+      const bool focused = (SDL_GetWindowFlags(window) & SDL_WINDOW_INPUT_FOCUS) != 0;
+      network.send_input(controller, focused && network.client_playing() && !network.paused());
+    }
+    return;
+  }
+  if (auto* game = get_lan_game())
+  {
+    const bool game_paused = game->update_lan_pause(controller);
+    const bool paused = game_paused || m_menu_manager->is_active() || m_menu_manager->has_dialog();
+    network.set_paused(paused);
+    if (!paused)
+      step_lan_game(*game, controller, seconds_per_step);
+    m_menu_manager->process_input(controller);
+    Console::current()->update(dt_sec);
+    return;
+  }
+#endif
 
   SquirrelVirtualMachine::current()->update(g_game_time);
 
@@ -344,6 +477,11 @@ ScreenManager::process_events()
   m_input_manager.update();
   SDL_Event event;
   auto session = GameSession::current();
+#ifdef ENABLE_LAN_COOP
+  const bool lan_level = m_lan_client || get_lan_game();
+  if (lan_level && Console::current()->hasFocus())
+    Console::current()->toggle();
+#endif
   while (SDL_PollEvent(&event))
   {
     auto window_size = m_video_system.get_window_size();
@@ -411,7 +549,40 @@ ScreenManager::process_events()
         MouseCursor::current()->set_pos(event.motion.x, event.motion.y);
         break;
     }
+#ifdef ENABLE_LAN_COOP
+    // Console commands can mutate the local world outside a network tick.
+    if (lan_level && (event.type == SDL_EVENT_KEY_DOWN || event.type == SDL_EVENT_KEY_UP) &&
+        event.key.scancode == g_config->keyboard_config.reversemap_key(0, Control::CONSOLE))
+      continue;
+#endif
     m_input_manager.process_event(event);
+
+#ifdef ENABLE_LAN_COOP
+    if (m_lan_client)
+    {
+      switch (event.type)
+      {
+        case SDL_EVENT_QUIT: quit(); break;
+        case SDL_EVENT_WINDOW_RESIZED:
+          m_video_system.on_resize(event.window.data1, event.window.data2);
+          on_window_resize();
+          break;
+        case SDL_EVENT_WINDOW_HIDDEN:
+        case SDL_EVENT_WINDOW_FOCUS_LOST: m_input_manager.reset(); break;
+        case SDL_EVENT_KEY_DOWN:
+          if (event.key.key == SDLK_ESCAPE)
+            m_lan_leave_requested = true;
+          else if (event.key.key == SDLK_F11 && !event.key.repeat)
+          {
+            g_config->use_fullscreen = !g_config->use_fullscreen;
+            m_video_system.apply_config();
+          }
+          break;
+        default: break;
+      }
+      continue;
+    }
+#endif
 
 #define LOGMOUSEY(var) VideoSystem::current()->get_viewport().to_logical(0, var).y
     // If the console is focused, try to funnel mouse events into that. Lisp
@@ -446,6 +617,10 @@ ScreenManager::process_events()
 
       case SDL_EVENT_WINDOW_HIDDEN:
       case SDL_EVENT_WINDOW_FOCUS_LOST:
+#ifdef ENABLE_LAN_COOP
+        if (lan_level)
+          m_input_manager.reset();
+#endif
         if (g_config->pause_on_focusloss)
         {
           if (session != nullptr && session->is_active() && !Level::current()->m_suppress_pause_menu)
@@ -518,6 +693,10 @@ ScreenManager::process_events()
       // impractical for users, please add `#ifdef STEAM_BUILD` code around it.
       case SDL_EVENT_JOYSTICK_REMOVED:
       case SDL_EVENT_GAMEPAD_REMOVED:
+#ifdef ENABLE_LAN_COOP
+        if (m_lan_client)
+          break;
+#endif
         if (session != nullptr && session->is_active() && !Level::current()->m_suppress_pause_menu)
         {
           session->toggle_pause();
@@ -634,7 +813,22 @@ void ScreenManager::loop_iter()
 
   bool always_draw = g_debug.draw_redundant_frames || g_config->frame_prediction;
 
-  if (elapsed_time < seconds_per_step && !always_draw) {
+#ifdef ENABLE_LAN_COOP
+  auto& network = lan::session();
+  network.poll();
+  update_lan_connection();
+  network.update_screens();
+  if (!m_actions.empty())
+    handle_screen_switch();
+  if (m_screen_stack.empty())
+    return;
+  const bool pending_network_ticks = m_lan_client && network.client_playing() &&
+                                     network.client_steps_pending() != 0;
+#else
+  constexpr bool pending_network_ticks = false;
+#endif
+
+  if (elapsed_time < seconds_per_step && !always_draw && !pending_network_ticks) {
     // Sleep a bit because not enough time has passed since the previous
     // logical game step
     SDL_Delay(static_cast<Uint32>(1000.0f * (seconds_per_step - elapsed_time)));
@@ -677,21 +871,48 @@ void ScreenManager::loop_iter()
     // In cases which don't affect regular gameplay, such as the
     // end sequence and debugging, dtime can be changed.
     float dtime = seconds_per_step * m_speed * speed_multiplier;
-    g_game_time += dtime;
+#ifdef ENABLE_LAN_COOP
+    if (!m_lan_client && !get_lan_game())
+#endif
+      g_game_time += dtime;
     process_events();
     update_gamelogic(dtime);
     elapsed_time -= seconds_per_step;
   }
+
+  bool advanced_network_game = false;
+#ifdef ENABLE_LAN_COOP
+  if (m_lan_client && network.client_playing())
+  {
+    if (auto* game = get_lan_game())
+    {
+      constexpr unsigned s_max_ticks_per_frame = 12;
+      const unsigned ticks = std::min(network.client_steps_pending(), s_max_ticks_per_frame);
+      for (unsigned i = 0; i < ticks && m_actions.empty(); ++i)
+      {
+        if (!step_lan_game(*game, m_input_manager.get_controller(), seconds_per_step))
+          break;
+        advanced_network_game = true;
+      }
+    }
+  }
+#endif
 
   // When the game is laggy, real time may be >1 step after the game time
   // To avoid predicting positions too far ahead, when using frame prediction,
   // limit the draw time offset to at most one step.
   float time_offset = m_speed * speed_multiplier * std::min(elapsed_time, seconds_per_step);
 
-  if (((steps > 0 && !m_screen_stack.empty())
-      || always_draw) && m_actions.empty() || m_screen_fade) {
+  const bool have_frame = (steps > 0 || advanced_network_game) && !m_screen_stack.empty();
+  if (((have_frame || always_draw) && m_actions.empty()) || m_screen_fade) {
     // Draw a frame
-    Compositor compositor(m_video_system, g_config->frame_prediction ? time_offset : 0.0f);
+    bool predict_frame = g_config->frame_prediction;
+#ifdef ENABLE_LAN_COOP
+    // Extrapolating from local wall time gives different predictions on peers
+    // and continues to move the picture while its simulation is paused.
+    predict_frame = predict_frame && !m_lan_client && !get_lan_game();
+#endif
+    Compositor compositor(m_video_system, predict_frame ? time_offset : 0.0f);
     draw(compositor, *m_fps_statistics);
     m_fps_statistics->report_frame();
   }
@@ -699,6 +920,13 @@ void ScreenManager::loop_iter()
   SoundManager::current()->update();
 
   handle_screen_switch();
+#ifdef ENABLE_LAN_COOP
+  if (!m_screen_stack.empty())
+  {
+    update_lan_connection();
+    network.update_screens();
+  }
+#endif
 
 #ifdef __EMSCRIPTEN__
   EM_ASM({

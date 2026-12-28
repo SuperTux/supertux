@@ -16,6 +16,8 @@
 
 #include "supertux/menu/menu_storage.hpp"
 
+#include "config.h"
+
 #include <assert.h>
 
 #include "supertux/menu/addon_menu.hpp"
@@ -40,6 +42,9 @@
 #include "supertux/menu/integrations_menu.hpp"
 #include "supertux/menu/joystick_menu.hpp"
 #include "supertux/menu/keyboard_menu.hpp"
+#ifdef ENABLE_LAN_COOP
+#  include "supertux/menu/lan_menu.hpp"
+#endif
 #include "supertux/menu/language_menu.hpp"
 #include "supertux/menu/main_menu.hpp"
 #include "supertux/menu/multiplayer_menu.hpp"
@@ -82,6 +87,14 @@ MenuStorage::create(MenuId menu_id)
   {
     case MAIN_MENU:
       return std::make_unique<MainMenu>();
+
+#ifdef ENABLE_LAN_COOP
+    case LAN_MENU:
+      return std::make_unique<LanMenu>(false);
+
+    case INGAME_LAN_MENU:
+      return std::make_unique<LanMenu>(true);
+#endif
 
     case LANGUAGE_MENU:
       return std::make_unique<LanguageMenu>();

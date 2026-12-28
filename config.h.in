@@ -26,6 +26,7 @@
 
 #cmakedefine HAVE_CURL
 #cmakedefine ENABLE_NETWORKING
+#cmakedefine ENABLE_LAN_COOP
 
 #if defined(HAVE_CURL) && defined(ENABLE_NETWORKING)
 # define NETWORKING

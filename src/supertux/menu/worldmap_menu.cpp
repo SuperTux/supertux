@@ -16,8 +16,13 @@
 
 #include "supertux/menu/worldmap_menu.hpp"
 
+#include "config.h"
+
 #include "gui/menu_item.hpp"
 #include "gui/menu_manager.hpp"
+#ifdef ENABLE_LAN_COOP
+#  include "supertux/lan_session.hpp"
+#endif
 #include "supertux/menu/menu_storage.hpp"
 #include "supertux/screen_fade.hpp"
 #include "supertux/screen_manager.hpp"
@@ -28,6 +33,10 @@ WorldmapMenu::WorldmapMenu()
   add_label(_("Pause"));
   add_hl();
   add_entry(MNID_RETURNWORLDMAP, _("Continue"));
+#ifdef ENABLE_LAN_COOP
+  if (lan::session().hosting())
+    add_submenu(_("LAN Co-op"), MenuStorage::INGAME_LAN_MENU);
+#endif
   add_submenu(_("Options"), MenuStorage::INGAME_OPTIONS_MENU);
   add_hl();
   add_entry(MNID_QUITWORLDMAP, _("Leave World"));
