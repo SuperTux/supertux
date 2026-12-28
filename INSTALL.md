@@ -9,7 +9,8 @@ Categories:
 - [Compiling](#compiling)
   - [Requirements](#requirements)
   - [Unix and Unix-like (Linux/MacOS/\*BSD)](#linuxunix-using-cmake)
-  - [Windows](#windows-using-cmake-and-visual-studio)
+  - [Windows using Visual Studio](#windows-using-cmake-and-visual-studio)
+  - [Windows using MSYS2](#windows-using-msys2)
 
 Binaries
 --------
@@ -46,7 +47,7 @@ Compiling
 To build SuperTux from source, you need to have a number of tools and
 libraries installed.
 
-One of these tools is CMake, preferrably with the latest version.
+One of these tools is CMake, preferably with the latest version.
 
 The libraries are listed in the [vcpkg manifest file](vcpkg.json).
 - On Linux, install the development package for all of those libraries.
@@ -63,6 +64,16 @@ For ease of use, here are some installation lines for some Linux distributions:
 - Ubuntu 22.xx or later:
   ```
   sudo apt-get update && sudo apt-get install -y cmake build-essential libogg-dev libvorbis-dev libopenal-dev libsdl3-dev libsdl3-image-dev libfreetype6-dev libraqm-dev libcurl4-openssl-dev libglew-dev libharfbuzz-dev libfribidi-dev libglm-dev zlib1g-dev libfmt-dev libsdl3-ttf-dev libphysfs-dev
+  ```
+
+* Fedora:
+  ```
+  sudo dnf install -y cmake gcc gcc-c++ make git ninja-build libogg-devel libvorbis-devel openal-soft-devel SDL3-devel SDL3_image-devel SDL3_ttf-devel freetype-devel libraqm-devel libcurl-devel glew-devel harfbuzz-devel fribidi-devel glm-devel zlib-devel fmt-devel physfs-devel
+  ```
+
+- openSUSE:
+  ```
+  sudo zypper install -y cmake gcc gcc-c++ make git ninja libogg-devel libvorbis-devel openal-soft-devel SDL3-devel SDL3_image-devel SDL3_ttf-devel freetype2-devel libraqm-devel libcurl-devel glew-devel harfbuzz-devel fribidi-devel glm-devel zlib-devel fmt-devel libphysfs-devel
   ```
 
 - ArchLinux (using sudo, as of August 28th 2024)
@@ -170,6 +181,29 @@ For more CMake options, look at end of the Linux/UNIX build section.
 7. You can now run the game by going to that SuperTux folder and
    running `run_supertux2.bat`. You can also use `run_supertux2_portable.bat`
    instead to store configuration files inside of the SuperTux installation.
+
+### Windows using MSYS2
+
+**Note:** So far, SuperTux has only been tested with the MSYS2 CLANG64 environment.
+
+Install the dependencies using these commands. Pacboy is used to make packages universal across MSYS2 environments.
+```
+pacman -S pactoys
+pacboy -S --needed cmake libogg libvorbis openal sdl3 sdl3-image sdl3-ttf freetype libraqm curl openssl glew harfbuzz fribidi glm zlib fmt physfs ninja
+```
+Once dependencies are installed:
+
+1. Unpack the SuperTux source pack or get the source with git (`git clone --recurse-submodules https://github.com/SuperTux/supertux.git`).
+
+2. Create a new `build` directory in the root of the SuperTux source code directory.
+
+3. Open an MSYS2 terminal window and navigate to the newly created build directory.
+
+4. Run `cmake .. -DCMAKE_BUILD_TYPE=Release -GNinja`
+
+5. Run `ninja`
+
+6. You may now run the game by invoking  `./supertux` in the `build` directory.
 
 ### Other platforms
 

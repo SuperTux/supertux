@@ -174,7 +174,6 @@
     (level
       (z-pos 50)
       (level "between_glaciers.stl")
-      (color 1 1 0)
       (sprite "/images/worldmap/common/bonusdot.sprite")
       (x 44)
       (y 78)

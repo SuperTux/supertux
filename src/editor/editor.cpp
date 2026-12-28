@@ -57,6 +57,7 @@
 #include "sdk/integration.hpp"
 #include "sprite/sprite_manager.hpp"
 #include "supertux/constants.hpp"
+#include "supertux/console.hpp"
 #include "supertux/game_manager.hpp"
 #include "supertux/gameconfig.hpp"
 #include "supertux/globals.hpp"
@@ -146,14 +147,14 @@ Editor::Editor() :
   m_leveltested(false),
   m_after_setup(false),
   m_tileset(nullptr),
-  m_has_deprecated_tiles(false),
   m_widgets(),
   m_controls(),
   m_post_save(nullptr),
   m_overlay_widget(),
   m_toolbox_widget(),
-  m_toolbar_widget(),
   m_layers_widget(),
+  m_toolbar_widget(),
+  m_tile_converter(new EditorTileConverter),
   m_selected_object(),
   m_testing_disabled(false),
   m_enabled(false),
@@ -229,10 +230,6 @@ Editor::draw(Compositor& compositor)
       widget->draw(context);
     }
 
-    m_toolbar_widget->draw(context);
-    m_overlay_widget->draw_tilemap_outer_shading(context);
-    m_overlay_widget->draw_tilemap_border(context);
-
     if (get_properties_panel_visible())
     {
       context.color().set_blur(g_config->editor_blur);
@@ -273,10 +270,8 @@ Editor::draw(Compositor& compositor)
           context.scale(camera.get_current_scale());
 
           const Rectf& bbox = moving_selected_obj->get_bbox();
-          context.color().draw_line(bbox.p1() - Vector(10.f, 10.f), bbox.p1() - Vector(0.f, 10.f), Color::WHITE, LAYER_GUI + 1);
-          context.color().draw_line(bbox.p1() - Vector(10.f, 10.f), bbox.p1() - Vector(10.f, 0.f), Color::WHITE, LAYER_GUI + 1);
-          context.color().draw_line(bbox.p2() + Vector(10.f, 10.f), bbox.p2() + Vector(0.f, 10.f), Color::WHITE, LAYER_GUI + 1);
-          context.color().draw_line(bbox.p2() + Vector(10.f, 10.f), bbox.p2() + Vector(10.f, 0.f), Color::WHITE, LAYER_GUI + 1);
+          context.color().draw_rect(bbox.grown(10.f), Color::WHITE, LAYER_GUI + 1);
+          
           context.color().draw_line(Vector(bbox.get_right() + 10.f, bbox.get_top() - 10.f),
                                     Vector(bbox.get_right() + 10.f, bbox.get_top()),
                                     Color::WHITE, LAYER_GUI + 1);
@@ -304,11 +299,7 @@ Editor::draw(Compositor& compositor)
     constexpr float LINE_THICKNESS = 1.f;
     Rectf border_rect = Rectf{SCREEN_WIDTH - 128.f - LINE_THICKNESS, 0,
                               SCREEN_WIDTH - 128.f, static_cast<float>(SCREEN_HEIGHT - 32.f)};
-    Color line_color = g_config->editorcolor;
-    line_color.red -= 0.2;
-    line_color.green -= 0.2;
-    line_color.blue -= 0.2;
-    line_color.alpha -= 0.2;
+    Color line_color = (g_config->editorcolor - Color(0.2, 0.2, 0.2, 0.2)).validate();
     context.color().draw_filled_rect(border_rect, line_color, LAYER_GUI + 1);
 
     Rectf shadow_rect = border_rect;
@@ -620,46 +611,49 @@ Editor::test_level(const std::optional<std::pair<std::string, Vector>>& test_pos
     return;
   }
 
-  Tile::draw_editor_images = false;
-  Compositor::s_render_lighting = true;
-
-  std::unique_ptr<World> owned_world;
-  World* current_world = m_world.get();
-
-  if (!g_config->max_viewport && g_config->editor_max_viewport)
-    VideoSystem::current()->get_viewport().force_full_viewport(false);
-
-  m_leveltested = true;
-  if ((m_level && !current_world) || m_levelfile == "")
+  check_save_prerequisites([this, test_pos]()
   {
-    GameManager::current()->start_level(m_level.get(), test_pos, true);
-    return;
-  }
+    Tile::draw_editor_images = false;
+    Compositor::s_render_lighting = true;
 
-  std::string backup_filename = get_autosave_from_levelname(m_levelfile);
-  std::string directory = get_level_directory();
+    std::unique_ptr<World> owned_world;
+    World* current_world = m_world.get();
 
-  // This is jank to get an owned World pointer, GameManager/World
-  // could probably need a refactor to handle this better.
-  if (!current_world) {
-    owned_world = World::from_directory(directory);
-    current_world = owned_world.get();
-  }
+    if (!g_config->max_viewport && g_config->editor_max_viewport)
+      VideoSystem::current()->get_viewport().force_full_viewport(false);
 
-  m_autosave_levelfile = FileSystem::join(directory, backup_filename);
-  m_level->save(m_autosave_levelfile);
-  m_time_since_last_save = 0.f;
+    m_leveltested = true;
+    if ((m_level && !current_world) || m_levelfile == "")
+    {
+      GameManager::current()->start_level(m_level.get(), test_pos, true);
+      return;
+    }
 
-  if (!m_level->is_worldmap())
-  {
-    // TODO: After LevelSetScreen is removed, this should return a boolean indicating whether load was successful.
-    //       If not, call reactivate().
-    GameManager::current()->start_level(*current_world, backup_filename, test_pos, true);
-  }
-  else if (!GameManager::current()->start_worldmap(*current_world, m_autosave_levelfile, test_pos))
-  {
-    reactivate();
-  }
+    std::string backup_filename = get_autosave_from_levelname(m_levelfile);
+    std::string directory = get_level_directory();
+
+    // This is jank to get an owned World pointer, GameManager/World
+    // could probably need a refactor to handle this better.
+    if (!current_world) {
+      owned_world = World::from_directory(directory);
+      current_world = owned_world.get();
+    }
+
+    m_autosave_levelfile = FileSystem::join(directory, backup_filename);
+    m_level->save(m_autosave_levelfile);
+    m_time_since_last_save = 0.f;
+
+    if (!m_level->is_worldmap())
+    {
+      // TODO: After LevelSetScreen is removed, this should return a boolean indicating whether load was successful.
+      //       If not, call reactivate().
+      GameManager::current()->start_level(*current_world, backup_filename, test_pos, true);
+    }
+    else if (!GameManager::current()->start_worldmap(*current_world, m_autosave_levelfile, test_pos))
+    {
+      reactivate();
+    }
+  });
 }
 
 void
@@ -713,10 +707,7 @@ Editor::esc_press()
 void
 Editor::update_keyboard(const Controller& controller)
 {
-  if (!m_enabled)
-    return;
-
-  if (MenuManager::instance().is_active() || MenuManager::instance().has_dialog())
+  if(!has_focus())
     return;
 
   const bool* keys = nullptr;
@@ -863,15 +854,7 @@ Editor::set_level(std::unique_ptr<Level> level, bool reset)
   if (!reset) return;
 
   // Warn the user if any deprecated tiles are used throughout the level
-  check_deprecated_tiles();
-  if (m_has_deprecated_tiles)
-  {
-    std::string message = _("This level contains deprecated tiles.\nIt is strongly recommended to replace all deprecated tiles\nto avoid loss of compatibility in future versions.");
-    if (!g_config->editor_show_deprecated_tiles)
-      message += "\n\n" + _("Tip: Turn on \"Show Deprecated Tiles\" from the level editor menu.");
-
-    Dialog::show_message(message);
-  }
+  m_tile_converter->check_deprecated_tiles(/* first_check = */ true);
 }
 
 void
@@ -1025,94 +1008,6 @@ Editor::check_unsaved_changes(const std::function<void ()>& action)
 }
 
 void
-Editor::check_deprecated_tiles(bool focus)
-{
-  // Check for any deprecated tiles, used throughout the entire level
-  m_has_deprecated_tiles = false;
-  for (const auto& sector : m_level->get_sectors())
-  {
-    for (auto& tilemap : sector->get_objects_by_type<TileMap>())
-    {
-      int pos = -1;
-      for (const uint32_t& tile_id : tilemap.get_tiles())
-      {
-        pos++;
-        if (m_tileset->get(tile_id).is_deprecated())
-        {
-          // Focus on deprecated tile
-          if (focus)
-          {
-            set_sector(sector.get());
-            m_layers_widget->set_selected_tilemap(&tilemap);
-
-            const int width = tilemap.get_width();
-            m_sector->get_camera().set_translation_centered(Vector(pos % width, pos / width) * 32.f);
-            keep_camera_in_bounds();
-          }
-
-          m_has_deprecated_tiles = true;
-          return;
-        }
-      }
-    }
-  }
-}
-
-void
-Editor::convert_tiles_by_file(const std::string& file)
-{
-  std::unordered_map<int, int> tiles;
-
-  try
-  {
-    IFileStream in(file);
-    if (!in.good())
-      throw std::runtime_error("Error opening file stream!");
-
-    int a, b;
-    std::string delimiter;
-    while (in >> a >> delimiter >> b)
-    {
-      if (delimiter != "->")
-        throw std::runtime_error("Expected '->' delimiter!");
-
-      tiles[a] = b;
-    }
-  }
-  catch (std::exception& err)
-  {
-    log_warning << "Couldn't parse conversion file '" << file << "': " << err.what() << std::endl;
-    return;
-  }
-
-  for (const auto& sector : m_level->get_sectors())
-  {
-    for (auto& tilemap : sector->get_objects_by_type<TileMap>())
-    {
-      tilemap.save_state();
-      // Can't use change_all(), if there's like `1 -> 2`and then
-      // `2 -> 3`, it'll do a double replacement
-      for (int x = 0; x < tilemap.get_width(); x++)
-      {
-        for (int y = 0; y < tilemap.get_height(); y++)
-        {
-          auto tile = tilemap.get_tile_id(x, y);
-          try
-          {
-            tilemap.change(x, y, tiles.at(tile));
-          }
-          catch (std::out_of_range&)
-          {
-            // Expected for tiles that don't need to be replaced
-          }
-        }
-      }
-      tilemap.check_state();
-    }
-  }
-}
-
-void
 Editor::leave()
 {
   MouseCursor::current()->set_icon(nullptr);
@@ -1158,6 +1053,10 @@ Editor::setup()
       set_world(std::move(
         World::from_directory(FileSystem::dirname(g_config->editor_last_edited_level))));
       set_level(FileSystem::basename(g_config->editor_last_edited_level));
+    }
+    else if (!m_levelfile.empty())
+    {
+      set_level(LevelParser::from_file(m_levelfile, false, true), true);
     }
     else
     {
@@ -1206,11 +1105,28 @@ Editor::on_window_resize()
   }
 }
 
+bool
+Editor::has_focus() const
+{
+  if (!m_enabled || !m_levelloaded)
+    return false;
+
+  const auto& menu_manager = MenuManager::instance();
+  if (menu_manager.is_active() || menu_manager.has_dialog())
+    return false;
+
+  auto console = Console::current();
+  if (console && console->hasFocus())
+    return false;
+
+  return true;
+}
+
 void
 Editor::event(const SDL_Event& ev)
 {
-  if (!m_enabled || !m_levelloaded ||
-      MenuManager::current()->is_active() || MenuManager::current()->has_dialog()) return;
+  if (!has_focus())
+    return;
 
   for(const auto& control : m_controls)
     if (control->event(ev))

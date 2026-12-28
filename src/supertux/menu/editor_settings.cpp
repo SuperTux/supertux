@@ -56,10 +56,11 @@ EditorSettings::EditorSettings()
   add_toggle(-1, _("Show Toolbar"), &(g_config->editor_show_toolbar_widgets));
   add_toggle(-1, _("Remember Last Level"), &(g_config->editor_remember_last_level));
   add_toggle(MNID_PREFER_FULL_VIEWPORT, _("Prefer Full Viewport"), &(g_config->editor_max_viewport));
-  add_intfield(_("Blur Amount"), &(g_config->editor_blur), -1, true, ItemIntFieldRange{0, 67});
+  add_intfield(_("Blur Amount"), &(g_config->editor_blur), -1, true, ItemIntFieldRange{0, 16});
   add_textfield(_("Preferred Text Editor"), &(g_config->preferred_text_editor));
   if (g_config->editor_undo_tracking)
   {
+    // l10n: This is a noun (specifies the number of entries in the undo stack)
     add_intfield(_("Undo Stack Size"), &(g_config->editor_undo_stack_size), -1, true);
   }
   add_intfield(_("Autosave Frequency"), &(g_config->editor_autosave_frequency));

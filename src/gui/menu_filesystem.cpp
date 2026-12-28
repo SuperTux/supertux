@@ -61,7 +61,7 @@ FileSystemMenu::~FileSystemMenu()
 void
 FileSystemMenu::refresh_items()
 {
-  m_items.clear();
+  clear();
   m_directories.clear();
   m_files.clear();
   m_directory = FileSystem::normalize(m_directory);
@@ -122,7 +122,7 @@ FileSystemMenu::refresh_items()
   add_hl();
   add_back(_("Cancel"));
 
-  m_active_item = 2;
+  set_active_item(2);
 
   // Re-center menu
   on_window_resize();

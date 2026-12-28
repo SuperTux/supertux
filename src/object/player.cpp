@@ -1670,7 +1670,11 @@ Player::handle_input()
 
   /* Shoot! */
   auto active_bullets = Sector::get().get_object_count<Bullet>([this](const Bullet& b){ return &b.get_player() == this; });
-  if (m_controller->pressed(Control::ACTION) && (get_bonus() == BONUS_FIRE || get_bonus() == BONUS_ICE) && !just_grabbed) {
+  // On touchscreen, pressing Action while carrying something drops it (see below),
+  // so don't also shoot at the object that is being dropped.
+  const bool action_drops_object = m_controller->is_touchscreen() && m_grabbed_object;
+  if (m_controller->pressed(Control::ACTION) && (get_bonus() == BONUS_FIRE || get_bonus() == BONUS_ICE) &&
+      !just_grabbed && !action_drops_object) {
     if ((get_bonus() == BONUS_FIRE && active_bullets < MAX_FIRE_BULLETS) ||
         (get_bonus() == BONUS_ICE  && active_bullets < MAX_ICE_BULLETS))
     {
@@ -3190,6 +3194,7 @@ Player::register_class(ssq::VM& vm)
   cls.addFunc("enable_fancy_idling", &Player::enable_fancy_idling);
   cls.addFunc("disable_fancy_idling", &Player::disable_fancy_idling);
   cls.addFunc("walk", &Player::walk);
+  cls.addFunc("on_ground", &Player::on_ground);
   cls.addFunc("set_dir", &Player::set_dir);
   cls.addFunc("set_visible", &Player::set_visible);
   cls.addFunc("get_visible", &Player::get_visible);

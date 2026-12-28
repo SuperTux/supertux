@@ -27,6 +27,8 @@
         background.set_color2(0, 0, 0.4);
         parallax1.set_color(0.32, 0.42, 0.5, 1);
         parallax2.set_color(0.125, 0.18, 0.35, 1);
+        parallax3.set_color(0.1, 0.1, 0.25, 1);
+        clouds.set_color(0.15, 0.15, 0.3, 1);
         skybox.set_image(\"images/background/misc/skybox_night.png\");
 
         // change music

@@ -505,13 +505,17 @@ void
 EditorOverlayWidget::replace()
 {
   auto tilemap = m_editor.get_selected_tilemap();
+  
+  if (!tilemap)
+    return;
+
   auto tiles = m_editor.get_selected_tiles();
   auto tiles_width = tiles->m_width;
   auto tiles_height = tiles->m_height;
 
-  uint32_t replace_tile = tilemap->get_tile_id(m_hovered_tile);
-
   if (tiles_width == 0 || tiles_height == 0) return;
+
+  uint32_t replace_tile = tilemap->get_tile_id(m_hovered_tile);
 
   // Don't do anything if the old and new tiles are the same tile.
   if (tiles_width == 1 && tiles_height == 1 && replace_tile == tiles->pos(0, 0)) return;
@@ -1086,7 +1090,11 @@ EditorOverlayWidget::on_mouse_button_up(const SDL_MouseButtonEvent& button)
         m_rectangle_preview->m_tiles.clear();
       }
 
-      m_editor.get_selected_tilemap()->check_state();
+      auto selected_tilemap = m_editor.get_selected_tilemap();
+      if (selected_tilemap != nullptr)
+      {
+        selected_tilemap->check_state();
+      }
     }
     else
     {
@@ -1290,12 +1298,16 @@ EditorOverlayWidget::update_pos()
 
   if (m_last_hovered_tile != m_hovered_tile)
   {
-    const uint32_t hovered_id = m_editor.get_selected_tilemap()->get_tile_id(m_hovered_tile);
-    if ((!m_dragging || hovered_id != 0) &&
-        m_editor.get_selected_tiles()->pos(0, 0) == 0 && // Erasing
-        m_editor.get_selected_tilemap()->get_tile_id(m_last_hovered_tile) != hovered_id)
+    auto selected_tilemap = m_editor.get_selected_tilemap();
+    if (selected_tilemap)
     {
-      update_autotileset();
+      const uint32_t hovered_id = selected_tilemap->get_tile_id(m_hovered_tile);
+      if ((!m_dragging || hovered_id != 0) &&
+          m_editor.get_selected_tiles()->pos(0, 0) == 0 && // Erasing
+          selected_tilemap->get_tile_id(m_last_hovered_tile) != hovered_id)
+      {
+        update_autotileset();
+      }
     }
 
     m_last_hovered_tile = m_hovered_tile;
@@ -1308,12 +1320,16 @@ EditorOverlayWidget::update_pos()
 void
 EditorOverlayWidget::update_autotileset()
 {
+  auto selected_tilemap = m_editor.get_selected_tilemap();
+  if (!selected_tilemap)
+    return;
+
   AutotileSet* old_autotileset = get_current_autotileset();
   auto selected_tiles = m_editor.get_selected_tiles();
 
   if (selected_tiles->pos(0, 0) == 0) // Erasing
   {
-    const uint32_t current_tile = m_editor.get_selected_tilemap()->get_tile_id(m_hovered_tile);
+    const uint32_t current_tile = selected_tilemap->get_tile_id(m_hovered_tile);
     m_available_autotilesets = m_editor.get_tileset()->get_autotilesets_from_tile(current_tile);
   }
   else
@@ -1449,6 +1465,7 @@ EditorOverlayWidget::draw_tile_grid(DrawingContext& context, int tile_size, bool
   {
     context.color().draw_line(from, to, col, current_tm->get_layer());
   };
+
   if (draw_shadow)
   {
     Vector viewport_scale = VideoSystem::current()->get_viewport().get_scale();
@@ -1499,10 +1516,8 @@ EditorOverlayWidget::draw_tilemap_border(DrawingContext& context)
   Vector start = tile_screen_pos( Vector(0, 0) );
   Vector end = tile_screen_pos( Vector(static_cast<float>(current_tm->get_width()),
                                        static_cast<float>(current_tm->get_height())) );
-  context.color().draw_line(start, Vector(start.x, end.y), Color(1, 0, 1), current_tm->get_layer());
-  context.color().draw_line(start, Vector(end.x, start.y), Color(1, 0, 1), current_tm->get_layer());
-  context.color().draw_line(Vector(start.x, end.y), end, Color(1, 0, 1), current_tm->get_layer());
-  context.color().draw_line(Vector(end.x, start.y), end, Color(1, 0, 1), current_tm->get_layer());
+  Rectf rect = Rectf(start, end);
+  context.color().draw_rect(rect, Color(1, 0, 1), current_tm->get_layer());
 }
 
 void
@@ -1534,10 +1549,10 @@ EditorOverlayWidget::draw_tilemap_outer_shading(DrawingContext& context)
 void
 EditorOverlayWidget::draw_path(DrawingContext& context)
 {
-  if (!m_edited_path) return;
-  if (!m_selected_object) return;
-  if (!m_selected_object->is_valid()) return;
-  if (!m_edited_path->is_valid()) return;
+  if (!m_edited_path || !m_edited_path->is_valid())
+    return;
+  if (!m_selected_object || !m_selected_object->is_valid())
+    return;
 
   auto path_nodes = m_edited_path->get_path().m_nodes;
 
@@ -1602,6 +1617,9 @@ EditorOverlayWidget::draw(DrawingContext& context)
     }
   }
 
+  draw_tilemap_outer_shading(context);
+  draw_tilemap_border(context);
+
   m_object_tip->draw(context, m_mouse_pos);
 
   // Draw zoom indicator.
@@ -1626,7 +1644,7 @@ EditorOverlayWidget::draw(DrawingContext& context)
   {
     // Deprecated tiles in active tilemaps should have indication, when hovered
     auto sel_tilemap = m_editor.get_selected_tilemap();
-    if (m_editor.get_tileset()->get(sel_tilemap->get_tile_id(m_hovered_tile)).is_deprecated())
+    if (sel_tilemap && m_editor.get_tileset()->get(sel_tilemap->get_tile_id(m_hovered_tile)).is_deprecated())
       context.color().draw_text(Resources::normal_font, "!",
                                 tp_to_sp(Vector(static_cast<int>(m_hovered_tile.x), static_cast<int>(m_hovered_tile.y))) + Vector(16, 8),
                                 ALIGN_CENTER, LAYER_GUI - 10, Color::RED);

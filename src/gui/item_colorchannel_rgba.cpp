@@ -21,6 +21,7 @@
 #include "math/util.hpp"
 #include "supertux/resources.hpp"
 #include "video/drawing_context.hpp"
+#include "video/video_system.hpp"
 
 namespace {
 
@@ -163,6 +164,8 @@ ItemColorChannelRGBA::remove_char()
 void
 ItemColorChannelRGBA::process_action(const MenuAction& action)
 {
+  MenuItem::process_action(action);
+
   switch (action)
   {
     case MenuAction::REMOVE:
@@ -196,4 +199,16 @@ Color
 ItemColorChannelRGBA::get_color() const
 {
   return m_channel;
+}
+
+void
+ItemColorChannelRGBA::activate()
+{
+  SDL_StartTextInput(VideoSystem::current()->get_window());
+}
+
+void
+ItemColorChannelRGBA::deactivate()
+{
+  SDL_StopTextInput(VideoSystem::current()->get_window());
 }

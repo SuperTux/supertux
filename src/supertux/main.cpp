@@ -23,6 +23,7 @@
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_init.h>
+#include <SDL3/SDL_touch.h>
 #include <SDL3_image/SDL_image.h>
 #include <SDL3_ttf/SDL_ttf.h>
 #include <physfs.h>
@@ -182,7 +183,18 @@ PhysfsSubsystem::PhysfsSubsystem(const char* argv0,
   m_datadir(),
   m_userdir()
 {
-  if (!PHYSFS_init(argv0))
+  int physfs_init_success = 0;
+
+#ifdef __ANDROID__
+  PHYSFS_AndroidInit androidInit;
+  androidInit.jnienv = SDL_GetAndroidJNIEnv();
+  androidInit.context = SDL_GetAndroidActivity();
+  physfs_init_success = PHYSFS_init((const char*)(&androidInit));
+#else
+  physfs_init_success = PHYSFS_init(argv0); 
+#endif
+
+  if (!physfs_init_success)
   {
     std::stringstream msg;
     msg << "Couldn't initialize physfs: " << physfsutil::get_last_error();
@@ -303,20 +315,29 @@ void PhysfsSubsystem::find_mount_userdir()
   {
     m_userdir = env_userdir;
   }
+  else if (const char* physfs_prefdir =
+             PHYSFS_getPrefDir("SuperTux", "supertux2"))
+  {
+    m_userdir = physfs_prefdir;
+  }
   else
   {
-    m_userdir = PHYSFS_getPrefDir("SuperTux","supertux2");
+    throw std::runtime_error(
+      fmt::format("Failed to determine userdir directory: {}",
+                  physfsutil::get_last_error()));
   }
 //Kept for backwards-compatability only, hence the silence
 #ifdef __GNUC__
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
-std::string physfs_userdir = PHYSFS_getUserDir();
+const char* physfs_userdir = PHYSFS_getUserDir();
 #ifdef __GNUC__
 #pragma GCC diagnostic pop
 #endif
 
+if (physfs_userdir != nullptr)
+{
 #ifndef __HAIKU__
 #ifdef _WIN32
 std::string olduserdir = FileSystem::join(physfs_userdir, PACKAGE_NAME);
@@ -365,6 +386,7 @@ if (FileSystem::is_directory(olduserdir)) {
   }
 }
 #endif
+}
 
 #ifdef __EMSCRIPTEN__
   m_userdir = "/home/web_user/.local/share/supertux2/";
@@ -476,17 +498,21 @@ SDLSubsystem::SDLSubsystem()
   {
     std::stringstream msg;
     msg << "Couldn't initialize SDL: " << SDL_GetError();
+    SDL_ClearError();
     throw std::runtime_error(msg.str());
   }
 
 #ifdef __ANDROID__
-  g_config->mobile_controls = SDL_GetNumTouchDevices() > 0;
+  int num_touch_devices;
+  SDL_GetTouchDevices(&num_touch_devices);
+  g_config->mobile_controls = (num_touch_devices > 0);
 #endif
 
-  if (TTF_Init() < 0)
+  if (!TTF_Init())
   {
     std::stringstream msg;
     msg << "Couldn't initialize SDL TTF: " << SDL_GetError();
+    SDL_ClearError();
     throw std::runtime_error(msg.str());
   }
 
@@ -631,7 +657,7 @@ Main::launch_game(const CommandLineArguments& args)
     {
       // PhysFS doesn't like relative paths
 #ifdef WIN32
-      std::wstring wpath = std::filesystem::weakly_canonical({ start_level });
+      std::wstring wpath = std::filesystem::weakly_canonical({ start_level }).generic_wstring();
       std::wstring_convert<std::codecvt_utf8<wchar_t>, wchar_t> converter;
       start_level = converter.to_bytes(wpath);
 #else
@@ -694,7 +720,7 @@ Main::launch_game(const CommandLineArguments& args)
         if (g_config->tux_spawn_pos)
         {
           // FIXME: Specify start pos for multiple players
-          session->get_current_sector().get_players()[0]->set_pos(*g_config->tux_spawn_pos);
+          session->set_start_pos(args.sector.value_or(DEFAULT_SECTOR_NAME), *g_config->tux_spawn_pos);
         }
         session->restart_level();
         m_screen_manager->push_screen(std::move(session));
@@ -778,7 +804,7 @@ Main::run(int argc, char** argv)
     }
 
 #ifdef __ANDROID__
-    m_physfs_subsystem.reset(new PhysfsSubsystem(argv[0], args.datadir, SDL_AndroidGetExternalStoragePath()));
+    m_physfs_subsystem.reset(new PhysfsSubsystem(argv[0], args.datadir, SDL_GetAndroidExternalStoragePath()));
 #else
     m_physfs_subsystem.reset(new PhysfsSubsystem(argv[0], args.datadir, args.userdir));
 #endif
@@ -871,8 +897,8 @@ Main::release_check()
     std::string latest_ver;
     if (mapping.get("latest", latest_ver) && latest_ver != PACKAGE_VERSION_TAG)
     {
-      const std::string version_full = std::string(PACKAGE_VERSION);
-      const std::string version = version_full.substr(version_full.find("v") + 1, version_full.find("-") - 1);
+      const std::string version_tag = std::string(PACKAGE_VERSION_TAG);
+      const std::string version = version_tag.substr(version_tag.find("v"), version_tag.find("-"));
       if (version != latest_ver)
       {
         auto notif = std::make_unique<Notification>("new_release_" + latest_ver, 20.f, false, true);
