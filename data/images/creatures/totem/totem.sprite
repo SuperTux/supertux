@@ -3,7 +3,7 @@
     (hitbox 0 2 48 49)
     (name "walking-left")
     (fps 12.0)
-    (images "walking1.png" "walking2.png" "walking3.png" "walking4.png" "walking5.png" "walking6.png" "walking7.png" "walking8.png") 
+    (images "walking-0.png" "walking-1.png" "walking-2.png" "walking-3.png" "walking-4.png" "walking-5.png" "walking-6.png" "walking-7.png")
     )
   (action
     (hitbox 0 2 48 49)
