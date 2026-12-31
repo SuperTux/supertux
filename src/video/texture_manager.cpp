@@ -75,7 +75,83 @@ GLenum string2filter(const std::string& text)
   }
 }
 
-SDLSurfacePtr create_image_surface(const std::string& filename)
+SDLSurfacePtr duplicate_tile_borders_and_eat(SDLSurfacePtr in)
+{
+  // TODO looks like this logic should be in TextureManager::create_image_surface_raw instead.
+  const SDL_PixelFormatDetails* details = SDL_GetPixelFormatDetails(in->format);
+  if (details->bytes_per_pixel == 0)
+  {
+    throw std::runtime_error(
+      "pixel formats < 256 colors not supported for duplicating tile borders");
+  }
+  int out_w = in->w + 2 * (in->w / 32);
+  int out_h = in->h + 2 * (in->h / 32);
+  SDLSurfacePtr out(SDL_CreateSurface(out_w, out_h, in->format));
+  for (int in_y = 0, out_y = 0; out_y < out_h; ++in_y, ++out_y)
+  {
+    int tile_y = out_y / 34;
+    int pos_y = out_y % 34;
+    switch (pos_y)
+    {
+      case 1:
+      case 33:
+        // Duplicate the previous line.
+        memcpy(static_cast<char*>(out->pixels) + out->pitch * out_y,
+               static_cast<const char*>(out->pixels) + out->pitch * (out_y - 1),
+               out->pitch);
+        // Input line was not used - so do not advance.
+        --in_y;
+        continue;
+    }
+
+    int in_x = 0, out_x = 0;
+    enum State {
+      Left, // 0
+      CopyLeft, // 1
+      Mid, // 2..32
+      CopyRight // 33
+    };
+    State state = Left;
+    while (out_x < out_w)
+    {
+      int lookleft;
+      int count;
+      switch (state)
+      {
+        case Left:
+          lookleft = 0;
+          count = 1;
+          state = CopyLeft;
+          break;
+        case CopyLeft:
+          lookleft = 1;
+          count = 1;
+          state = Mid;
+          break;
+        case Mid:
+          lookleft = 0;
+          count = std::min(out_w - out_x, 31);
+          state = CopyRight;
+          break;
+        case CopyRight:
+          lookleft = 1;
+          count = 1;
+          state = Left;
+          break;
+      }
+      memcpy(static_cast<char*>(out->pixels) + out->pitch * out_y +
+               details->bytes_per_pixel * out_x,
+             static_cast<const char*>(in->pixels) + in->pitch * in_y +
+               details->bytes_per_pixel * (in_x - lookleft),
+             details->bytes_per_pixel * count);
+      in_x += count - lookleft;
+      out_x += count;
+    }
+  }
+  return out;
+}
+
+SDLSurfacePtr load_image(const std::string& filename)
 {
   if (PHYSFS_exists(filename.c_str()))
     return SDLSurface::from_file(filename);
@@ -84,6 +160,16 @@ SDLSurfacePtr create_image_surface(const std::string& filename)
   log_warning << "Image '" << filename << "' doesn't exist. Attempting to load \".deprecated\" version." << std::endl;
   return SDLSurface::from_file(FileSystem::strip_extension(filename) + ".deprecated" +
                                FileSystem::extension(filename));
+}
+
+SDLSurfacePtr create_image_surface(const std::string& filename, bool duplicate_tile_borders)
+{
+  SDLSurfacePtr surface = load_image(filename);
+  if (duplicate_tile_borders)
+  {
+    surface = duplicate_tile_borders_and_eat(std::move(surface));
+  }
+  return surface;
 }
 
 } // namespace
@@ -111,7 +197,7 @@ TextureManager::~TextureManager()
 }
 
 TexturePtr
-TextureManager::get(const ReaderMapping& mapping, const std::optional<Rect>& region)
+TextureManager::get(const ReaderMapping& mapping, bool duplicate_tile_borders, const std::optional<Rect>& region)
 {
   std::string filename;
   if (!mapping.get("file", filename))
@@ -193,14 +279,14 @@ TextureManager::get(const ReaderMapping& mapping, const std::optional<Rect>& reg
     }
   }
 
-  return get(filename, rect, Sampler(filter, wrap_s, wrap_t, animate));
+  return get(filename, duplicate_tile_borders, rect, Sampler(filter, wrap_s, wrap_t, animate));
 }
 
 TexturePtr
-TextureManager::get(const std::string& _filename)
+TextureManager::get(const std::string& _filename, bool duplicate_tile_borders)
 {
   std::string filename = FileSystem::normalize(_filename);
-  Texture::Key key(filename, Rect(0, 0, 0, 0));
+  Texture::Key key(filename, duplicate_tile_borders, Rect(0, 0, 0, 0));
   auto i = m_image_textures.find(key);
 
   TexturePtr texture;
@@ -208,7 +294,7 @@ TextureManager::get(const std::string& _filename)
     texture = i->second.lock();
 
   if (!texture) {
-    texture = create_image_texture(filename, Sampler());
+    texture = create_image_texture(filename, duplicate_tile_borders, Sampler());
     texture->m_cache_key = key;
     m_image_textures[key] = texture;
   }
@@ -218,11 +304,12 @@ TextureManager::get(const std::string& _filename)
 
 TexturePtr
 TextureManager::get(const std::string& _filename,
+                    bool duplicate_tile_borders,
                     const std::optional<Rect>& rect,
                     const Sampler& sampler)
 {
   std::string filename = FileSystem::normalize(_filename);
-  Texture::Key key = Texture::Key(filename, rect ? *rect : Rect());
+  Texture::Key key = Texture::Key(filename, duplicate_tile_borders, rect ? *rect : Rect());
 
   auto i = m_image_textures.find(key);
 
@@ -234,11 +321,11 @@ TextureManager::get(const std::string& _filename,
   {
     if (rect)
     {
-      texture = create_image_texture(filename, *rect, sampler);
+      texture = create_image_texture(filename, duplicate_tile_borders, *rect, sampler);
     }
     else
     {
-      texture = create_image_texture(filename, sampler);
+      texture = create_image_texture(filename, duplicate_tile_borders, sampler);
     }
     texture->m_cache_key = key;
     m_image_textures[key] = texture;
@@ -263,12 +350,12 @@ TextureManager::reap_cache_entry(const Texture::Key& key)
 }
 
 TexturePtr
-TextureManager::create_image_texture(const std::string& filename, const Rect& rect, const Sampler& sampler)
+TextureManager::create_image_texture(const std::string& filename, bool duplicate_tile_borders, const Rect& rect, const Sampler& sampler)
 {
   m_load_successful = true;
   try
   {
-    SDLSurfacePtr surface = create_image_surface_raw(filename, rect, sampler);
+    SDLSurfacePtr surface = create_image_surface_raw(filename, duplicate_tile_borders, rect, sampler);
     return VideoSystem::current()->new_texture(*surface, sampler);
   }
   catch(const std::exception& err)
@@ -280,15 +367,15 @@ TextureManager::create_image_texture(const std::string& filename, const Rect& re
 }
 
 const SDL_Surface&
-TextureManager::get_surface(const std::string& filename)
+TextureManager::get_surface(const std::string& filename, bool duplicate_tile_borders)
 {
-  auto i = m_surfaces.find(filename);
+  auto i = m_surfaces.find({filename, duplicate_tile_borders});
   if (i != m_surfaces.end())
   {
     return *i->second;
   }
 
-  SDLSurfacePtr surface = create_image_surface(filename);
+  SDLSurfacePtr surface = create_image_surface(filename, duplicate_tile_borders);
   const SDL_PixelFormatDetails* format = SDL_GetPixelFormatDetails(surface.get()->format);
   if (format->Rmask == 0 &&
       format->Gmask == 0 &&
@@ -300,15 +387,15 @@ TextureManager::get_surface(const std::string& filename)
     surf = SDL_ConvertSurface(const_cast<SDL_Surface*>(surface.get()), SDL_PIXELFORMAT_RGBA8888);
     surface.reset(surf);
   }
-  return *(m_surfaces[filename] = std::move(surface));
+  return *(m_surfaces[{filename, duplicate_tile_borders}] = std::move(surface));
 }
 
 SDLSurfacePtr
-TextureManager::create_image_surface_raw(const std::string& filename, const Rect& rect, const Sampler& sampler)
+TextureManager::create_image_surface_raw(const std::string& filename, bool duplicate_tile_borders, const Rect& rect, const Sampler& sampler)
 {
   assert(rect.valid());
 
-  const SDL_Surface& src_surface = get_surface(filename);
+  const SDL_Surface& src_surface = get_surface(filename, duplicate_tile_borders);
   const SDL_PixelFormatDetails* format = SDL_GetPixelFormatDetails(src_surface.format);
 
   const SDL_Surface& surface = src_surface;
@@ -350,12 +437,12 @@ TextureManager::create_image_surface_raw(const std::string& filename, const Rect
 }
 
 TexturePtr
-TextureManager::create_image_texture(const std::string& filename, const Sampler& sampler)
+TextureManager::create_image_texture(const std::string& filename, bool duplicate_tile_borders, const Sampler& sampler)
 {
   m_load_successful = true;
   try
   {
-    SDLSurfacePtr surface = create_image_surface(filename);
+    SDLSurfacePtr surface = create_image_surface(filename, duplicate_tile_borders);
     return VideoSystem::current()->new_texture(*surface, sampler);
   }
   catch (const std::exception& err)
@@ -372,7 +459,7 @@ TextureManager::create_dummy_surface()
   // on error, try loading placeholder file
   try
   {
-    SDLSurfacePtr surface = create_image_surface(s_dummy_texture);
+    SDLSurfacePtr surface = create_image_surface(s_dummy_texture, false);
     return surface;
   }
   catch (const std::exception& err)
@@ -408,11 +495,11 @@ TextureManager::reload()
     SDLSurfacePtr surface_new;
     try
     {
-      surface_new = create_image_surface(surface.first);
+      surface_new = create_image_surface(std::get<0>(surface.first), std::get<1>(surface.first));
     }
     catch (const std::exception& err)
     {
-      log_warning << "Couldn't load texture '" << surface.first << "' (now using dummy texture): " << err.what() << std::endl;
+      log_warning << "Couldn't load texture '" << std::get<0>(surface.first) << "' (now using dummy texture): " << err.what() << std::endl;
       surface_new = create_dummy_surface();
     }
     surface.second.reset(surface_new);
@@ -424,11 +511,11 @@ TextureManager::reload()
     auto texture_ptr = texture.second.lock();
 
     SDLSurfacePtr surface;
-    if (std::get<1>(texture.first).empty()) // No specific rect for texture
+    if (std::get<2>(texture.first).empty()) // No specific rect for texture
     {
       try
       {
-        surface = create_image_surface(std::get<0>(texture.first));
+        surface = create_image_surface(std::get<0>(texture.first), std::get<1>(texture.first));
       }
       catch (const std::exception& err)
       {
@@ -440,7 +527,7 @@ TextureManager::reload()
     {
       try
       {
-        surface = create_image_surface_raw(std::get<0>(texture.first), std::get<1>(texture.first), texture_ptr->get_sampler());
+        surface = create_image_surface_raw(std::get<0>(texture.first), std::get<1>(texture.first), std::get<2>(texture.first), texture_ptr->get_sampler());
       }
       catch (const std::exception& err)
       {
@@ -463,11 +550,13 @@ TextureManager::debug_print(std::ostream& out) const
     const auto& key = it.first;
 
     if (it.second.lock()) {
-      total_texture_pixels += std::get<1>(key).get_area();
+      total_texture_pixels += std::get<2>(key).get_area();
     }
 
     out << "  texture "
-        << " filename:" << std::get<0>(key) << " " << std::get<1>(key)
+        << " filename:" << std::get<0>(key)
+        << " duplicate_tile_borders:" << std::get<1>(key)
+        << " " << std::get<2>(key)
         << " " << "use_count:" << it.second.use_count() << std::endl;
   }
   out << "textures:end" << std::endl;
@@ -476,11 +565,12 @@ TextureManager::debug_print(std::ostream& out) const
   out << "surfaces:begin" << std::endl;
   for(const auto& it : m_surfaces)
   {
-    const auto& filename = it.first;
+    const auto& filename = std::get<0>(it.first);
+    bool duplicate_tile_borders = std::get<1>(it.first);
     const auto& surface = it.second;
 
     total_surface_pixels += surface->w * surface->h;
-    out << "  surface filename:" << filename << " " << surface->w << "x" << surface->h << std::endl;
+    out << "  surface filename:" << filename << " duplicate_tile_borders:" << duplicate_tile_borders << " " << surface->w << "x" << surface->h << std::endl;
   }
   out << "surfaces:end" << std::endl;
 

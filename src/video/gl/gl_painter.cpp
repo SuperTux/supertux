@@ -90,16 +90,17 @@ GLPainter::draw_texture(const DrawingRequest& draw_req)
     const float top = request.dstrects[i].get_top();
     const float right  = request.dstrects[i].get_right();
     const float bottom = request.dstrects[i].get_bottom();
+    const Flip flip = draw_req.flip ^ request.flips[i];
 
     float uv_left = request.srcrects[i].get_left() / static_cast<float>(texture.get_texture_width());
     float uv_top = request.srcrects[i].get_top() / static_cast<float>(texture.get_texture_height());
     float uv_right = request.srcrects[i].get_right() / static_cast<float>(texture.get_texture_width());
     float uv_bottom = request.srcrects[i].get_bottom() / static_cast<float>(texture.get_texture_height());
 
-    if (draw_req.flip & HORIZONTAL_FLIP)
+    if (flip & HORIZONTAL_FLIP)
       std::swap(uv_left, uv_right);
 
-    if (draw_req.flip & VERTICAL_FLIP)
+    if (flip & VERTICAL_FLIP)
       std::swap(uv_top, uv_bottom);
 
     if (request.angles[i] == 0.0f)

@@ -23,6 +23,7 @@
 #include <ostream>
 #include <set>
 #include <string>
+#include <tuple>
 #include <vector>
 #include <optional>
 
@@ -48,9 +49,13 @@ public:
   TextureManager();
   ~TextureManager() override;
 
-  TexturePtr get(const ReaderMapping& mapping, const std::optional<Rect>& region = std::nullopt);
-  TexturePtr get(const std::string& filename);
+  TexturePtr get(const ReaderMapping& mapping,
+                 bool duplicate_tile_borders = false,
+                 const std::optional<Rect>& region = std::nullopt);
   TexturePtr get(const std::string& filename,
+                 bool duplicate_tile_borders = false);
+  TexturePtr get(const std::string& filename,
+                 bool duplicate_tile_borders,
                  const std::optional<Rect>& rect,
                  const Sampler& sampler = Sampler());
   TexturePtr create_dummy_texture() const;
@@ -62,22 +67,25 @@ public:
   inline bool last_load_successful() const { return m_load_successful; }
 
 private:
-  const SDL_Surface& get_surface(const std::string& filename);
+  const SDL_Surface& get_surface(const std::string& filename, bool duplicate_tile_borders);
   void reap_cache_entry(const Texture::Key& key);
 
   /** on failure a dummy texture is returned and no exception is thrown */
-  TexturePtr create_image_texture(const std::string& filename, const Sampler& sampler);
+  TexturePtr create_image_texture(const std::string& filename, bool duplicate_tile_borders, const Sampler& sampler);
 
-  TexturePtr create_image_texture(const std::string& filename, const Rect& rect, const Sampler& sampler);
+  TexturePtr create_image_texture(const std::string& filename, bool duplicate_tile_borders, const Rect& rect, const Sampler& sampler);
 
   /** throw an exception on error */
-  SDLSurfacePtr create_image_surface_raw(const std::string& filename, const Rect& rect, const Sampler& sampler);
+  SDLSurfacePtr create_image_surface_raw(const std::string& filename, bool duplicate_tile_borders, const Rect& rect, const Sampler& sampler);
 
   static SDLSurfacePtr create_dummy_surface();
 
 private:
+  /** filename, duplicate_tile_borders */
+  using Key = std::tuple<std::string, bool>;
+
   std::map<Texture::Key, std::weak_ptr<Texture>> m_image_textures;
-  std::unordered_map<std::string, SDLSurfacePtr> m_surfaces;
+  std::map<Key, SDLSurfacePtr> m_surfaces;
   bool m_load_successful;
 
 private:

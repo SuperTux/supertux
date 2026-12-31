@@ -30,6 +30,7 @@
 #include "video/color.hpp"
 #include "video/flip.hpp"
 #include "video/drawing_target.hpp"
+#include "video/surface.hpp"
 
 class AutotileSet;
 class CollisionObject;
@@ -355,6 +356,11 @@ private:
   bool m_add_path;
 
   int m_starting_node;
+
+  std::unordered_map<Surface::BatchId,
+                     std::tuple<std::vector<SurfacePtr>,
+                                std::vector<Rectf>,
+                                std::vector<Rectf>>> m_batches;
 
 private:
   TileMap(const TileMap&) = delete;

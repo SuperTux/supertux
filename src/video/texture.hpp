@@ -34,8 +34,8 @@ class Texture
   friend class TextureManager;
 
 public:
-  /** filename, left, top, right, bottom */
-  using Key = std::tuple<std::string, Rect>;
+  /** filename, duplicate_tile_borders, left, top, right, bottom */
+  using Key = std::tuple<std::string, bool, Rect>;
 
 protected:
   Texture();
