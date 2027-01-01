@@ -674,10 +674,17 @@ Player::update(float dt_sec)
       m_sliding = false;
       m_slidejumping = false;
     }
+    m_wants_buttjump = false;
     //m_santahatsprite->set_angle(0.f);
   }
 
   m_in_walljump_tile = false;
+
+  if (m_can_walljump && (m_controller->hold(Control::LEFT) || m_controller->hold(Control::RIGHT)) && m_physic.get_velocity_y() >= 0.f && m_does_buttjump)
+  {
+    m_wants_buttjump = false;
+    m_does_buttjump = false;
+  }
 
   //End of wallclinging
 
