@@ -51,7 +51,7 @@ ScriptMenu::ScriptMenu(UID uid, const std::string& key, std::string* script_) :
   //add_script_line(base_script);
 
   if (Editor::current())
-    Editor::current()->m_script_manager.register_script(m_uid, m_key, base_script);
+    Editor::current()->get_script_manager().register_script(m_uid, m_key, base_script);
 
   add_hl();
 #ifndef FLATPAK
@@ -68,7 +68,7 @@ ScriptMenu::ScriptMenu(UID uid, const std::string& key, std::string* script_) :
 
 ScriptMenu::~ScriptMenu()
 {
-  time_t mtime = Editor::current()->m_script_manager.get_mtime(m_uid, m_key);
+  time_t mtime = Editor::current()->get_script_manager().get_mtime(m_uid, m_key);
 
   // Don't save if the external file was edited.
   if (mtime > m_start_time)
