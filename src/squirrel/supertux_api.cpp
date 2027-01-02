@@ -299,7 +299,9 @@ static void load_level(const std::string& filename)
   }
   else
   {
-    ScreenManager::current()->push_screen(std::make_unique<GameSession>(filename, GameSession::current()->get_savegame()));
+    std::unique_ptr<GameSession> level_to_load = std::make_unique<GameSession>(filename, GameSession::current()->get_savegame());
+    level_to_load->restart_level(); // fixes m_level_storage being null, which crashed whole game regardless of path
+    ScreenManager::current()->push_screen(std::move(level_to_load));
   }
 }
 
