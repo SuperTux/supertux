@@ -115,6 +115,9 @@
     (name "Wolfgang Becker")
   )
   (person
+    (name "Ricardo \"blacksheep\" Cruz")
+  )
+  (person
       (name "Ryan \"sik0fewl\" Flegel")
   )
   (person
@@ -297,9 +300,6 @@
 
   (blank)
 
-  (person
-    (name "Ricardo \"blacksheep\" Cruz")
-  )
   (person
     (name "Duong-Khang \"neoneurone\" Nguyen")
   )
