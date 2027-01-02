@@ -301,6 +301,7 @@ public:
   inline bool is_water_jumping() const { return m_water_jump; }
   inline bool is_skidding() const { return m_skidding_timer.started(); }
   inline bool is_scripting_activated() const { return !m_deactivated; }
+  inline bool is_backlipping() const { return m_backflipping; }
   inline float get_swimming_angle() const { return m_swimming_angle; }
 
   /**

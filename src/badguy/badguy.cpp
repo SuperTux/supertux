@@ -602,6 +602,8 @@ BadGuy::collision(MovingObject& other, const CollisionHit& hit)
         kill_fall();
         return FORCE_MOVE;
       }
+      if (player->get_velocity_y() < 0 || player->is_backlipping())
+        return FORCE_MOVE;
       if (collision_squished(*player)) {
         return FORCE_MOVE;
       }
